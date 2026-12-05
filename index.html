@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소규모 태양광 현물시장 vs 전환입찰(고정가격) 수익 계산기 | SMP·REC 손익분기</title>
+<meta name="description" content="설비 용량과 SMP·REC 시세를 넣으면 소규모 태양광의 현물 판매와 전환입찰(장기 고정가격) 계약 수익, 월·연 순수익, DSCR, 손익분기 REC 단가를 바로 비교합니다. 2029년 REC 현물시장 종료 대비 체크포인트와 정산 공식 포함.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="소규모 태양광 현물시장 vs 전환입찰 수익 계산기">
+<meta property="og:description" content="SMP·REC 시세로 현물 판매와 장기 고정가격 계약의 연 순수익·DSCR·손익분기 REC 단가를 비교하는 무료 계산기.">
+<meta property="og:locale" content="ko_KR">
+<style>
+:root{
+  --ink:#101c2e; --ink-2:#33425a; --muted:#64748b; --line:#e3e8f0;
+  --bg:#f4f6fa; --card:#ffffff; --soft:#f8fafc;
+  --amber:#f59e0b; --amber-2:#b45309; --amber-soft:#fff7ea;
+  --teal:#0f766e; --teal-soft:#eefaf7;
+  --blue:#1d4ed8; --blue-soft:#eef2ff;
+  --red:#b42318; --red-soft:#fef3f2;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(16,28,46,.05), 0 8px 24px rgba(16,28,46,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  line-height:1.65; font-size:16px; letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0; line-height:1.32; letter-spacing:-.025em}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 18px}
+.num{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative; overflow:hidden; color:#fff;
+  background:radial-gradient(120% 140% at 88% -10%, rgba(245,158,11,.45) 0%, rgba(245,158,11,0) 55%),
+             linear-gradient(160deg,#0b1729 0%,#12294a 52%,#0d1f38 100%);
+  padding:44px 0 40px;
+}
+.hero::after{
+  content:""; position:absolute; right:-60px; top:-40px; width:280px; height:280px; border-radius:50%;
+  border:1px solid rgba(255,255,255,.16); box-shadow:0 0 0 30px rgba(255,255,255,.04), 0 0 0 62px rgba(255,255,255,.03);
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700;
+  color:#fde68a; letter-spacing:.02em; margin-bottom:14px;
+  background:rgba(245,158,11,.14); border:1px solid rgba(245,158,11,.35);
+  padding:5px 12px; border-radius:999px;
+}
+.hero h1{font-size:30px; font-weight:800; max-width:760px}
+.hero h1 em{font-style:normal; color:#fbbf24}
+.lede{margin-top:14px; max-width:720px; color:#cbd7e6; font-size:15.5px}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin:20px 0 0; padding:0; list-style:none}
+.badges li{
+  font-size:12.5px; font-weight:600; color:#dbe7f5;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+  padding:5px 11px; border-radius:8px;
+}
+
+/* ---------- layout ---------- */
+main{padding:24px 0 56px}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:22px;
+}
+.card + .card{margin-top:18px}
+.section-title{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:4px}
+.section-title h2{font-size:19px; font-weight:800}
+.section-title span{font-size:12.5px; color:var(--muted); font-weight:600}
+.section-desc{color:var(--muted); font-size:14px; margin-bottom:16px}
+.layout{display:grid; grid-template-columns:1fr; gap:18px; align-items:start}
+@media (min-width:960px){
+  .layout{grid-template-columns:392px minmax(0,1fr)}
+  .layout > .card + .card{margin-top:0}
+  .sticky{position:sticky; top:18px}
+}
+@media (max-width:640px){
+  .hero{padding:34px 0 30px}
+  .hero h1{font-size:24px}
+  .lede{font-size:14.5px}
+  .card{padding:17px; border-radius:14px}
+}
+
+/* ---------- form ---------- */
+fieldset{border:0; padding:0; margin:0 0 18px}
+legend{
+  font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase;
+  color:var(--amber-2); padding:0; margin-bottom:10px;
+}
+.field{margin-bottom:13px}
+.field label{display:block; font-size:13px; font-weight:700; color:var(--ink-2); margin-bottom:5px}
+.field .hint{display:block; font-size:11.5px; font-weight:500; color:var(--muted); margin-top:4px; line-height:1.45}
+.input-row{position:relative; display:flex; align-items:center}
+.input-row input, .input-row select{
+  width:100%; font:inherit; font-size:15px; font-weight:700; color:var(--ink);
+  background:var(--soft); border:1px solid var(--line); border-radius:10px;
+  padding:10px 44px 10px 12px; outline:none;
+  transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.input-row select{padding-right:34px; appearance:none; background-image:linear-gradient(45deg,transparent 50%,#94a3b8 50%),linear-gradient(135deg,#94a3b8 50%,transparent 50%);
+  background-position:calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+.input-row input:focus, .input-row select:focus{border-color:var(--amber); background:#fff; box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.input-row .unit{
+  position:absolute; right:12px; font-size:12px; font-weight:700; color:var(--muted); pointer-events:none;
+}
+.input-row select + .unit{display:none}
+.two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.chips{display:flex; gap:6px; margin-bottom:8px; flex-wrap:wrap}
+.chip{
+  font:inherit; font-size:12.5px; font-weight:700; color:var(--ink-2);
+  background:#fff; border:1px solid var(--line); border-radius:999px; padding:5px 12px; cursor:pointer;
+  transition:all .15s;
+}
+.chip:hover{border-color:#cbd5e1}
+.chip[aria-pressed="true"]{background:var(--ink); color:#fff; border-color:var(--ink)}
+.actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:4px}
+.btn{
+  font:inherit; font-size:13.5px; font-weight:800; cursor:pointer; border-radius:10px;
+  padding:10px 14px; border:1px solid var(--line); background:#fff; color:var(--ink-2);
+  transition:all .15s; flex:1 1 auto;
+}
+.btn:hover{border-color:#cbd5e1; background:var(--soft)}
+.btn.primary{background:var(--ink); color:#fff; border-color:var(--ink)}
+.btn.primary:hover{background:#1c2f4a}
+.privacy{font-size:11.5px; color:var(--muted); margin-top:12px; padding-top:12px; border-top:1px dashed var(--line)}
+
+/* ---------- results ---------- */
+.kpi-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px}
+@media (max-width:560px){.kpi-grid{grid-template-columns:1fr 1fr}}
+.kpi{border:1px solid var(--line); border-radius:12px; padding:12px 13px; background:var(--soft)}
+.kpi .k-label{font-size:11.5px; font-weight:700; color:var(--muted); display:block; margin-bottom:3px}
+.kpi .k-value{font-size:19px; font-weight:800; letter-spacing:-.03em; display:block}
+.kpi .k-sub{font-size:11.5px; color:var(--muted); display:block; margin-top:2px}
+.kpi.accent{background:var(--amber-soft); border-color:#fde3b3}
+
+.verdict{
+  border-radius:12px; padding:15px 16px; margin-bottom:16px;
+  border:1px solid #dbe4f0; background:var(--blue-soft);
+}
+.verdict h3{font-size:15.5px; font-weight:800; margin-bottom:6px}
+.verdict p{font-size:13.5px; color:var(--ink-2)}
+.verdict ul{margin:8px 0 0; padding-left:18px; font-size:13px; color:var(--ink-2)}
+.verdict li{margin-bottom:4px}
+.verdict.spot{background:var(--amber-soft); border-color:#fbdba7}
+.verdict.fixed{background:var(--teal-soft); border-color:#bfe9e1}
+.verdict.even{background:var(--blue-soft); border-color:#d3dcfb}
+.verdict.none{background:var(--soft); border-color:var(--line)}
+
+.compare{display:grid; grid-template-columns:1fr; gap:12px}
+@media (min-width:620px){.compare{grid-template-columns:1fr 1fr}}
+.plan{border:1px solid var(--line); border-radius:13px; padding:15px; position:relative; background:#fff}
+.plan.spot{border-color:#f4d29a; background:linear-gradient(180deg,#fffdf8,#fff)}
+.plan.fixed{border-color:#b8ded7; background:linear-gradient(180deg,#f8fefc,#fff)}
+.plan .tag{
+  display:inline-block; font-size:11px; font-weight:800; letter-spacing:.04em;
+  padding:3px 8px; border-radius:6px; margin-bottom:8px;
+}
+.plan.spot .tag{background:#fdf0d5; color:#92400e}
+.plan.fixed .tag{background:#d8f3ec; color:#0b5c53}
+.plan h3{font-size:15px; font-weight:800; margin-bottom:2px}
+.plan .p-sub{font-size:11.5px; color:var(--muted); margin-bottom:12px}
+.plan dl{margin:0; display:grid; grid-template-columns:auto 1fr; gap:6px 10px; font-size:13px}
+.plan dt{color:var(--muted); font-weight:600; white-space:nowrap}
+.plan dd{margin:0; text-align:right; font-weight:800; font-variant-numeric:tabular-nums}
+.plan dd small{color:var(--muted); font-size:11px; font-weight:600}
+.plan .big{font-size:17px}
+.plan .highlight{color:var(--ink); background:rgba(245,158,11,.1); border-radius:5px; padding:0 4px}
+.plan.fixed .highlight{background:rgba(15,118,110,.1)}
+
+/* ---------- tables ---------- */
+.table-scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:0 -4px}
+table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px}
+caption{caption-side:top; text-align:left; font-size:12px; color:var(--muted); padding-bottom:8px}
+th,td{padding:9px 10px; border-bottom:1px solid var(--line); text-align:right; font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{font-size:11.5px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; background:var(--soft); border-bottom:1px solid var(--line)}
+tbody tr.base{background:var(--amber-soft)}
+tbody tr.base td{font-weight:800}
+tfoot td{font-weight:800; border-bottom:0; border-top:2px solid var(--line)}
+.pos{color:var(--teal)}
+.neg{color:var(--red)}
+.muted{color:var(--muted)}
+
+/* ---------- article ---------- */
+.article h2{font-size:20px; font-weight:800; margin-bottom:6px}
+.article h3{font-size:15.5px; font-weight:800; margin:20px 0 8px; color:var(--ink)}
+.article h3:first-of-type{margin-top:10px}
+.article p{font-size:14.5px; color:var(--ink-2); margin-bottom:10px}
+.article ul, .article ol{margin:0 0 12px; padding-left:20px; font-size:14.5px; color:var(--ink-2)}
+.article li{margin-bottom:6px}
+.article strong{color:var(--ink)}
+.formula{
+  background:var(--soft); border:1px solid var(--line); border-left:3px solid var(--amber);
+  border-radius:10px; padding:13px 15px; margin:10px 0 14px; font-size:14px;
+}
+.formula .fx{font-weight:800; color:var(--ink); display:block; margin-bottom:4px}
+.formula .fb{color:var(--muted); font-size:12.5px}
+.example{
+  background:#0f1c2e; color:#e8eef7; border-radius:12px; padding:16px 17px; margin:14px 0;
+  font-size:13.5px; line-height:1.8;
+}
+.example b{color:#fbbf24}
+.example .ex-title{font-weight:800; color:#fff; display:block; margin-bottom:6px; font-size:14px}
+.note{
+  background:var(--red-soft); border:1px solid #f6d3cf; border-radius:10px; padding:12px 14px;
+  font-size:13px; color:#7a271a; margin:12px 0;
+}
+.tip{background:var(--teal-soft); border:1px solid #c6e9e2; border-radius:10px; padding:12px 14px; font-size:13.5px; color:#0b4f47; margin:12px 0}
+
+/* timeline */
+.timeline{list-style:none; padding:0; margin:12px 0 0}
+.timeline li{position:relative; padding:0 0 16px 26px; border-left:2px solid var(--line); margin:0}
+.timeline li:last-child{border-left-color:transparent; padding-bottom:0}
+.timeline li::before{
+  content:""; position:absolute; left:-6px; top:5px; width:10px; height:10px; border-radius:50%;
+  background:#fff; border:2px solid var(--amber);
+}
+.timeline .when{display:block; font-size:12px; font-weight:800; color:var(--amber-2); letter-spacing:.02em}
+.timeline .what{display:block; font-size:14px; color:var(--ink-2); margin-top:1px}
+.timeline .what b{color:var(--ink)}
+
+/* FAQ */
+details{border-bottom:1px solid var(--line); padding:13px 0}
+details:last-of-type{border-bottom:0}
+summary{
+  cursor:pointer; font-size:14.5px; font-weight:800; color:var(--ink); list-style:none;
+  display:flex; justify-content:space-between; gap:12px; align-items:flex-start;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; font-size:19px; font-weight:700; color:var(--amber); line-height:1; flex:0 0 auto}
+details[open] summary::after{content:"–"}
+details p{margin-top:9px; font-size:14px; color:var(--ink-2)}
+
+footer.foot{
+  margin-top:24px; padding-top:18px; border-top:1px solid var(--line);
+  font-size:12px; color:var(--muted); line-height:1.75;
+}
+footer.foot strong{color:var(--ink-2)}
+.ad-slot{
+  margin:18px 0; min-height:90px; border:1px dashed #d7dfea; border-radius:12px;
+  display:flex; align-items:center; justify-content:center; color:#9aa8ba; font-size:12px; background:#fbfcfe;
+}
+@media print{
+  body{background:#fff}
+  .hero{background:#fff; color:#000; padding:10px 0}
+  .eyebrow{color:#92400e; background:none; border:0; padding:0}
+  .hero h1 em{color:#000}
+  .lede,.badges{color:#333}
+  .badges li{color:#333; border-color:#ccc; background:none}
+  .card{box-shadow:none; break-inside:avoid}
+  .actions,.ad-slot,.privacy,.chips{display:none}
+  details{display:block}
+  details > *{display:block !important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">☀️ 소규모 태양광 · 2026.11.27 제도 개편 반영</p>
+    <h1>현물시장 vs 전환입찰(고정가격)<br><em>수익 계산기</em></h1>
+    <p class="lede">설비 용량과 SMP·REC 시세만 넣으면 현물 판매와 장기 고정가격 계약의 월·연 매출, 순수익, 대출 상환 커버리지(DSCR), 손익분기 REC 단가까지 한 화면에서 비교합니다. 500kW 이하 소규모 설비 기준입니다.</p>
+    <ul class="badges">
+      <li>서버 전송 없음 · 브라우저에서만 계산</li>
+      <li>REC 현물 종료 2029.12.31 기준 반영</li>
+      <li>모바일·PC 대응</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="layout">
+
+    <!-- ================= 입력 ================= -->
+    <section class="card sticky" aria-labelledby="input-title">
+      <div class="section-title">
+        <h2 id="input-title">설비·시세 입력</h2>
+        <span>값을 바꾸면 바로 계산됩니다</span>
+      </div>
+      <p class="section-desc">기본값은 공개 자료의 최근 수치를 넣어 두었습니다. 본인 설비 값으로 바꿔 보세요.</p>
+
+      <form id="calc-form" novalidate>
+        <fieldset>
+          <legend>1. 설비</legend>
+
+          <div class="field">
+            <label for="cap">설비 용량 (kW)</label>
+            <div class="chips" role="group" aria-label="용량 프리셋">
+              <button type="button" class="chip" data-cap="50" aria-pressed="false">50kW</button>
+              <button type="button" class="chip" data-cap="100" aria-pressed="true">100kW</button>
+              <button type="button" class="chip" data-cap="200" aria-pressed="false">200kW</button>
+              <button type="button" class="chip" data-cap="500" aria-pressed="false">500kW</button>
+            </div>
+            <div class="input-row">
+              <input id="cap" name="cap" type="number" inputmode="decimal" min="0" max="500" step="1" value="100" aria-describedby="cap-hint">
+              <span class="unit">kW</span>
+            </div>
+            <span class="hint" id="cap-hint">계약시장의 소규모 설비 기준은 500kW 이하입니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="hours">일평균 발전시간 (h)</label>
+            <div class="input-row">
+              <input id="hours" name="hours" type="number" inputmode="decimal" min="0" max="12" step="0.1" value="3.6" aria-describedby="hours-hint">
+              <span class="unit">h/일</span>
+            </div>
+            <span class="hint" id="hours-hint">국내 태양광은 보통 3.4~3.8시간입니다. 실제 계량값이 있으면 그 값을 쓰세요.</span>
+          </div>
+
+          <div class="field">
+            <label for="years">운영 연수 (년)</label>
+            <div class="input-row">
+              <input id="years" name="years" type="number" inputmode="decimal" min="0" max="30" step="1" value="0" aria-describedby="years-hint">
+              <span class="unit">년</span>
+            </div>
+            <span class="hint" id="years-hint">전환계약 기간은 20년에서 이미 운영한 기간을 뺀 값으로 계산됩니다.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. 시세와 계약단가</legend>
+
+          <div class="field">
+            <label for="smp">SMP (원/kWh)</label>
+            <div class="input-row">
+              <input id="smp" name="smp" type="number" inputmode="decimal" min="0" step="0.01" value="145" aria-describedby="smp-hint">
+              <span class="unit">원/kWh</span>
+            </div>
+            <span class="hint" id="smp-hint">육지 기준 계통한계가격. 태양광은 낮 시간대에 팔려 연평균보다 낮게 정산되는 경우가 많습니다.</span>
+          </div>
+
+          <div class="field">
+            <label for="rec">REC 현물 단가 (원/REC)</label>
+            <div class="input-row">
+              <input id="rec" name="rec" type="number" inputmode="decimal" min="0" step="100" value="70900" aria-describedby="rec-hint">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint" id="rec-hint">전력거래소 현물시장 종가 기준. 2026-11-26 종가 70,900원.</span>
+          </div>
+
+          <div class="field">
+            <label for="weight">REC 가중치</label>
+            <div class="input-row">
+              <select id="weight" name="weight" aria-describedby="weight-hint">
+                <option value="1">1.0 · 일반부지 (100kW 이상)</option>
+                <option value="1.2">1.2 · 일반부지 (100kW 미만)</option>
+                <option value="1.5">1.5 · 건축물·수상 등 우대 유형(예시)</option>
+              </select>
+            </div>
+            <span class="hint" id="weight-hint">가중치는 용량·설치유형·지목에 따라 다릅니다. 실제 값은 RPS 운영지침과 설비검사 결과로 확인하세요.</span>
+          </div>
+
+          <div class="field">
+            <label for="fixed">고정가격 계약단가 (원/kWh)</label>
+            <div class="input-row">
+              <input id="fixed" name="fixed" type="number" inputmode="decimal" min="0" step="0.01" value="146.9" aria-describedby="fixed-hint">
+              <span class="unit">원/kWh</span>
+            </div>
+            <span class="hint" id="fixed-hint">SMP와 REC를 합친 20년 고정 단가. 2026년 1차 육지 태양광 평균 낙찰가 146.92원을 기본값으로 두었습니다.</span>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. 비용과 대출 (선택)</legend>
+
+          <div class="field">
+            <label for="om">유지관리비 (원/kW·년)</label>
+            <div class="input-row">
+              <input id="om" name="om" type="number" inputmode="decimal" min="0" step="1000" value="12000" aria-describedby="om-hint">
+              <span class="unit">원/kW</span>
+            </div>
+            <span class="hint" id="om-hint">보통 설비 용량 1kW당 연 1만~2만 원 수준입니다. 수리·청소·보험·모니터링 포함 값으로 넣으세요.</span>
+          </div>
+
+          <div class="field">
+            <label for="loanAmt">대출 잔액 (원)</label>
+            <div class="input-row">
+              <input id="loanAmt" name="loanAmt" type="number" inputmode="numeric" min="0" step="1000000" value="0" aria-describedby="loan-hint">
+              <span class="unit">원</span>
+            </div>
+            <span class="hint" id="loan-hint">대출이 없으면 0으로 두세요. DSCR 계산에서 제외됩니다.</span>
+          </div>
+
+          <div class="two">
+            <div class="field">
+              <label for="loanRate">연이자율 (%)</label>
+              <div class="input-row">
+                <input id="loanRate" name="loanRate" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="4.5">
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="loanTerm">대출 기간 (년)</label>
+              <div class="input-row">
+                <input id="loanTerm" name="loanTerm" type="number" inputmode="decimal" min="0" max="30" step="1" value="15">
+                <span class="unit">년</span>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button type="button" class="btn primary" id="btn-print">인쇄 · PDF 저장</button>
+          <button type="button" class="btn" id="btn-reset">초기화</button>
+        </div>
+        <p class="privacy">입력한 값은 이 브라우저 안에서만 계산되며 어디로도 전송되지 않습니다.</p>
+      </form>
+    </section>
+
+    <!-- ================= 결과 ================= -->
+    <section class="card" aria-labelledby="result-title" aria-live="polite">
+      <div class="section-title">
+        <h2 id="result-title">계산 결과</h2>
+        <span id="result-basis">연 131,400kWh · REC 131.4개 기준</span>
+      </div>
+      <p class="section-desc">평균적인 한 해를 가정한 값입니다. 월 값은 연간 ÷ 12입니다.</p>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="k-label">현물 판매 연 순수익</span>
+          <strong class="k-value num" id="kpi-spot-net">–</strong>
+          <span class="k-sub num" id="kpi-spot-net-sub">–</span>
+        </div>
+        <div class="kpi">
+          <span class="k-label">고정가격 연 순수익</span>
+          <strong class="k-value num" id="kpi-fixed-net">–</strong>
+          <span class="k-sub num" id="kpi-fixed-net-sub">–</span>
+        </div>
+        <div class="kpi accent">
+          <span class="k-label">현물 − 고정 차액</span>
+          <strong class="k-value num" id="kpi-diff">–</strong>
+          <span class="k-sub num" id="kpi-diff-sub">–</span>
+        </div>
+      </div>
+
+      <div class="verdict none" id="verdict">
+        <h3 id="verdict-title">값을 입력하면 판단이 나옵니다</h3>
+        <p id="verdict-body">설비 용량과 발전시간을 먼저 넣어 주세요.</p>
+        <ul id="verdict-points"></ul>
+      </div>
+
+      <div class="compare">
+        <div class="plan spot">
+          <span class="tag">A안 · 현물시장</span>
+          <h3>매월 SMP + REC 판매</h3>
+          <p class="p-sub">REC 현물시장 운영 기한: 2029.12.31까지</p>
+          <dl>
+            <dt>연 매출</dt><dd class="big num" id="spot-rev">–</dd>
+            <dt>월평균 매출</dt><dd class="num" id="spot-rev-m">–</dd>
+            <dt>연 순수익</dt><dd class="num highlight" id="spot-net">–</dd>
+            <dt>월평균 순수익</dt><dd class="num" id="spot-net-m">–</dd>
+            <dt>현물 실효단가</dt><dd class="num" id="spot-eff">–</dd>
+            <dt>REC 발급량</dt><dd class="num" id="spot-rec">–</dd>
+            <dt>DSCR</dt><dd class="num" id="spot-dscr">–</dd>
+          </dl>
+        </div>
+
+        <div class="plan fixed">
+          <span class="tag">B안 · 전환입찰(고정가격)</span>
+          <h3>20년 장기 고정 단가</h3>
+          <p class="p-sub" id="fixed-sub">전환계약 잔여기간 20년</p>
+          <dl>
+            <dt>연 매출</dt><dd class="big num" id="fixed-rev">–</dd>
+            <dt>월평균 매출</dt><dd class="num" id="fixed-rev-m">–</dd>
+            <dt>연 순수익</dt><dd class="num highlight" id="fixed-net">–</dd>
+            <dt>월평균 순수익</dt><dd class="num" id="fixed-net-m">–</dd>
+            <dt>계약단가</dt><dd class="num" id="fixed-price-out">–</dd>
+            <dt>20년 누적 매출</dt><dd class="num" id="fixed-cum">–</dd>
+            <dt>DSCR</dt><dd class="num" id="fixed-dscr">–</dd>
+          </dl>
+        </div>
+      </div>
+
+      <p class="privacy" id="cost-line">연 유지관리비 – · 연 원리금 –</p>
+    </section>
+  </div>
+
+  <!-- ================= 민감도 ================= -->
+  <section class="card" aria-labelledby="sens-title">
+    <div class="section-title">
+      <h2 id="sens-title">SMP·REC ±15% 민감도</h2>
+      <span>같은 비용 조건에서 매출만 흔들었을 때</span>
+    </div>
+    <p class="section-desc">시세가 흔들려도 고정가격 계약 매출은 계약단가에 묶여 변하지 않습니다. 아래 '고정 대비 차액'이 0보다 크면 현물이 유리하다는 뜻입니다.</p>
+    <div class="table-scroll">
+      <table id="sens-table">
+        <caption>단위: 원 · 연간 기준, O&amp;M과 원리금은 모든 시나리오에서 동일</caption>
+        <thead>
+          <tr>
+            <th scope="col">시나리오</th>
+            <th scope="col">SMP</th>
+            <th scope="col">REC</th>
+            <th scope="col">현물 매출</th>
+            <th scope="col">현물 순수익</th>
+            <th scope="col">고정 대비 차액</th>
+            <th scope="col">DSCR</th>
+          </tr>
+        </thead>
+        <tbody id="sens-body">
+          <tr><td colspan="7" class="muted">값을 입력하면 표가 채워집니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 손익분기 ================= -->
+  <section class="card" aria-labelledby="be-title">
+    <div class="section-title">
+      <h2 id="be-title">손익분기와 판단 기준</h2>
+      <span>숫자 하나로 뒤집히는 지점</span>
+    </div>
+    <p class="section-desc">현물과 고정가격의 우열은 결국 'REC가 얼마까지 버티는가'로 갈립니다.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>아래 값은 현재 입력값 기준입니다.</caption>
+        <tbody>
+          <tr>
+            <th scope="row">고정가격과 같아지는 REC 단가</th>
+            <td class="num" id="be-rec">–</td>
+          </tr>
+          <tr>
+            <th scope="row">비용(원리금 포함)을 겨우 맞추는 REC 단가 (현물)</th>
+            <td class="num" id="be-rec-loan">–</td>
+          </tr>
+          <tr>
+            <th scope="row">비용(원리금 포함)을 겨우 맞추는 계약단가</th>
+            <td class="num" id="be-fixed-loan">–</td>
+          </tr>
+          <tr>
+            <th scope="row">현물 실효단가 / 계약단가</th>
+            <td class="num" id="be-ratio">–</td>
+          </tr>
+          <tr>
+            <th scope="row">20년 단순 누적 차액 (현물 − 고정)</th>
+            <td class="num" id="be-cum">–</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip" id="be-comment">값을 입력하면 해석 문장이 나옵니다.</div>
+  </section>
+
+  <div class="ad-slot" aria-hidden="true">광고 영역 (애드센스 승인 후 script 삽입)</div>
+
+  <!-- ================= 정산 공식 ================= -->
+  <section class="card article" aria-labelledby="formula-title">
+    <h2 id="formula-title">태양광 SMP·REC 정산 공식</h2>
+    <p>태양광 발전사업자의 수입은 두 갈래입니다. 전력 판매 대금(SMP)과 공급인증서 판매 대금(REC)입니다. 고정가격 계약을 맺으면 이 둘을 합친 단가로 한 번에 정산합니다.</p>
+
+    <div class="formula">
+      <span class="fx">연간 발전량(kWh) = 설비용량(kW) × 일평균 발전시간(h) × 365</span>
+      <span class="fb">일평균 발전시간은 계량기 발전량을 365일로 나눈 실측값을 쓰는 것이 가장 정확합니다.</span>
+    </div>
+    <div class="formula">
+      <span class="fx">REC 발급량(REC) = 연간 발전량(MWh) × 가중치</span>
+      <span class="fb">REC 1개는 1MWh에 해당합니다. 가중치는 용량·설치유형·지목에 따라 0.7~1.5 범위에서 달라집니다.</span>
+    </div>
+    <div class="formula">
+      <span class="fx">현물 판매 수입 = 연간 발전량 × SMP + REC 발급량 × REC 가격</span>
+      <span class="fb">SMP는 시간대별로 정산되고, REC는 현물시장에서 거래된 가격으로 정산됩니다.</span>
+    </div>
+    <div class="formula">
+      <span class="fx">고정가격 계약 수입 = 연간 발전량 × 계약단가(원/kWh)</span>
+      <span class="fb">계약단가는 SMP와 REC를 합친 값입니다. 계약기간 동안 SMP가 올라도, REC가 폭락해도 수입은 그대로입니다.</span>
+    </div>
+    <div class="formula">
+      <span class="fx">순수익 = 수입 − 유지관리비 − 연 원리금 상환액</span>
+      <span class="fb">DSCR(원리금 상환 커버리지) = (수입 − 유지관리비) ÷ 연 원리금. 1.0이면 겨우 상환, 1.2 이상이면 여유가 있는 수준입니다.</span>
+    </div>
+    <div class="formula">
+      <span class="fx">손익분기 REC 단가 = (계약단가 − SMP) × 1,000 ÷ 가중치</span>
+      <span class="fb">REC가 이 값보다 비싸면 현물이, 싸면 고정가격이 유리합니다.</span>
+    </div>
+
+    <div class="example">
+      <span class="ex-title">100kW 설비로 계산해 보면</span>
+      발전량 131,400kWh = 100kW × 3.6h × 365<br>
+      REC 131.4개 = 131.4MWh × 가중치 1.0<br>
+      현물 수입 <b>28,369,260원</b> = 131,400 × 145원 + 131.4 × 70,900원<br>
+      고정가격 수입 <b>19,302,660원</b> = 131,400 × 146.9원<br>
+      현물 실효단가 <b>215.9원/kWh</b> vs 계약단가 146.9원/kWh
+    </div>
+
+    <p>이 예에서 현물이 유리한 이유는 단순합니다. REC 현물가 70,900원은 kWh당 70.9원으로 환산되고, 여기에 SMP 145원을 더하면 215.9원이 됩니다. 고정가격 계약단가 146.9원의 1.47배입니다. REC 가격이 <strong>1,900원</strong> 아래로 떨어져야 비로소 고정가격이 앞섭니다.</p>
+
+    <div class="note">주의: 위 계산은 연평균 SMP와 연평균 REC 가격을 가정합니다. 실제로는 태양광이 낮 시간대에 몰려 발전해 그 시간대 SMP가 연평균보다 낮게 형성되는 경우가 많고, REC 가중치도 해마다 개정됩니다. 또한 고정가격 계약단가는 20년 장기 계약이라 현재 현물 시세보다 낮게 형성되는 것이 일반적입니다. 단기 시세만 보면 현물이 늘 유리해 보이지만, 그 비교에는 '2029년 이후 판로'라는 조건이 빠져 있습니다. 실제 정산서와 계량값으로 확인하세요.</div>
+  </section>
+
+  <!-- ================= 2029 체크포인트 ================= -->
+  <section class="card article" aria-labelledby="check-title">
+    <h2 id="check-title">2029년 현물시장 종료, 무엇을 준비할까</h2>
+    <p>2026년 11월 27일 기후에너지환경부·한국에너지공단이 연 '2027년도 재생에너지 보급 제도 및 정책 설명회'에서 공개된 내용입니다. 고시는 아직 제정안(초안)이라 2026년 12월 행정예고를 거치며 달라질 수 있습니다.</p>
+
+    <ul class="timeline">
+      <li>
+        <span class="when">2026년 12월</span>
+        <span class="what">계약시장 운영 고시 제·개정안 <b>행정예고</b> 예정. 2026년 2차 태양광 경쟁입찰 공고(접수 1개월, 2027년 2월 선정 예정).</span>
+      </li>
+      <li>
+        <span class="when">2027년 1월 1일</span>
+        <span class="what">개정 재생에너지법 시행. <b>신규 사업자는 REC 발급이 제한</b>되고 RPS는 단계적으로 일몰합니다. 기존 설비는 최대 20년까지 기존 방식대로 발급·거래가 보장됩니다.</span>
+      </li>
+      <li>
+        <span class="when">2027~2029년 상반기</span>
+        <span class="what">현물 설비를 위한 <b>전환 경쟁입찰이 연 1회, 총 3회</b> 열립니다. 계약기간은 20년에서 이미 운영한 기간을 뺀 값이고, 상한가는 연차별로 낮추는 방안이 검토되고 있습니다.</span>
+      </li>
+      <li>
+        <span class="when">2029년 하반기</span>
+        <span class="what">전환입찰에서 빠진 잔여 설비를 대상으로, 직전 입찰의 발전원별 <b>평균 낙찰가를 넘지 않는 선에서 무경쟁 전환계약</b>을 맺는 방안이 제시됐습니다.</span>
+      </li>
+      <li>
+        <span class="when">2029년 12월 31일</span>
+        <span class="what"><b>REC 현물시장 종료.</b> 이후에는 장기 고정가격 계약이나 기업 PPA 같은 계약 경로로만 판매합니다.</span>
+      </li>
+      <li>
+        <span class="when">상시</span>
+        <span class="what">REC 판매계약서, 공급인증서 발급 내역, 설비 운영기간을 정리해 두세요. 전환 여부를 판단하려면 계약기간·단가·해지 조항이 한눈에 보여야 합니다.</span>
+      </li>
+    </ul>
+
+    <h3>소규모(500kW 이하) 사업자에게 달라지는 점</h3>
+    <ul>
+      <li><strong>별도 계약시장</strong>이 마련됩니다. 대형 사업자와 같은 입찰에서 경쟁하지 않습니다. 다만 상한가는 일반 시장과 같아 소규모끼리 가격 경쟁을 하게 됩니다.</li>
+      <li><strong>통합사업자(집합자원)</strong>로 여러 소규모 설비를 묶어 참여하는 방식이 추진됩니다. 규모가 작을수록 개별 입찰보다 묶음 참여가 유리할 수 있습니다.</li>
+      <li><strong>REC 가중치는 우대가격으로 전환</strong>되는 방향입니다. 지붕·수상·영농형, 계통 여유지역, 주민참여 사업 등이 우대 항목으로 거론됩니다.</li>
+      <li>기존 설비의 전환계약은 <strong>운영기간이 길수록 계약기간이 짧아집니다.</strong> 7년 운영한 설비라면 잔여 13년 계약입니다.</li>
+    </ul>
+
+    <div class="tip">현물 의존도가 높은 설비라면 지금 할 일은 하나입니다. 현재 REC 판매 단가와 계약 만료 시점을 적어 두고, 이 계산기로 '전환 시점별로 얼마를 포기하는지'를 미리 계산해 두는 것입니다.</div>
+  </section>
+
+  <!-- ================= 의사결정 가이드 ================= -->
+  <section class="card article" aria-labelledby="guide-title">
+    <h2 id="guide-title">현물 vs 전환입찰, 상황별 판단표</h2>
+    <p>정답은 설비마다 다릅니다. 아래 조건 중 본인에게 해당하는 줄을 먼저 찾아보세요.</p>
+    <div class="table-scroll">
+      <table>
+        <caption>본인 설비 조건에 해당하는 줄을 먼저 찾아보세요.</caption>
+        <thead>
+          <tr>
+            <th scope="col">상황</th>
+            <th scope="col">유리한 쪽</th>
+            <th scope="col">이유</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>REC 현물가가 계약단가 환산치보다 높다</td>
+            <td class="pos">현물 유지</td>
+            <td>실효단가가 계약단가를 웃도는 동안은 현물이 이득입니다. 다만 2029년 종료 시점은 남습니다.</td>
+          </tr>
+          <tr>
+            <td>대출 원리금 부담이 커 DSCR이 1.2 미만</td>
+            <td>고정가격</td>
+            <td>매출 변동을 없애 상환 계획을 고정할 수 있습니다. 수익 극대화보다 부도 위험 회피가 먼저입니다.</td>
+          </tr>
+          <tr>
+            <td>운영 10년 이상, 잔여 계약기간이 짧다</td>
+            <td class="muted">현물·PPA 검토</td>
+            <td>20년에서 운영기간을 뺀 만큼만 계약되므로 고정계약의 이점이 줄어듭니다.</td>
+          </tr>
+          <tr>
+            <td>전환입찰 상한가가 매년 낮아질 것으로 보인다</td>
+            <td>조기 전환</td>
+            <td>늦게 참여할수록 낮은 단가를 받습니다. 2027년 1차가 가장 높습니다.</td>
+          </tr>
+          <tr>
+            <td>500kW 이하 소규모다</td>
+            <td>별도 시장·통합 참여</td>
+            <td>소규모 전용 계약시장과 통합사업자(VPP) 제도를 활용하면 경쟁 부담을 낮출 수 있습니다.</td>
+          </tr>
+          <tr>
+            <td>REC 발급 기한이 임박한 설비다</td>
+            <td class="muted">우선 검사 완료</td>
+            <td>사용전검사를 마쳐야 REC 발급이 유지됩니다. 기한은 설비 유형과 입찰 선정 여부에 따라 다릅니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="card article" aria-labelledby="faq-title">
+    <h2 id="faq-title">자주 묻는 질문</h2>
+
+    <details>
+      <summary>REC 현물시장이 2029년 말에 끝나면 지금 설비는 어떻게 되나요?</summary>
+      <p>기존 설비의 REC 발급·거래는 최대 20년까지 보장됩니다. 다만 현물시장에서 사고파는 경로는 2029년 12월 31일까지만 열립니다. 그 전에 ①전환입찰로 장기 고정가격 계약을 맺거나 ②기업 PPA를 체결하는 방식으로 판로를 바꿔야 합니다. 현물시장이 끝난 뒤에도 REC 발급 자체는 계속될 수 있지만, 팔 곳이 계약시장으로 바뀐다고 이해하면 됩니다.</p>
+    </details>
+
+    <details>
+      <summary>전환입찰은 누가 참여할 수 있고 계약기간은 어떻게 정해지나요?</summary>
+      <p>정부입찰 계약이 없는 현물 설비가 대상입니다. 2027년부터 2029년 상반기까지 매년 한 차례씩 모두 세 번 열리고, 2029년 하반기에는 남은 설비를 대상으로 직전 평균 낙찰가를 넘지 않는 선에서 무경쟁 전환계약을 맺는 방안이 제시됐습니다. 계약기간은 원칙적으로 20년에서 이미 운영한 기간을 뺀 값입니다. 상한가는 연차별로 낮추는 방안이 검토되고 있어, 늦게 참여할수록 단가가 낮아질 수 있습니다.</p>
+    </details>
+
+    <details>
+      <summary>500kW 이하 소규모 설비는 별도 시장이 생기면 유리해지나요?</summary>
+      <p>대형 사업자와 같은 입찰에서 경쟁하지 않는다는 점은 유리합니다. 다만 상한가는 일반 시장과 같기 때문에 소규모 사업자끼리 가격 경쟁을 하게 됩니다. 여러 설비를 묶어 통합사업자(집합자원)로 참여하는 방식이 추진되고 있어, 100kW급 한 기라도 묶음 참여로 경쟁 부담을 낮출 여지가 있습니다.</p>
+    </details>
+
+    <details>
+      <summary>SMP와 REC는 실제로 어떻게 정산되나요?</summary>
+      <p>전력 판매 대금은 시간대별 SMP로 정산되고, REC는 발급량에 현물시장 가격을 곱해 정산됩니다. 즉 현물 수입은 '발전량 × SMP + 발전량(MWh) × 가중치 × REC 가격'입니다. 고정가격 계약은 이 둘을 합친 단일 단가(원/kWh)로 계약기간 동안 정산하므로, SMP가 오르면 손해가 되고 REC가 떨어지면 이득이 되는 구조입니다.</p>
+    </details>
+
+    <details>
+      <summary>고정가격과 현물 중 무엇이 유리한지는 무엇으로 판단하나요?</summary>
+      <p>세 가지를 봅니다. 첫째, 현물 실효단가(SMP + REC × 가중치 ÷ 1,000)가 계약단가보다 높은지. 둘째, REC가 어디까지 떨어지면 고정가격이 역전되는지(손익분기 REC 단가). 셋째, 대출 원리금 대비 DSCR이 1.2를 넘는지입니다. 실효단가가 높아도 DSCR이 1.0에 가깝다면 시세 하락 시 상환이 막히므로 고정계약이 안전합니다.</p>
+    </details>
+  </section>
+
+  <footer class="foot">
+    <p><strong>자료 출처</strong> · 기후에너지환경부·한국에너지공단 「2027년도 재생에너지 보급 제도 및 정책 설명회」 자료집(2026.11.27) 및 보도자료, 재생에너지 개발·이용·보급 촉진법 시행규칙 일부개정령안 입법예고(2026.9.23), 전력거래소 REC 현물시장 시세(2026.11.26 종가 70,900원), 2026년 1차 태양광 경쟁입찰 낙찰 결과(육지 상한가 147.686원·평균 낙찰가 146.92원).</p>
+    <p><strong>면책</strong> · 이 계산기는 공개된 자료를 바탕으로 한 참고용 도구입니다. 정부 고시와 입찰 공고는 초안 단계이며 실제 계약 조건과 다를 수 있습니다. 세금·감가상각·계통 비용·한계발전 손실은 반영하지 않았습니다. 투자 판단과 계약 체결의 책임은 사업자에게 있으며, 최종 확인은 한국에너지공단 공고문과 계약서 원문으로 하시기 바랍니다.</p>
+    <p>마지막 업데이트 2026-12-02 · 계산은 브라우저에서만 실행됩니다.</p>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "REC 현물시장이 2029년 말에 끝나면 지금 설비는 어떻게 되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "기존 설비의 REC 발급·거래는 최대 20년까지 보장되지만, 현물시장 판매 경로는 2029년 12월 31일까지만 열립니다. 그 전에 전환입찰로 장기 고정가격 계약을 맺거나 기업 PPA를 체결해 판로를 바꿔야 합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "전환입찰은 누가 참여할 수 있고 계약기간은 어떻게 정해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "정부입찰 계약이 없는 현물 설비가 대상입니다. 2027년부터 2029년 상반기까지 연 1회씩 세 번 열리고, 계약기간은 20년에서 이미 운영한 기간을 뺀 값입니다. 상한가는 연차별로 낮아질 수 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "500kW 이하 소규모 설비는 별도 시장이 생기면 유리해지나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "대형 사업자와 경쟁하지 않는 별도 계약시장이 마련되지만 상한가는 일반 시장과 같아 소규모 사업자끼리 가격 경쟁을 하게 됩니다. 여러 설비를 묶은 통합사업자로 참여하는 방식이 추진되고 있어, 100kW급 한 기라도 묶음 참여로 경쟁 부담을 낮출 여지가 있습니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "SMP와 REC는 실제로 어떻게 정산되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "전력 판매 대금은 시간대별 SMP로 정산되고 REC는 발급량에 현물시장 가격을 곱해 정산됩니다. 즉 현물 수입은 발전량 곱하기 SMP와 발전량(MWh) 곱하기 가중치 곱하기 REC 가격의 합입니다. 고정가격 계약은 두 값을 합친 단일 단가로 계약기간 동안 정산합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "고정가격과 현물 중 무엇이 유리한지는 무엇으로 판단하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "현물 실효단가가 계약단가보다 높은지, REC가 어디까지 떨어지면 고정가격이 역전되는지, 대출 원리금 대비 DSCR이 1.2를 넘는지를 함께 봅니다. 실효단가가 높아도 DSCR이 1.0에 가깝다면 시세 하락 시 상환이 막히므로 고정가격 계약이 안전합니다."
+      }
+    }
+  ]
+}
+</script>
+
+<script>
+/* ==CORE-START== */
+var SolarCore = (function () {
+  'use strict';
+
+  var DEFAULTS = {
+    cap: 100, hours: 3.6, years: 0,
+    smp: 145, rec: 70900, weight: 1, fixed: 146.9,
+    om: 12000, loanAmt: 0, loanRate: 4.5, loanTerm: 15
+  };
+
+  function num(v, d) {
+    if (v === '' || v === null || typeof v === 'undefined') return (typeof d === 'number' ? d : 0);
+    var n = parseFloat(String(v).replace(/,/g, ''));
+    return isFinite(n) ? n : (typeof d === 'number' ? d : 0);
+  }
+  function pos(v) { return v > 0 ? v : 0; }
+
+  /* 원리금균등 방식의 연간 상환액 */
+  function annuity(principal, ratePct, years) {
+    principal = pos(principal); years = pos(years);
+    var n = Math.round(years * 12);
+    if (principal <= 0 || n <= 0) return 0;
+    var r = pos(ratePct) / 100 / 12;
+    if (r === 0) return principal / n * 12;
+    return principal * r / (1 - Math.pow(1 + r, -n)) * 12;
+  }
+
+  function spotRevenue(smp, rec, w, E) {
+    return E * smp + (E / 1000) * w * rec;
+  }
+
+  function scenarioList() {
+    return [
+      { key: 'down15', label: 'SMP·REC 동시 −15%', s: 0.85, r: 0.85 },
+      { key: 'smpdown', label: 'SMP만 −15%', s: 0.85, r: 1 },
+      { key: 'recdown', label: 'REC만 −15%', s: 1, r: 0.85 },
+      { key: 'base', label: '기준', s: 1, r: 1 },
+      { key: 'recup', label: 'REC만 +15%', s: 1, r: 1.15 },
+      { key: 'smpup', label: 'SMP만 +15%', s: 1.15, r: 1 },
+      { key: 'up15', label: 'SMP·REC 동시 +15%', s: 1.15, r: 1.15 }
+    ];
+  }
+
+  function calc(input) {
+    var i = input || {};
+    var cap = pos(num(i.cap, DEFAULTS.cap));
+    var hours = pos(num(i.hours, DEFAULTS.hours));
+    var years = pos(num(i.years, DEFAULTS.years));
+    var smp = pos(num(i.smp, DEFAULTS.smp));
+    var rec = pos(num(i.rec, DEFAULTS.rec));
+    var w = pos(num(i.weight, DEFAULTS.weight));
+    var fixed = pos(num(i.fixed, DEFAULTS.fixed));
+    var om = pos(num(i.om, DEFAULTS.om));
+    var loanAmt = pos(num(i.loanAmt, DEFAULTS.loanAmt));
+    var loanRate = pos(num(i.loanRate, DEFAULTS.loanRate));
+    var loanTerm = pos(num(i.loanTerm, DEFAULTS.loanTerm));
+
+    var E = cap * hours * 365;              /* kWh/년 */
+    var recQty = (E / 1000) * w;            /* REC/년 */
+    var omTotal = cap * om;                 /* 원/년 */
+    var loanAnnual = annuity(loanAmt, loanRate, loanTerm);
+
+    var spotRev = spotRevenue(smp, rec, w, E);
+    var fixedRev = E * fixed;
+    var netSpot = spotRev - omTotal - loanAnnual;
+    var netFixed = fixedRev - omTotal - loanAnnual;
+
+    var spotEff = E > 0 ? spotRev / E : 0;          /* 원/kWh */
+    var recUnit = smp + (rec * w) / 1000;           /* 원/kWh 환산 */
+
+    var dscrSpot = loanAnnual > 0 ? (spotRev - omTotal) / loanAnnual : null;
+    var dscrFixed = loanAnnual > 0 ? (fixedRev - omTotal) / loanAnnual : null;
+
+    var beRecVsFixed = w > 0 ? (fixed - smp) * 1000 / w : null;
+    var beRecLoanSpot = (w > 0 && E > 0) ? ((omTotal + loanAnnual) / E - smp) * 1000 / w : null;
+    var beFixedLoan = E > 0 ? (omTotal + loanAnnual) / E : null;
+
+    var diff = netSpot - netFixed;
+    var diffPct = netFixed !== 0 ? (diff / Math.abs(netFixed)) * 100 : null;
+    var ratio = fixedRev > 0 ? spotRev / fixedRev : 0;
+
+    var sens = [];
+    var list = scenarioList();
+    for (var k = 0; k < list.length; k++) {
+      var s = list[k];
+      var rev = spotRevenue(smp * s.s, rec * s.r, w, E);
+      sens.push({
+        key: s.key,
+        label: s.label,
+        smp: smp * s.s,
+        rec: rec * s.r,
+        revenue: rev,
+        net: rev - omTotal - loanAnnual,
+        diff: rev - fixedRev,
+        dscr: loanAnnual > 0 ? (rev - omTotal) / loanAnnual : null
+      });
+    }
+
+    return {
+      inputs: { cap: cap, hours: hours, years: years, smp: smp, rec: rec, weight: w,
+                fixed: fixed, om: om, loanAmt: loanAmt, loanRate: loanRate, loanTerm: loanTerm },
+      energyKwh: E,
+      energyMwh: E / 1000,
+      recQty: recQty,
+      omTotal: omTotal,
+      loanAnnual: loanAnnual,
+      spotRevenue: spotRev,
+      fixedRevenue: fixedRev,
+      netSpot: netSpot,
+      netFixed: netFixed,
+      spotMonthly: spotRev / 12,
+      fixedMonthly: fixedRev / 12,
+      netSpotMonthly: netSpot / 12,
+      netFixedMonthly: netFixed / 12,
+      spotEffPrice: spotEff,
+      recUnitPrice: recUnit,
+      dscrSpot: dscrSpot,
+      dscrFixed: dscrFixed,
+      beRecVsFixed: beRecVsFixed,
+      beRecLoanSpot: beRecLoanSpot,
+      beFixedLoan: beFixedLoan,
+      diff: diff,
+      diffPct: diffPct,
+      ratio: ratio,
+      contractYears: Math.max(0, 20 - years),
+      cum20Diff: diff * 20,
+      sensitivity: sens
+    };
+  }
+
+  /* 판단: spot | fixed | even | none */
+  function recommend(r) {
+    if (!r || !(r.energyKwh > 0) || !(r.fixedRevenue > 0)) {
+      return { key: 'none', ratio: 0 };
+    }
+    var ratio = r.spotRevenue / r.fixedRevenue;
+    var key = ratio >= 1.05 ? 'spot' : (ratio <= 0.95 ? 'fixed' : 'even');
+    return { key: key, ratio: ratio };
+  }
+
+  /* 숫자 포맷 (브라우저 Intl 없이도 동작) */
+  function fmt(n, d) {
+    if (n === null || typeof n === 'undefined' || !isFinite(n)) return '–';
+    var digits = typeof d === 'number' ? d : 0;
+    var neg = n < 0;
+    var s = Math.abs(n).toFixed(digits);
+    var parts = s.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return (neg ? '-' : '') + parts.join('.');
+  }
+  function won(n) {
+    if (n === null || typeof n === 'undefined' || !isFinite(n)) return '–';
+    return fmt(Math.round(n), 0) + '원';
+  }
+  function short(n) {
+    if (n === null || typeof n === 'undefined' || !isFinite(n)) return '–';
+    var a = Math.abs(n);
+    if (a >= 100000000) return fmt(n / 100000000, 2) + '억원';
+    if (a >= 10000) return fmt(n / 10000, 0) + '만원';
+    return fmt(n, 0) + '원';
+  }
+  function signed(n) {
+    if (n === null || typeof n === 'undefined' || !isFinite(n)) return '–';
+    var v = Math.round(n);
+    return (v > 0 ? '+' : (v < 0 ? '−' : '')) + fmt(Math.abs(v), 0) + '원';
+  }
+
+  return {
+    DEFAULTS: DEFAULTS,
+    calc: calc,
+    recommend: recommend,
+    annuity: annuity,
+    fmt: fmt,
+    won: won,
+    short: short,
+    signed: signed
+  };
+})();
+/* ==CORE-END== */
+
+/* ==UI-START== */
+(function () {
+  'use strict';
+
+  var Core = SolarCore;
+  var doc = document;
+
+  function $(id) { return doc.getElementById(id); }
+  function each(nodes, fn) {
+    for (var i = 0; i < nodes.length; i++) fn(nodes[i], i);
+  }
+  function setText(id, txt) {
+    var el = $(id);
+    if (el) el.textContent = txt;
+  }
+
+  var FIELDS = ['cap', 'hours', 'years', 'smp', 'rec', 'weight', 'fixed', 'om', 'loanAmt', 'loanRate', 'loanTerm'];
+
+  function readInputs() {
+    var out = {};
+    for (var i = 0; i < FIELDS.length; i++) {
+      var el = $(FIELDS[i]);
+      out[FIELDS[i]] = el ? el.value : '';
+    }
+    return out;
+  }
+
+  function pctText(r) {
+    var d = Math.abs(r.ratio - 1) * 100;
+    return Core.fmt(d, 1) + '%';
+  }
+
+  function renderVerdict(r, rec) {
+    var box = $('verdict');
+    var title = $('verdict-title');
+    var body = $('verdict-body');
+    var ul = $('verdict-points');
+    if (!box || !title || !body || !ul) return;
+
+    box.className = 'verdict ' + rec.key;
+    ul.innerHTML = '';
+
+    var points = [];
+    var i;
+
+    if (rec.key === 'none') {
+      title.textContent = '설비 용량과 발전시간을 입력하면 판단이 나옵니다';
+      body.textContent = '용량(kW)과 일평균 발전시간을 0보다 크게 넣어 주세요.';
+      return;
+    }
+
+    if (rec.key === 'spot') {
+      title.textContent = '지금 시세라면 현물 판매가 ' + pctText(r) + ' 유리합니다';
+      body.textContent = '현물 실효단가 ' + Core.fmt(r.spotEffPrice, 1) + '원/kWh가 계약단가 ' +
+        Core.fmt(r.inputs.fixed, 1) + '원/kWh보다 높습니다. 연 ' + Core.short(r.diff) + ' 차이입니다.';
+      if (r.beRecVsFixed !== null) {
+        points.push('REC 현물이 ' + Core.fmt(Math.max(0, r.beRecVsFixed), 0) + '원/REC 아래로 내려가야 고정가격이 역전됩니다. 현재 ' + Core.fmt(r.inputs.rec, 0) + '원입니다.');
+      }
+      points.push('다만 REC 현물시장은 2029-12-31에 끝납니다. 전환입찰은 2027·2028·2029 상반기 연 1회, 2029년 하반기 잔여분 매입으로 예고돼 있습니다.');
+    } else if (rec.key === 'fixed') {
+      title.textContent = '지금 조건이라면 고정가격 계약이 ' + pctText(r) + ' 유리합니다';
+      body.textContent = '현물 실효단가 ' + Core.fmt(r.spotEffPrice, 1) + '원/kWh가 계약단가 ' +
+        Core.fmt(r.inputs.fixed, 1) + '원/kWh보다 낮습니다. 지금 계약하면 연 ' + Core.short(Math.abs(r.diff)) + '을 더 받습니다.';
+      if (r.beRecVsFixed !== null) {
+        points.push('REC 현물이 ' + Core.fmt(Math.max(0, r.beRecVsFixed), 0) + '원/REC을 넘으면 현물이 다시 유리해집니다. 현재 ' + Core.fmt(r.inputs.rec, 0) + '원입니다.');
+      }
+      points.push('계약기간은 20년에서 운영기간 ' + Core.fmt(r.inputs.years, 0) + '년을 뺀 ' + Core.fmt(r.contractYears, 0) + '년입니다.');
+    } else {
+      title.textContent = '현물과 고정가격 차이가 ±5% 안쪽입니다';
+      body.textContent = '실효단가 ' + Core.fmt(r.spotEffPrice, 1) + '원/kWh vs 계약단가 ' +
+        Core.fmt(r.inputs.fixed, 1) + '원/kWh. 수익 차이는 연 ' + Core.short(Math.abs(r.diff)) + ' 수준입니다.';
+      points.push('차이가 작다면 수익보다 상환 안정성을 기준으로 고르는 편이 낫습니다. 대출이 있다면 DSCR을 보세요.');
+    }
+
+    if (r.loanAnnual > 0 && r.dscrSpot !== null) {
+      var d = 'DSCR — 현물 ' + Core.fmt(r.dscrSpot, 2) + ' / 고정 ' + Core.fmt(r.dscrFixed, 2) + '. ';
+      if (Math.min(r.dscrSpot, r.dscrFixed) < 1) {
+        d += '1.0 미만이면 원리금 상환이 어렵습니다.';
+      } else if (Math.min(r.dscrSpot, r.dscrFixed) < 1.2) {
+        d += '1.2 미만은 여유가 크지 않은 수준입니다.';
+      } else {
+        d += '1.2 이상으로 상환 여력이 있습니다.';
+      }
+      points.push(d);
+    } else {
+      points.push('대출 잔액을 넣으면 원리금 상환 커버리지(DSCR)까지 함께 계산합니다.');
+    }
+
+    if (r.inputs.years > 0) {
+      points.push('운영 ' + Core.fmt(r.inputs.years, 0) + '년 경과 → 전환계약 잔여기간 약 ' + Core.fmt(r.contractYears, 0) + '년. 늦게 참여할수록 계약기간이 짧고 상한가도 낮아질 수 있습니다.');
+    }
+
+    for (i = 0; i < points.length; i++) {
+      var li = doc.createElement('li');
+      li.textContent = points[i];
+      ul.appendChild(li);
+    }
+  }
+
+  function renderSensitivity(r) {
+    var body = $('sens-body');
+    if (!body) return;
+    var rows = r.sensitivity;
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var s = rows[i];
+      var cls = s.key === 'base' ? ' class="base"' : '';
+      var diffCls = s.diff >= 0 ? 'pos' : 'neg';
+      html += '<tr' + cls + '>' +
+        '<td>' + s.label + '</td>' +
+        '<td class="num">' + Core.fmt(s.smp, 1) + '</td>' +
+        '<td class="num">' + Core.fmt(s.rec, 0) + '</td>' +
+        '<td class="num">' + Core.fmt(Math.round(s.revenue), 0) + '</td>' +
+        '<td class="num">' + Core.fmt(Math.round(s.net), 0) + '</td>' +
+        '<td class="num ' + diffCls + '">' + Core.signed(s.diff) + '</td>' +
+        '<td class="num">' + (s.dscr === null ? '–' : Core.fmt(s.dscr, 2)) + '</td>' +
+        '</tr>';
+    }
+    body.innerHTML = html;
+  }
+
+  function render(r, rec) {
+    setText('kpi-spot-net', Core.short(r.netSpot));
+    setText('kpi-spot-net-sub', Core.won(Math.round(r.netSpot)));
+    setText('kpi-fixed-net', Core.short(r.netFixed));
+    setText('kpi-fixed-net-sub', Core.won(Math.round(r.netFixed)));
+    setText('kpi-diff', Core.signed(r.diff));
+    setText('kpi-diff-sub', r.diffPct === null ? '–' : '고정 대비 ' + (r.diffPct >= 0 ? '+' : '−') + Core.fmt(Math.abs(r.diffPct), 1) + '%');
+
+    setText('spot-rev', Core.won(Math.round(r.spotRevenue)));
+    setText('spot-rev-m', Core.won(Math.round(r.spotMonthly)));
+    setText('spot-net', Core.won(Math.round(r.netSpot)));
+    setText('spot-net-m', Core.won(Math.round(r.netSpotMonthly)) + ' / 월');
+    setText('spot-eff', Core.fmt(r.spotEffPrice, 1) + '원/kWh');
+    setText('spot-rec', Core.fmt(r.recQty, 1) + '개 (' + Core.fmt(r.energyMwh, 1) + 'MWh)');
+    setText('spot-dscr', r.dscrSpot === null ? '대출 없음' : Core.fmt(r.dscrSpot, 2));
+
+    setText('fixed-rev', Core.won(Math.round(r.fixedRevenue)));
+    setText('fixed-rev-m', Core.won(Math.round(r.fixedMonthly)));
+    setText('fixed-net', Core.won(Math.round(r.netFixed)));
+    setText('fixed-net-m', Core.won(Math.round(r.netFixedMonthly)) + ' / 월');
+    setText('fixed-price-out', Core.fmt(r.inputs.fixed, 1) + '원/kWh');
+    setText('fixed-cum', Core.short(r.fixedRevenue * 20));
+    setText('fixed-dscr', r.dscrFixed === null ? '대출 없음' : Core.fmt(r.dscrFixed, 2));
+    setText('fixed-sub', '전환계약 잔여기간 ' + Core.fmt(r.contractYears, 0) + '년 (20년 − 운영 ' + Core.fmt(r.inputs.years, 0) + '년)');
+
+    setText('result-basis', '연 ' + Core.fmt(Math.round(r.energyKwh), 0) + 'kWh · REC ' + Core.fmt(r.recQty, 1) + '개 기준');
+    setText('cost-line', '연 유지관리비 ' + Core.won(Math.round(r.omTotal)) + ' · 연 원리금 ' +
+      (r.loanAnnual > 0 ? Core.won(Math.round(r.loanAnnual)) : '없음') + ' · 감가상각·세금 제외');
+
+    setText('be-rec', r.beRecVsFixed === null ? '–' : Core.fmt(r.beRecVsFixed, 0) + '원/REC');
+    setText('be-rec-loan', r.beRecLoanSpot === null ? '–' :
+      (r.beRecLoanSpot <= 0 ? '해당 없음 (REC 0원에서도 충당)' : Core.fmt(r.beRecLoanSpot, 0) + '원/REC'));
+    setText('be-fixed-loan', r.beFixedLoan === null ? '–' : Core.fmt(r.beFixedLoan, 1) + '원/kWh');
+    setText('be-ratio', Core.fmt(r.spotEffPrice, 1) + ' / ' + Core.fmt(r.inputs.fixed, 1) + '원/kWh');
+    setText('be-cum', Core.short(r.cum20Diff) + ' (' + Core.signed(r.cum20Diff) + ')');
+
+    var comment = $('be-comment');
+    if (comment) {
+      if (!(r.energyKwh > 0) || !(r.fixedRevenue > 0)) {
+        comment.textContent = '값을 입력하면 해석 문장이 나옵니다.';
+      } else if (r.beRecVsFixed !== null && r.beRecVsFixed <= 0) {
+        comment.textContent = '계약단가가 SMP보다 낮습니다. REC 가격과 상관없이 현물이 유리한 조건입니다.';
+      } else if (r.beRecVsFixed !== null && r.beRecVsFixed < r.inputs.rec) {
+        comment.textContent = 'REC가 ' + Core.fmt(Math.max(0, r.beRecVsFixed), 0) + '원 아래로 떨어져야 고정가격이 유리해집니다. 현재 ' +
+          Core.fmt(r.inputs.rec, 0) + '원이므로 하락 폭이 ' + Core.fmt((1 - r.beRecVsFixed / (r.inputs.rec || 1)) * 100, 0) + '%를 넘어야 역전됩니다.';
+      } else {
+        comment.textContent = 'REC가 ' + Core.fmt(Math.max(0, r.beRecVsFixed), 0) + '원을 넘으면 현물이 유리합니다. 현재 ' +
+          Core.fmt(r.inputs.rec, 0) + '원입니다.';
+      }
+    }
+
+    renderSensitivity(r);
+    renderVerdict(r, rec);
+  }
+
+  function update() {
+    var r = Core.calc(readInputs());
+    render(r, Core.recommend(r));
+  }
+
+  function syncChips() {
+    var capEl = $('cap');
+    var val = capEl ? parseFloat(capEl.value) : NaN;
+    each(doc.querySelectorAll('.chip[data-cap]'), function (b) {
+      var on = parseFloat(b.getAttribute('data-cap')) === val;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function bind() {
+    var form = $('calc-form');
+    if (form) {
+      form.addEventListener('input', function () { syncChips(); update(); });
+      form.addEventListener('change', function () { syncChips(); update(); });
+      form.addEventListener('submit', function (e) { if (e.preventDefault) e.preventDefault(); });
+    }
+
+    each(doc.querySelectorAll('.chip[data-cap]'), function (btn) {
+      btn.addEventListener('click', function () {
+        var capEl = $('cap');
+        if (capEl) capEl.value = btn.getAttribute('data-cap');
+        syncChips();
+        update();
+      });
+    });
+
+    var reset = $('btn-reset');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        var d = Core.DEFAULTS;
+        function put(id, v) { var el = $(id); if (el) el.value = v; }
+        put('cap', d.cap); put('hours', d.hours); put('years', d.years);
+        put('smp', d.smp); put('rec', d.rec); put('weight', d.weight); put('fixed', d.fixed);
+        put('om', d.om); put('loanAmt', d.loanAmt); put('loanRate', d.loanRate); put('loanTerm', d.loanTerm);
+        syncChips();
+        update();
+      });
+    }
+
+    var print = $('btn-print');
+    if (print) {
+      print.addEventListener('click', function () {
+        if (typeof window !== 'undefined' && window.print) window.print();
+      });
+    }
+  }
+
+  if (doc.readyState === 'loading' && doc.addEventListener) {
+    doc.addEventListener('DOMContentLoaded', function () { bind(); syncChips(); update(); });
+  } else {
+    bind(); syncChips(); update();
+  }
+
+  if (typeof window !== 'undefined') window.__solarUpdate = update;
+})();
+/* ==UI-END== */
+</script>
+</body>
+</html>
