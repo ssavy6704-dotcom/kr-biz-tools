@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#110E0B">
+<title>조선 타짜 · 1분 맛보기 체험판</title>
+<style>
+:root{
+  --ink:#110E0B;
+  --card:#1C1713;
+  --card2:#241D17;
+  --gold:#D4AF37;
+  --gold-soft:rgba(212,175,55,.38);
+  --red:#C22727;
+  --paper:#F3EAD8;
+  --muted:#A2957E;
+  --line:rgba(212,175,55,.22);
+  --font-title:'Hahmlet','Nanum Myeongjo','Noto Serif KR','Apple SD Gothic Neo',serif;
+  --font-body:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  --font-brush:'Nanum Brush Script','Hahmlet','Apple SD Gothic Neo',cursive;
+  --font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{overflow-x:hidden;background:var(--ink)}
+body{
+  margin:0;padding:0;overflow-x:hidden;min-height:100%;
+  background:var(--ink);color:var(--paper);
+  font-family:var(--font-body);font-size:15px;line-height:1.5;
+  -webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.9;
+  background-image:
+    radial-gradient(ellipse at 18% -8%, rgba(212,175,55,.10), transparent 46%),
+    radial-gradient(ellipse at 86% 104%, rgba(194,39,39,.13), transparent 52%),
+    radial-gradient(ellipse at 50% 42%, rgba(90,60,30,.12), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(243,234,216,.018) 0 1px, transparent 1px 3px);
+}
+body.modal-open{overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,p{margin:0}
+small{font-size:.82em}
+
+.app{
+  position:relative;z-index:1;
+  max-width:480px;margin:0 auto;
+  padding:0 14px calc(30px + env(safe-area-inset-bottom));
+}
+
+/* ── 헤더 ─────────────────────────────── */
+.hdr{
+  position:sticky;top:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 0 9px;
+  background:linear-gradient(180deg,rgba(17,14,11,.99) 60%,rgba(17,14,11,.86));
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.seal{
+  flex:none;width:33px;height:33px;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  writing-mode:vertical-rl;text-orientation:upright;
+  font-family:var(--font-brush);font-size:12px;line-height:1;letter-spacing:-1px;color:#F8E9C8;
+  background:linear-gradient(150deg,#C22727,#8b1a1a);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16), 0 3px 10px rgba(194,39,39,.28);
+}
+.brand-txt{min-width:0}
+.brand h1{
+  font-family:var(--font-title);font-weight:700;font-size:20px;line-height:1.1;letter-spacing:.07em;
+  background:linear-gradient(180deg,#F8ECCF 10%,#D4AF37 92%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand p{font-size:10px;color:var(--muted);letter-spacing:.03em;margin-top:3px;white-space:nowrap}
+.style-sw{flex:none;display:flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(28,23,19,.92)}
+.style-sw button{
+  padding:6px 8px;border-radius:999px;font-size:10px;letter-spacing:.01em;color:var(--muted);
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.style-sw button.on{
+  background:linear-gradient(165deg,#E8CC70,#C9A227);color:#241A08;font-weight:700;
+  box-shadow:0 2px 8px rgba(212,175,55,.25);
+}
+
+/* ── 탭 ───────────────────────────────── */
+.tabs{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+  margin:10px 0 12px;padding:4px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(28,23,19,.72);
+}
+.tabs button{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  padding:9px 2px;border-radius:9px;font-size:11.5px;letter-spacing:-.01em;color:var(--muted);
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+.tabs button.on{
+  background:linear-gradient(180deg,rgba(212,175,55,.20),rgba(212,175,55,.07));
+  color:#F5E3B6;box-shadow:inset 0 0 0 1px rgba(212,175,55,.36);
+}
+.tab{display:none}
+.tab.on{display:block;animation:fade .28s ease}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* ── 공통 텍스트 ───────────────────────── */
+.kick{
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--gold);opacity:.9;
+}
+.sub{font-size:12px;color:var(--muted);line-height:1.55}
+
+/* ── 카드 ─────────────────────────────── */
+.card{
+  position:relative;display:block;padding:0;aspect-ratio:5/8;border-radius:7px;overflow:hidden;
+  background:var(--card);border:1px solid rgba(212,175,55,.22);
+  box-shadow:0 6px 14px rgba(0,0,0,.48);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+button.card:active{transform:translateY(1px) scale(.985)}
+.card.can-match{
+  border-color:rgba(212,175,55,.92);
+  box-shadow:0 0 0 1px rgba(212,175,55,.45), 0 8px 18px rgba(212,175,55,.20);
+}
+.card.can-match::after{
+  content:'짝';position:absolute;top:3px;left:3px;z-index:2;
+  padding:1px 4px 2px;border-radius:3px;font-size:9px;font-weight:800;color:#241A08;letter-spacing:0;
+  background:linear-gradient(180deg,#F0D679,#C9A227);box-shadow:0 1px 4px rgba(0,0,0,.4);
+}
+
+/* ── 상대 선택 ─────────────────────────── */
+.foe-pick{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.foe-pick .lbl{flex:none;font-family:var(--font-mono);font-size:9px;letter-spacing:.16em;color:var(--muted)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;flex:1;min-width:0}
+.chip{
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:6px 2px;border:1px solid var(--line);border-radius:8px;background:rgba(28,23,19,.7);
+  transition:.2s;min-width:0;
+}
+.chip b{font-size:11.5px;font-weight:600;color:#DCCDB0;white-space:nowrap}
+.chip em{font-style:normal;font-size:8.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.chip.on{border-color:rgba(212,175,55,.75);background:linear-gradient(180deg,rgba(212,175,55,.18),rgba(212,175,55,.04))}
+.chip.on b{color:#F5E3B6}
+
+/* ── 판 ───────────────────────────────── */
+.play-grid{display:grid;gap:12px}
+.board{
+  position:relative;padding:11px 10px 12px;border-radius:14px;
+  border:1px solid rgba(212,175,55,.24);
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(194,39,39,.16), rgba(0,0,0,0) 62%),
+    linear-gradient(180deg,rgba(32,25,20,.92),rgba(21,16,13,.95));
+  box-shadow:inset 0 1px 0 rgba(243,234,216,.05), 0 14px 30px rgba(0,0,0,.45);
+}
+.foe-row{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.foe-av{
+  flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-brush);font-size:17px;color:#F3E3BE;
+  background:radial-gradient(circle at 35% 25%,#4a3320,#241a12 70%);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.55);
+}
+.foe-meta{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.foe-meta strong{font-family:var(--font-title);font-size:13.5px;letter-spacing:.02em;color:#F0E2C6}
+.foe-meta span{font-size:9.5px;color:var(--muted)}
+.foe-hand{display:flex;margin-left:auto;padding-left:8px}
+.mini-back{
+  width:14px;height:22px;border-radius:3px;margin-left:-6px;flex:none;
+  border:1px solid rgba(212,175,55,.42);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(240,214,121,.55) 0 1.6px, transparent 2px),
+    repeating-linear-gradient(45deg,rgba(212,175,55,.26) 0 1px,transparent 1px 7px),
+    linear-gradient(160deg,#6d1717,#3f0f0e);
+  box-shadow:0 2px 5px rgba(0,0,0,.45);
+}
+.mini-back:first-child{margin-left:0}
+
+.floor{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:7px;
+  padding:10px 8px;border-radius:12px;
+  background:
+    radial-gradient(ellipse at 50% 40%, rgba(150,35,30,.34), rgba(46,14,12,.85) 72%),
+    repeating-linear-gradient(90deg, rgba(243,234,216,.02) 0 2px, transparent 2px 5px);
+  border:1px solid rgba(212,175,55,.16);
+  box-shadow:inset 0 6px 18px rgba(0,0,0,.55);
+}
+.floor .card{box-shadow:0 5px 12px rgba(0,0,0,.55)}
+
+.hand-wrap{margin-top:11px}
+.hand-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.hand-head span:first-child{font-size:10.5px;letter-spacing:.1em;color:var(--muted)}
+.hand-head span:last-child{font-family:var(--font-mono);font-size:9.5px;color:var(--gold)}
+.hand{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.hand.locked .card{opacity:.5;pointer-events:none;filter:saturate(.8)}
+.hand.locked .card.can-match{opacity:.7}
+
+.caption{
+  margin-top:10px;min-height:34px;padding:7px 10px;border-radius:8px;
+  font-size:11.5px;line-height:1.45;color:#DDD0B6;
+  background:rgba(0,0,0,.28);border-left:2px solid rgba(212,175,55,.6);
+}
+
+/* ── 사이드 패널 ──────────────────────── */
+.side{display:grid;gap:10px}
+.panel{
+  padding:10px 11px;border-radius:11px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(36,29,23,.72),rgba(23,18,15,.86));
+}
+.panel-t{
+  font-size:10px;font-weight:600;letter-spacing:.14em;color:var(--gold);
+  margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.panel-t::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.35),transparent)}
+
+.tally-row{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px dashed rgba(212,175,55,.12)}
+.tally-row:last-of-type{border-bottom:0}
+.t-name{font-size:11.5px;font-weight:600;color:#EADCC0;min-width:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.t-counts{font-family:var(--font-mono);font-size:9.5px;color:var(--muted);flex:1;letter-spacing:-.02em}
+.tally-row b{font-family:var(--font-mono);font-size:15px;color:#F5E3B6;font-weight:600}
+.tally-row b small{font-size:8.5px;color:var(--muted);margin-left:1px}
+.tally-row.foe b{color:#E9B0A8}
+.tally-base{margin-top:6px;font-size:9px;color:rgba(162,149,126,.8);letter-spacing:.01em}
+
+.goal-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;font-size:10.5px}
+.goal-row:last-child{margin-bottom:0}
+.goal-row span:first-child{width:34px;flex:none;color:#C9BB9E}
+.goal-row .bar{flex:1;height:4px;border-radius:2px;background:rgba(243,234,216,.09);overflow:hidden}
+.goal-row .bar i{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#8a6a1e,#E8CC70);transition:width .35s}
+.goal-row em{font-style:normal;font-family:var(--font-mono);font-size:9px;color:var(--muted);width:24px;text-align:right;flex:none}
+.goal-row.done em{color:var(--gold)}
+.goal-row.done span:first-child{color:#F5E3B6}
+
+.log{display:flex;flex-direction:column;gap:5px;max-height:126px;overflow-y:auto;scrollbar-width:thin}
+.log li{font-size:10px;line-height:1.4;color:#B7A98F;padding-left:8px;position:relative}
+.log li::before{content:'';position:absolute;left:0;top:6px;width:3px;height:3px;border-radius:50%;background:rgba(212,175,55,.55)}
+.log li.mine{color:#E2D3B6}
+.log li.empty{color:rgba(162,149,126,.6)}
+.log li.empty::before{display:none}
+.legend{display:none}
+.legend-list li{font-size:10.5px;line-height:1.6;color:#C6B89C}
+.legend-list b{color:#E9D8B2;font-weight:600}
+.legend-list li.dim{font-size:9px;color:rgba(162,149,126,.75);margin-top:3px}
+
+/* ── 버튼 ─────────────────────────────── */
+.actions{display:flex;gap:8px;margin-top:12px}
+.actions .btn{flex:1}
+.btn{
+  padding:11px 14px;border-radius:10px;font-size:12.5px;letter-spacing:.02em;
+  border:1px solid transparent;transition:.18s;text-align:center;
+}
+.btn:active{transform:translateY(1px)}
+.btn.gold{
+  background:linear-gradient(170deg,#ECD482,#C9A227);color:#231A08;font-weight:800;
+  box-shadow:0 6px 18px rgba(212,175,55,.22);
+}
+.btn.ghost{border-color:var(--line);color:#D9CBAF;background:rgba(28,23,19,.62)}
+.btn.ghost:active{background:rgba(212,175,55,.1)}
+
+/* ── 운세 ─────────────────────────────── */
+.fortune-head{margin:2px 0 14px;text-align:center}
+.fortune-head h2{
+  font-family:var(--font-title);font-size:19px;font-weight:700;letter-spacing:.01em;
+  color:#F2E5C9;margin:7px 0 6px;
+}
+.fortune-head .sub{font-size:11.5px}
+.fate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.flip{position:relative;aspect-ratio:5/8;perspective:800px;border-radius:7px;background:none}
+.flip-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.25,1)}
+.flip.on .flip-inner{transform:rotateY(180deg)}
+.flip .face{
+  position:absolute;inset:0;border-radius:7px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:1px solid rgba(212,175,55,.26);box-shadow:0 5px 13px rgba(0,0,0,.5);
+}
+.back-face{
+  display:grid;place-items:center;
+  background-color:#5b1414;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(212,175,55,.30), transparent 58%),
+    repeating-linear-gradient(45deg, rgba(212,175,55,.26) 0 1.5px, transparent 1.5px 10px),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,.20) 0 1.5px, transparent 1.5px 10px),
+    linear-gradient(160deg,#6f1918,#3d0e0d);
+}
+.back-face::after{
+  content:'';position:absolute;inset:5px;border:1px solid rgba(212,175,55,.4);border-radius:4px;
+}
+.back-mark{
+  position:relative;z-index:1;writing-mode:vertical-rl;font-family:var(--font-brush);
+  font-size:12px;letter-spacing:-1px;color:#F2DDA8;text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.front-face{transform:rotateY(180deg);background:var(--card)}
+.front-face img{width:100%;height:100%;object-fit:cover}
+.fate-grid.picked .flip:not(.on){opacity:.3;filter:grayscale(.5)}
+.fate-grid .flip.on{box-shadow:0 0 0 1px rgba(212,175,55,.8),0 10px 24px rgba(212,175,55,.18)}
+
+.fate-result{
+  display:grid;grid-template-columns:112px 1fr;gap:13px;align-items:start;
+  margin-top:16px;padding:13px;border-radius:14px;
+  border:1px solid rgba(212,175,55,.32);
+  background:linear-gradient(155deg,rgba(212,175,55,.10),rgba(194,39,39,.08) 52%,rgba(24,19,16,.94));
+  animation:fade .35s ease;
+}
+.art{position:relative;aspect-ratio:5/8;border-radius:7px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.art img.frame{object-fit:fill;border-radius:0;pointer-events:none}
+.fate-copy{min-width:0}
+.fate-copy h3{
+  font-family:var(--font-title);font-size:14.5px;font-weight:700;line-height:1.35;color:#F4E6C8;
+  margin:4px 0 6px;
+}
+.fate-copy .note{font-size:10.5px;line-height:1.5;color:#C7B99F}
+.meter{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:10px}
+.meter span{flex:none;width:32px;color:var(--muted)}
+.meter i{flex:1;height:4px;border-radius:2px;background:rgba(243,234,216,.1);overflow:hidden}
+.meter i b{display:block;height:100%;border-radius:2px;background:linear-gradient(90deg,#8a6a1e,#E8CC70)}
+.meter em{font-style:normal;font-family:var(--font-mono);font-size:9.5px;color:#E3D1A8;width:20px;text-align:right}
+.fate-line{margin-top:8px;font-size:10.5px;line-height:1.45;color:#E4D6B9}
+.lucky{
+  margin-top:9px;padding-top:8px;border-top:1px dashed rgba(212,175,55,.22);
+  font-size:10.5px;color:var(--muted);
+}
+.lucky b{color:var(--gold);font-size:11.5px;letter-spacing:.02em}
+.lucky small{color:rgba(162,149,126,.85)}
+
+/* ── 도감 ─────────────────────────────── */
+.deck-head{margin:2px 0 14px}
+.deck-head h2{font-family:var(--font-title);font-size:18px;font-weight:700;color:#F2E5C9;margin:6px 0 6px;line-height:1.35}
+.deck-head .sub{font-size:11px}
+.deck-months{display:grid;gap:12px}
+.month{
+  padding:10px 10px 11px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(32,26,21,.7),rgba(22,18,15,.86));
+}
+.month-hd{display:flex;align-items:baseline;gap:7px;margin-bottom:8px}
+.month-hd h3{font-family:var(--font-title);font-size:14px;font-weight:700;color:#EFE0C2;letter-spacing:.01em}
+.month-hd h3 span{font-family:var(--font-body);font-size:11px;font-weight:400;color:var(--muted);margin-left:4px}
+.month-hd em{
+  margin-left:auto;font-style:normal;font-family:var(--font-title);font-size:11px;
+  color:rgba(212,175,55,.8);letter-spacing:.12em;
+}
+.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.deck-card .card-tag{
+  position:absolute;left:0;right:0;bottom:0;z-index:2;padding:8px 0 3px;
+  font-size:9px;font-weight:600;text-align:center;color:#F0E2C4;letter-spacing:.03em;
+  text-shadow:0 1px 2px rgba(0,0,0,.85);
+  background:linear-gradient(180deg,transparent,rgba(8,6,5,.9) 62%);
+}
+
+.frames-panel{margin-top:12px}
+.frame-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.frame-grid figure{margin:0}
+.frame-grid figcaption{margin-top:5px;text-align:center;font-size:9.5px;color:#C6B89C;letter-spacing:.02em}
+.frame-grid .art{aspect-ratio:5/8}
+
+.banner{
+  margin:16px 0 4px;padding:14px;border-radius:14px;
+  border:1px solid rgba(212,175,55,.36);
+  background:
+    radial-gradient(ellipse at 15% 0%, rgba(212,175,55,.18), transparent 60%),
+    linear-gradient(155deg,rgba(194,39,39,.12),rgba(26,20,16,.94));
+}
+.banner h3{font-family:var(--font-title);font-size:14.5px;font-weight:700;color:#F4E6C8;margin:5px 0 4px;line-height:1.4}
+.banner p{font-size:11px;color:#C6B79C;line-height:1.5}
+.banner .btn{margin-top:11px;width:100%}
+.banner .fine{margin-top:8px;font-size:9px;color:rgba(162,149,126,.8);line-height:1.45}
+.banner .done{color:#E8D7AE}
+
+.foot{margin:22px 0 0;text-align:center;font-size:9px;line-height:1.6;color:rgba(162,149,126,.65);letter-spacing:.02em}
+
+/* ── 모달 ─────────────────────────────── */
+.modal{
+  position:fixed;inset:0;z-index:100;display:none;place-items:center;
+  padding:16px;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:rgba(8,6,5,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+}
+.modal.open{display:grid}
+.sheet{
+  position:relative;width:min(440px,100%);padding:18px 16px 16px;border-radius:16px;
+  border:1px solid rgba(212,175,55,.35);
+  background:linear-gradient(180deg,#241C16,#15100D);
+  box-shadow:0 24px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(243,234,216,.06);
+  animation:sheetIn .28s cubic-bezier(.2,.9,.3,1);
+  max-height:92vh;overflow-y:auto;
+}
+@keyframes sheetIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.sheet .x{
+  position:absolute;top:10px;right:10px;z-index:5;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-size:13px;color:#CDBE9F;
+  border:1px solid var(--line);background:rgba(20,15,12,.92);
+}
+.sheet h2{font-family:var(--font-title);font-size:19px;font-weight:700;color:#F5E8CC;letter-spacing:.01em}
+
+/* 결과 */
+.result-sheet{text-align:center}
+.res-verdict{
+  font-family:var(--font-title);font-size:27px;font-weight:800;letter-spacing:.12em;
+  margin:6px 0 2px;
+  background:linear-gradient(180deg,#FBF0D2,#D4AF37);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.res-verdict.lose{background:linear-gradient(180deg,#EDB9B1,#B45A4F);-webkit-background-clip:text;background-clip:text}
+.res-verdict.tie{background:linear-gradient(180deg,#E6DDC8,#A99C84);-webkit-background-clip:text;background-clip:text}
+.grade-art{position:relative;width:150px;margin:9px auto 0;aspect-ratio:5/8}
+.grade-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px;box-shadow:0 12px 28px rgba(0,0,0,.6)}
+.grade-art img.frame{object-fit:fill;border-radius:0;box-shadow:none}
+.grade-art::before{
+  content:'';position:absolute;inset:-26%;z-index:-1;border-radius:50%;opacity:0;transition:opacity .5s;
+  background:radial-gradient(circle,rgba(212,175,55,.34),transparent 62%);
+}
+.grade-art.hot::before{opacity:1}
+.grade-art.hot img.frame{animation:glint 3s ease-in-out infinite}
+@keyframes glint{0%,100%{filter:brightness(1)}50%{filter:brightness(1.16) drop-shadow(0 0 7px rgba(212,175,55,.5))}}
+.grade-name{
+  font-family:var(--font-title);font-size:17px;font-weight:700;color:#F5E3B6;margin:11px 0 2px;letter-spacing:.06em;
+}
+.grade-sub{font-size:10px;color:var(--muted);letter-spacing:.04em}
+.scoreline{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;
+  margin:13px 0 4px;padding:10px 8px;border-radius:10px;
+  background:rgba(0,0,0,.24);border:1px solid rgba(212,175,55,.16);
+}
+.scoreline>div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.scoreline span{font-size:9.5px;color:var(--muted)}
+.scoreline b{font-family:var(--font-mono);font-size:19px;color:#F5E3B6;font-weight:600}
+.scoreline em{font-style:normal;font-size:8.5px;color:#A2957E;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scoreline .vs{font-family:var(--font-mono);font-size:9px;color:rgba(212,175,55,.7);letter-spacing:.1em}
+.verdict-note{font-size:10.5px;line-height:1.6;color:#C7B99F;margin:8px 2px 0;word-break:keep-all}
+.res-actions{display:flex;gap:8px;margin-top:14px}
+.res-actions .btn{flex:1}
+
+/* 상세 */
+.detail-grid{display:grid;grid-template-columns:126px 1fr;gap:13px;align-items:start;margin-top:6px}
+.detail-meta{padding-right:24px}
+.detail-art{position:relative;aspect-ratio:5/8}
+.detail-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.detail-art img.frame{object-fit:fill;border-radius:0;pointer-events:none}
+.detail-meta h2{font-size:17px;margin:4px 0 4px}
+.detail-meta .sym{font-size:10.5px;line-height:1.5;color:#C7B99F}
+.fine{font-size:8.5px;color:rgba(162,149,126,.8);letter-spacing:.03em}
+.detail-meta .fine{margin:9px 0 4px}
+.grade-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.grade-pick button{
+  padding:6px 1px;border:1px solid var(--line);border-radius:6px;font-size:9.5px;color:#C9B996;
+  background:rgba(0,0,0,.22);transition:.15s;white-space:nowrap;
+}
+.grade-pick button.on{background:linear-gradient(180deg,#E8CC70,#C9A227);color:#231A08;font-weight:800;border-color:transparent}
+.style-pick{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
+.style-pick button{
+  padding:7px 2px;border:1px solid var(--line);border-radius:7px;font-size:10px;color:#C9B996;
+  background:rgba(0,0,0,.22);
+}
+.style-pick button.on{background:linear-gradient(180deg,rgba(212,175,55,.28),rgba(212,175,55,.10));color:#F5E3B6;border-color:rgba(212,175,55,.6)}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(212,175,55,.16)}
+.compare figure{margin:0;text-align:center}
+.compare img{width:100%;border-radius:6px;border:1px solid rgba(212,175,55,.2);background:var(--card)}
+.compare figcaption{margin-top:5px;font-size:9.5px;color:var(--muted);letter-spacing:.03em}
+
+/* 규칙 */
+.rules{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.rules li{display:flex;gap:9px;font-size:11.5px;line-height:1.55;color:#D6C7AA}
+.rules li b{
+  flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--font-mono);font-size:9px;color:#241A08;
+  background:linear-gradient(180deg,#E8CC70,#C9A227);margin-top:1px;
+}
+.rules-note{font-size:9.5px;line-height:1.5;color:rgba(162,149,126,.85);margin-top:10px}
+
+/* 데스크톱 */
+html[data-wide] .app{max-width:980px;padding-left:24px;padding-right:24px}
+html[data-wide] .brand h1{font-size:23px}
+html[data-wide] .foe-pick{max-width:640px}
+html[data-wide] .play-grid{grid-template-columns:1.04fr .96fr;gap:16px;align-items:start}
+html[data-wide] .floor{max-width:560px;margin:0 auto}
+html[data-wide] .hand{max-width:560px;margin:0 auto}
+html[data-wide] #tab-play>.actions{display:grid;grid-template-columns:1.04fr .96fr;gap:16px}
+html[data-wide] .fate-grid{grid-template-columns:repeat(6,1fr)}
+html[data-wide] .fate-result{grid-template-columns:150px 1fr;padding:16px}
+html[data-wide] .deck-months{grid-template-columns:repeat(2,1fr);gap:14px}
+html[data-wide] .fortune-head h2{font-size:23px}
+html[data-wide] .tabs{max-width:560px;margin-left:auto;margin-right:auto}
+html[data-wide] .log{max-height:210px}
+html[data-wide] .legend{display:block}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;transition-duration:.001s!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="hdr">
+    <div class="brand">
+      <span class="seal" aria-hidden="true">타짜</span>
+      <div class="brand-txt">
+        <h1>조선 타짜</h1>
+        <p>팔도투전방 · 1분 맛보기 체험판</p>
+      </div>
+    </div>
+    <div class="style-sw" role="group" aria-label="화투패 화풍 전환">
+      <button type="button" data-style="A" class="on">원색판</button>
+      <button type="button" data-style="B">금·검정</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="체험 메뉴">
+    <button type="button" class="on" role="tab" aria-selected="true" data-tab="play">⚔️ 1분 맞고</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="fortune">🔮 오늘의 운세</button>
+    <button type="button" role="tab" aria-selected="false" data-tab="deck">🎴 102장 도감</button>
+  </nav>
+
+  <main>
+    <!-- 1분 맞고 -->
+    <section id="tab-play" class="tab on" role="tabpanel" aria-label="1분 맞고">
+      <div class="foe-pick">
+        <span class="lbl">상대</span>
+        <div class="chips" id="foeChips"></div>
+      </div>
+      <div class="play-grid">
+        <div class="board">
+          <div class="foe-row">
+            <div class="foe-av" id="foeAv">한</div>
+            <div class="foe-meta">
+              <strong id="foeName">한명회</strong>
+              <span id="foeLine">계유의 브로커</span>
+            </div>
+            <div class="foe-hand" id="foeHand" aria-hidden="true"></div>
+          </div>
+          <div class="floor" id="floor"></div>
+          <div class="hand-wrap">
+            <div class="hand-head">
+              <span>내 손패</span>
+              <span id="turnTag">1 / 4 턴</span>
+            </div>
+            <div class="hand" id="hand"></div>
+          </div>
+          <p class="caption" id="caption" aria-live="polite"></p>
+        </div>
+        <aside class="side">
+          <div class="panel">
+            <h3 class="panel-t">이 판의 집계</h3>
+            <div id="tally"></div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-t">노리는 족보</h3>
+            <div id="goals"></div>
+          </div>
+          <div class="panel">
+            <h3 class="panel-t">판의 기록</h3>
+            <ul class="log" id="gameLog"></ul>
+          </div>
+          <div class="panel legend">
+            <h3 class="panel-t">점수 한눈에</h3>
+            <ul class="legend-list">
+              <li><b>광</b> 3 · <b>열끗</b> 2 · <b>띠</b> 1 · <b>피</b> 1</li>
+              <li><b>삼광</b> +3 · <b>고도리</b> +5</li>
+              <li><b>홍단·초단·청단</b> 각 +3</li>
+              <li class="dim">1분 체험용 간이 점수입니다.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="btnNew">새 판</button>
+        <button type="button" class="btn ghost" id="btnRules">규칙 보기</button>
+      </div>
+    </section>
+
+    <!-- 운세 -->
+    <section id="tab-fortune" class="tab" role="tabpanel" aria-label="오늘의 타짜 운세">
+      <div class="fortune-head">
+        <p class="kick">오늘의 타짜 운세</p>
+        <h2>패 한 장에 오늘의 판이 걸린다</h2>
+        <p class="sub" id="fateDate"></p>
+      </div>
+      <div class="fate-grid" id="fateGrid"></div>
+      <div id="fateResult"></div>
+    </section>
+
+    <!-- 도감 -->
+    <section id="tab-deck" class="tab" role="tabpanel" aria-label="102장 화투 도감">
+      <div class="deck-head">
+        <p class="kick">102장 화투 도감 · 십이월화도</p>
+        <h2>원색판과 금·검정판, 마패를 씌워 보다</h2>
+        <p class="sub">패를 누르면 A↔B 비교와 민패~5마패 테두리를 실시간으로 확인할 수 있습니다.</p>
+      </div>
+      <div class="deck-months" id="deckMonths"></div>
+      <section class="month frames-panel">
+        <div class="month-hd"><h3>마패 테두리<span>민패~5마패</span></h3><em>馬牌</em></div>
+        <div class="frame-grid" id="frameGrid"></div>
+      </section>
+      <section class="banner">
+        <p class="kick">본편 오픈 알림</p>
+        <h3>《조선 타짜》 웹소설 · 웹툰 · 유튜브</h3>
+        <p>정식 오픈 소식을 가장 먼저 받아보세요.</p>
+        <button type="button" class="btn gold" id="notifyBtn">관심 등록</button>
+        <p class="fine" id="notifyNote">시안용 화면입니다. 실제 개인정보를 받거나 저장하지 않습니다.</p>
+      </section>
+    </section>
+  </main>
+
+  <p class="foot">《조선 타짜》 체험판 시안 v0.1 · 화투패 도안 십이월화도 A/B<br>본편은 웹소설 · 웹툰 · 유튜브로 이어집니다.</p>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="상세">
+  <div class="sheet" id="modalBody"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── 데이터 ───────────────────────────── */
+const MONTHS=[
+  {m:1,name:'송학',hanja:'松鶴',sym:'판이 열리기 전에 반은 읽힌다',note:'천년을 견딘 소나무 위의 학. 오늘은 상대의 손보다 바닥을 먼저 보라.'},
+  {m:2,name:'매조',hanja:'梅鳥',sym:'늦게 피는 자가 뒤집는다',note:'눈 속에서 피는 매화. 남들이 포기한 판에 한 장이 남아 있으면 뒤집힌다.'},
+  {m:3,name:'벚꽃',hanja:'櫻',sym:'화려한 판일수록 흔들리지 마라',note:'꽃잎이 지는 소리까지 세어야 한다. 들뜬 손은 패를 흘린다.'},
+  {m:4,name:'흑싸리',hanja:'黑',sym:'보이지 않는 뿌리를 읽어라',note:'흑싸리는 뿌리가 보이지 않는다. 판 아래 깔린 패가 오늘의 답이다.'},
+  {m:5,name:'난초',hanja:'蘭',sym:'소리 없이 이기는 판',note:'난초는 향으로 존재를 알린다. 조용한 판에서 마지막 한 장이 웃는다.'},
+  {m:6,name:'모란',hanja:'牡丹',sym:'웃는 얼굴 뒤의 칼을 봐라',note:'모란은 부귀의 얼굴을 하고 있다. 오늘 웃는 상대의 손끝을 보라.'},
+  {m:7,name:'홍싸리',hanja:'紅',sym:'물러설 때를 아는 자가 산다',note:'붉게 물든 싸리처럼 판이 익었다. 한 발 물러서면 다음 판이 보인다.'},
+  {m:8,name:'공산',hanja:'空山',sym:'보름달 아래 대운',note:'공산 위 만월은 크고 밝다. 오늘은 판을 키워도 좋다.'},
+  {m:9,name:'국화',hanja:'菊',sym:'끝까지 버틴 패가 마지막에 핀다',note:'서리 속 국화는 늦게 핀다. 지고 있어도 마지막 장을 기다려라.'},
+  {m:10,name:'단풍',hanja:'楓',sym:'한 장으로 판을 뒤집는다',note:'단풍이 붉게 번졌다. 오늘의 한 장은 판 전체를 바꾼다.'},
+  {m:11,name:'오동',hanja:'梧桐',sym:'큰 판이 열린다',note:'오동나무에 봉황이 내려앉았다. 오늘은 큰 승부가 어울린다.'},
+  {m:12,name:'비',hanja:'雨',sym:'끝까지 버티는 자의 역전',note:'비는 반드시 그친다. 서두르는 손이 먼저 무너진다.'}
+];
+
+const KINDS={
+  gwang:{t:'gwang',label:'광'},
+  yeol:{t:'yeol',label:'열끗'},
+  hongdan:{t:'dan',label:'홍단',danSet:'홍단'},
+  chodan:{t:'dan',label:'초단',danSet:'초단'},
+  cheongdan:{t:'dan',label:'청단',danSet:'청단'},
+  tti:{t:'dan',label:'띠'},
+  ssangpi:{t:'pi',label:'쌍피',pv:2},
+  pi1:{t:'pi',label:'피',pv:1},
+  pi2:{t:'pi',label:'피',pv:1}
+};
+
+const MONTH_KINDS={
+  1:['gwang','hongdan','pi1','pi2'],
+  2:['yeol','hongdan','pi1','pi2'],
+  3:['gwang','hongdan','pi1','pi2'],
+  4:['yeol','chodan','pi1','pi2'],
+  5:['yeol','chodan','pi1','pi2'],
+  6:['yeol','cheongdan','pi1','pi2'],
+  7:['yeol','chodan','pi1','pi2'],
+  8:['gwang','yeol','pi1','pi2'],
+  9:['yeol','cheongdan','pi1','pi2'],
+  10:['yeol','cheongdan','pi1','pi2'],
+  11:['gwang','ssangpi','pi1','pi2'],
+  12:['gwang','yeol','tti','ssangpi']
+};
+
+const OPPS={
+  '한명회':{line:'계유의 브로커',quote:'정난의 밤, 패는 이미 섞였다.'},
+  '이징옥':{line:'칼끝의 타짜',quote:'칼보다 빠른 손, 그게 내 패다.'},
+  '김종서':{line:'북방의 수호자',quote:'성을 쌓듯 한 장씩, 끝까지 버틴다.'}
+};
+
+const GRADE_NAMES=['민패','1마패','2마패','3마패','4마패','5마패'];
+const GRADE_SUB=['나무','청동','은','금','금·구름','루비·유리'];
+const GRADE_NOTE=[
+  '아직 판이 낯설다. 다음 한 판에서 손이 풀린다.',
+  '패를 읽기 시작했다. 한 장만 더 붙잡으면 판이 뒤집힌다.',
+  '제법인데. 팔도투전방에서는 아직 신인이다.',
+  '금박이 빛난다. 이 정도면 이름을 남길 만하다.',
+  '구름 문양이 새겨진 마패 — 웬만한 타짜는 상대가 안 된다.',
+  '다섯 마패. 팔도에 소문날 판이다.'
+];
+
+const pad2=n=>String(n).padStart(2,'0');
+const idOf=(m,k)=>`m${pad2(m)}_${k}`;
+
+const DECK=[];
+MONTHS.forEach(mo=>{
+  MONTH_KINDS[mo.m].forEach(kind=>{
+    const k=KINDS[kind];
+    DECK.push({
+      id:idOf(mo.m,kind),m:mo.m,kind,t:k.t,label:k.label,pv:k.pv||0,danSet:k.danSet||null,
+      full:`${mo.m}월 ${k.label}`
+    });
+  });
+});
+const byId=id=>DECK.find(c=>c.id===id);
+
+/* ── 상태 ─────────────────────────────── */
+const S={
+  style:'A',
+  game:null,
+  fate:{order:[],picked:null}
+};
+
+const $=(sel,root)=> (root||document).querySelector(sel);
+const $$=(sel,root)=> Array.from((root||document).querySelectorAll(sel));
+
+const appEl=$('#app');
+const floorEl=$('#floor');
+const handEl=$('#hand');
+const captionEl=$('#caption');
+const turnTag=$('#turnTag');
+const foeHandEl=$('#foeHand');
+const foeNameEl=$('#foeName');
+const foeLineEl=$('#foeLine');
+const foeAvEl=$('#foeAv');
+const tallyEl=$('#tally');
+const goalsEl=$('#goals');
+const logEl=$('#gameLog');
+const modalEl=$('#modal');
+const modalBody=$('#modalBody');
+const fateGrid=$('#fateGrid');
+const fateResult=$('#fateResult');
+
+const asset=(id,style)=>`assets/${id}_${style||S.style}.webp`;
+const frameSrc=g=>`assets/frame_t${g}_alpha.webp`;
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    const t=a[i];a[i]=a[j];a[j]=t;
+  }
+  return a;
+}
+
+/* ── 화풍 전환 ────────────────────────── */
+function setStyle(style){
+  S.style=style;
+  $$('.style-sw button').forEach(b=>b.classList.toggle('on',b.dataset.style===style));
+  $$('img[data-cardimg]').forEach(img=>{
+    const id=img.dataset.cardimg;
+    if(!id) return;
+    const next=asset(id,style);
+    if(img.getAttribute('src')!==next) img.setAttribute('src',next);
+  });
+  $$('.style-pick button').forEach(b=>b.classList.toggle('on',b.dataset.set===style));
+}
+$$('.style-sw button').forEach(b=>{
+  b.addEventListener('click',()=>setStyle(b.dataset.style));
+});
+
+/* ── 탭 ───────────────────────────────── */
+$$('.tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    $$('.tabs button').forEach(x=>{
+      const on=x===b;
+      x.classList.toggle('on',on);
+      x.setAttribute('aria-selected',on?'true':'false');
+    });
+    $$('.tab').forEach(s=>s.classList.toggle('on',s.id==='tab-'+b.dataset.tab));
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ── 점수 ─────────────────────────────── */
+function counts(cards){
+  let g=0,y=0,d=0,pi=0;
+  for(const c of cards){
+    if(c.t==='gwang') g++;
+    else if(c.t==='yeol') y++;
+    else if(c.t==='dan') d++;
+    else pi+=c.pv||1;
+  }
+  return {g,y,d,pi};
+}
+
+function scoreOf(cards){
+  const c=counts(cards);
+  const base=c.g*3+c.y*2+c.d*1+c.pi;
+  const items=[];
+  let bonus=0;
+  const add=(name,pts)=>{items.push({name,pts});bonus+=pts;};
+
+  const bi=cards.some(x=>x.id==='m12_gwang');
+  if(c.g>=5) add('오광',8);
+  else if(c.g>=4) add('사광',4);
+  else if(c.g>=3) add(bi?'비삼광':'삼광', bi?2:3);
+
+  const has=(m,k)=>cards.some(x=>x.m===m&&x.kind===k);
+  if(has(2,'yeol')&&has(4,'yeol')&&has(8,'yeol')) add('고도리',5);
+
+  const danMonths=set=>cards.filter(x=>set.includes(x.m)&&x.danSet).length;
+  if(danMonths([1,2,3])===3) add('홍단',3);
+  if(danMonths([4,5,7])===3) add('초단',3);
+  if(danMonths([6,9,10])===3) add('청단',3);
+
+  if(c.pi>=10) add('피 다득점',3);
+
+  return {base,bonus,total:base+bonus,items,c};
+}
+
+function gradeOf(score){
+  if(score>=15) return 5;
+  if(score>=12) return 4;
+  if(score>=9) return 3;
+  if(score>=7) return 2;
+  if(score>=5) return 1;
+  return 0;
+}
+
+/* ── 판 ───────────────────────────────── */
+function deal(){
+  let floor,my,opp;
+  for(let t=0;t<60;t++){
+    const deck=shuffle(DECK.slice());
+    floor=deck.slice(0,8);
+    my=deck.slice(8,13);
+    opp=deck.slice(13,18);
+    if(my.some(c=>floor.some(f=>f.m===c.m))) break;
+  }
+  return {floor,my,opp};
+}
+
+function newGame(name){
+  const opp=name||(S.game?S.game.opp:'한명회');
+  const d=deal();
+  S.game={
+    opp,floor:d.floor,my:d.my,oppHand:d.opp,
+    myTaken:[],oppTaken:[],moves:0,phase:'pick',
+    caption:'',log:[]
+  };
+  const o=OPPS[opp];
+  say(`한 판 시작 — ${opp}. “${o.quote}” 손패에서 한 장을 고르세요.`);
+  renderPlay();
+}
+
+function say(text){
+  if(!S.game) return;
+  S.game.caption=text;
+  captionEl.textContent=text;
+}
+
+function pushLog(text,mine){
+  const G=S.game;
+  if(!G) return;
+  G.log.unshift({text,mine:!!mine});
+  if(G.log.length>8) G.log.pop();
+  renderLog();
+}
+
+function renderLog(){
+  const G=S.game;
+  if(!G) return;
+  if(!G.log.length){
+    logEl.innerHTML='<li class="empty">아직 기록이 없다. 첫 패를 내보자.</li>';
+    return;
+  }
+  logEl.innerHTML=G.log.map(l=>`<li class="${l.mine?'mine':''}">${l.text}</li>`).join('');
+}
+
+function canMatch(card){
+  return !!S.game && S.game.floor.some(f=>f.m===card.m);
+}
+
+function cardNode(card,interactive){
+  const el=document.createElement(interactive?'button':'div');
+  if(interactive){
+    el.type='button';
+    el.dataset.play=card.id;
+    el.setAttribute('aria-label',`${card.full} 내기`);
+  }
+  el.className='card'+(interactive&&canMatch(card)?' can-match':'');
+  const img=document.createElement('img');
+  img.src=asset(card.id);
+  img.dataset.cardimg=card.id;
+  img.alt=card.full;
+  img.draggable=false;
+  if(!interactive) img.loading='lazy';
+  el.appendChild(img);
+  return el;
+}
+
+function renderPlay(){
+  const G=S.game;
+  if(!G) return;
+
+  foeNameEl.textContent=G.opp;
+  foeLineEl.textContent=OPPS[G.opp].line;
+  foeAvEl.textContent=G.opp.charAt(0);
+  foeHandEl.innerHTML=new Array(G.oppHand.length).fill('<i class="mini-back"></i>').join('');
+
+  floorEl.replaceChildren(...G.floor.map(c=>cardNode(c,false)));
+  handEl.replaceChildren(...G.my.map(c=>cardNode(c,true)));
+  handEl.classList.toggle('locked',G.phase!=='pick');
+
+  captionEl.textContent=G.caption;
+  turnTag.textContent=`${Math.min(G.moves+1,4)} / 4 턴`;
+
+  renderTally();
+  renderGoals();
+  renderLog();
+  $$('.chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.opp===G.opp));
+}
+
+function renderTally(){
+  const G=S.game;
+  const me=scoreOf(G.myTaken),fo=scoreOf(G.oppTaken);
+  const line=c=>`광${c.g} · 열${c.y} · 띠${c.d} · 피${c.pi}`;
+  tallyEl.innerHTML=`
+    <div class="tally-row">
+      <span class="t-name">나</span>
+      <span class="t-counts">${line(me.c)}</span>
+      <b>${me.total}<small>점</small></b>
+    </div>
+    <div class="tally-row foe">
+      <span class="t-name">${G.opp}</span>
+      <span class="t-counts">${line(fo.c)}</span>
+      <b>${fo.total}<small>점</small></b>
+    </div>
+    <p class="tally-base">먹은 패 광3·열끗2·띠1·피1 + 족보 보너스</p>`;
+}
+
+function renderGoals(){
+  const G=S.game;
+  const c=counts(G.myTaken);
+  const has=(m,k)=>G.myTaken.some(x=>x.m===m&&x.kind===k);
+  const danCount=set=>G.myTaken.filter(x=>set.includes(x.m)&&x.danSet).length;
+  const rows=[
+    {name:'삼광',got:Math.min(c.g,3),need:3},
+    {name:'고도리',got:[2,4,8].filter(m=>has(m,'yeol')).length,need:3},
+    {name:'홍단',got:danCount([1,2,3]),need:3},
+    {name:'초단',got:danCount([4,5,7]),need:3},
+    {name:'청단',got:danCount([6,9,10]),need:3},
+    {name:'피',got:Math.min(c.pi,10),need:10}
+  ];
+  goalsEl.innerHTML=rows.map(r=>{
+    const pct=Math.round(r.got/r.need*100);
+    const done=r.got>=r.need;
+    return `<div class="goal-row${done?' done':''}">
+      <span>${r.name}</span>
+      <span class="bar"><i style="width:${pct}%"></i></span>
+      <em>${r.got}/${r.need}</em>
+    </div>`;
+  }).join('');
+}
+
+function chooseFoe(G){
+  const scored=G.oppHand.map(c=>({
+    c,n:G.floor.filter(f=>f.m===c.m).length
+  })).filter(x=>x.n>0);
+  if(scored.length){
+    scored.sort((a,b)=>b.n-a.n || value(b.c)-value(a.c));
+    return scored[0].c;
+  }
+  const pool=G.oppHand.slice();
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function value(c){
+  return c.t==='gwang'?6:c.t==='yeol'?3:c.t==='dan'?2:c.pv>1?2:1;
+}
+
+function playCard(cardId){
+  const G=S.game;
+  if(!G||G.phase!=='pick') return;
+  const i=G.my.findIndex(c=>c.id===cardId);
+  if(i<0) return;
+  const card=G.my.splice(i,1)[0];
+  const matches=G.floor.filter(f=>f.m===card.m);
+
+  if(matches.length){
+    G.floor=G.floor.filter(f=>f.m!==card.m);
+    G.myTaken.push(card,...matches);
+    const names=matches.map(x=>x.label).join('·');
+    say(`${card.m}월 ${card.label} — 바닥의 ${names}까지 ${matches.length+1}장을 먹었다.`);
+    pushLog(`${G.moves+1}턴 · 나 · ${card.m}월 ${card.label} → ${matches.length+1}장`,true);
+  } else {
+    G.floor.push(card);
+    say(`${card.m}월 ${card.label} — 짝이 없어 판에 내려놓았다.`);
+    pushLog(`${G.moves+1}턴 · 나 · ${card.m}월 ${card.label} → 판에 놓음`,true);
+  }
+
+  G.moves++;
+  G.phase='foe';
+  renderPlay();
+
+  const ref=G;
+  setTimeout(()=>{ if(S.game===ref) foeTurn(ref); },880);
+}
+
+function foeTurn(G){
+  if(S.game!==G) return;
+  const pick=chooseFoe(G);
+  G.oppHand=G.oppHand.filter(c=>c!==pick);
+  const matches=G.floor.filter(f=>f.m===pick.m);
+
+  if(matches.length){
+    G.floor=G.floor.filter(f=>f.m!==pick.m);
+    G.oppTaken.push(pick,...matches);
+    say(`${G.opp}, ${pick.m}월 ${pick.label}로 ${matches.length+1}장을 챙겼다.`);
+    pushLog(`${G.moves}턴 · ${G.opp} · ${pick.m}월 ${pick.label} → ${matches.length+1}장`);
+  } else {
+    G.floor.push(pick);
+    say(`${G.opp}, ${pick.m}월 ${pick.label}를 판에 내려놓았다.`);
+    pushLog(`${G.moves}턴 · ${G.opp} · ${pick.m}월 ${pick.label} → 판`);
+  }
+
+  if(G.moves>=4){
+    G.phase='end';
+    G.caption='네 턴이 끝났다. 아래 \'새 판\'으로 다시 시작하자.';
+    renderPlay();
+    setTimeout(()=>{ if(S.game===G) showResult(G); },720);
+  } else {
+    G.phase='pick';
+    renderPlay();
+  }
+}
+
+handEl.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-play]');
+  if(btn) playCard(btn.dataset.play);
+});
+
+/* ── 결과 ─────────────────────────────── */
+function bestCard(cards){
+  let best=null,bv=-1;
+  for(const c of cards){
+    const v=value(c);
+    if(v>bv){bv=v;best=c;}
+  }
+  return best;
+}
+
+function showResult(G){
+  const me=scoreOf(G.myTaken), fo=scoreOf(G.oppTaken);
+  const g=gradeOf(me.total);
+  const win=me.total>fo.total?'승리':me.total<fo.total?'패배':'무승부';
+  const base=bestCard(G.myTaken)||byId('m01_gwang');
+  const mine=me.items.map(i=>i.name).join(' · ')||'족보 없음';
+  const theirs=fo.items.map(i=>i.name).join(' · ')||'족보 없음';
+
+  openModal(`
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    <div class="result-sheet">
+      <p class="kick">한 판 종료 · ${G.opp}와의 대결</p>
+      <h2 class="res-verdict ${win==='패배'?'lose':win==='무승부'?'tie':''}">${win}</h2>
+      <div class="grade-art ${g>=3?'hot':''}">
+        <img src="${asset(base.id)}" data-cardimg="${base.id}" alt="${base.full}">
+        <img class="frame" src="${frameSrc(g)}" alt="${GRADE_NAMES[g]} 테두리">
+      </div>
+      <p class="grade-name">${GRADE_NAMES[g]}</p>
+      <p class="grade-sub">${GRADE_SUB[g]} · ${me.total}점</p>
+      <div class="scoreline">
+        <div><span>나</span><b>${me.total}</b><em>${mine}</em></div>
+        <div class="vs">VS</div>
+        <div><span>${G.opp}</span><b>${fo.total}</b><em>${theirs}</em></div>
+      </div>
+      <p class="verdict-note">${GRADE_NOTE[g]}</p>
+      <div class="res-actions">
+        <button type="button" class="btn gold" data-again>한 판 더</button>
+        <button type="button" class="btn ghost" data-close>닫기</button>
+      </div>
+    </div>
+  `,'답');
+
+  modalBody.querySelector('[data-again]').addEventListener('click',()=>{
+    closeModal();
+    newGame(G.opp);
+  });
+}
+
+/* ── 모달 ─────────────────────────────── */
+function openModal(html,label){
+  modalBody.innerHTML=html;
+  modalEl.setAttribute('aria-label',label||'상세');
+  modalEl.classList.add('open');
+  document.body.classList.add('modal-open');
+  const x=modalBody.querySelector('[data-close]');
+  if(x) x.focus({preventScroll:true});
+}
+function closeModal(){
+  modalEl.classList.remove('open');
+  document.body.classList.remove('modal-open');
+  modalBody.innerHTML='';
+}
+modalEl.addEventListener('click',e=>{
+  if(e.target===modalEl||e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&modalEl.classList.contains('open')) closeModal();
+});
+
+/* ── 상대 선택 ────────────────────────── */
+function renderChips(){
+  $('#foeChips').innerHTML=Object.keys(OPPS).map(n=>`
+    <button type="button" class="chip${S.game&&S.game.opp===n?' on':''}" data-opp="${n}">
+      <b>${n}</b><em>${OPPS[n].line}</em>
+    </button>`).join('');
+}
+$('#foeChips').addEventListener('click',e=>{
+  const chip=e.target.closest('[data-opp]');
+  if(!chip) return;
+  if(S.game&&S.game.opp===chip.dataset.opp&&S.game.phase==='pick'&&S.game.moves===0) return;
+  newGame(chip.dataset.opp);
+});
+
+/* ── 규칙 ─────────────────────────────── */
+$('#btnRules').addEventListener('click',()=>{
+  openModal(`
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    <p class="kick">1분 맞고 · 규칙</p>
+    <h2 style="margin-top:6px">세 줄이면 충분하다</h2>
+    <ul class="rules">
+      <li><b>1</b><span>내 손패 5장 중 한 장을 냅니다. 바닥에 같은 달 패가 있으면 함께 먹습니다.</span></li>
+      <li><b>2</b><span>상대도 한 장씩. 4턴이 지나면 점수가 높은 쪽이 이깁니다.</span></li>
+      <li><b>3</b><span>점수는 광 3 · 열끗 2 · 띠 1 · 피 1점. 여기에 삼광·고도리·홍단·청단·초단 보너스가 붙습니다.</span></li>
+    </ul>
+    <p class="rules-note">※ 1분 체험용 간이 규칙입니다. 본편은 정식 고스톱 점수와 족보 판정을 따릅니다.</p>
+    <div class="res-actions"><button type="button" class="btn gold" data-close>알겠다</button></div>
+  `,'규칙');
+});
+$('#btnNew').addEventListener('click',()=>{
+  if(!S.game) return;
+  newGame(S.game.opp);
+});
+
+/* ── 도감 ─────────────────────────────── */
+function renderDeck(){
+  const box=$('#deckMonths');
+  box.innerHTML=MONTHS.map(mo=>{
+    const cards=MONTH_KINDS[mo.m].map(k=>byId(idOf(mo.m,k)));
+    return `<section class="month">
+      <div class="month-hd">
+        <h3>${mo.m}월<span>${mo.name}</span></h3>
+        <em>${mo.hanja}</em>
+      </div>
+      <div class="month-grid">
+        ${cards.map(c=>`
+          <button type="button" class="card deck-card" data-detail="${c.id}" aria-label="${c.full} 상세 보기">
+            <img src="${asset(c.id)}" data-cardimg="${c.id}" alt="${c.full}" loading="lazy" draggable="false">
+            <span class="card-tag">${c.label}</span>
+          </button>`).join('')}
+      </div>
+    </section>`;
+  }).join('');
+}
+
+$('#deckMonths').addEventListener('click',e=>{
+  const card=e.target.closest('[data-detail]');
+  if(card) openDetail(card.dataset.detail);
+});
+
+function openDetail(id){
+  const card=byId(id);
+  if(!card) return;
+  const mo=MONTHS[card.m-1];
+  const gradeButtons=[0,1,2,3,4,5].map(g=>`
+    <button type="button" data-grade="${g}" class="${g===3?'on':''}">${GRADE_NAMES[g]}</button>`).join('');
+
+  openModal(`
+    <button type="button" class="x" data-close aria-label="닫기">✕</button>
+    <div class="detail-grid">
+      <div class="detail-art">
+        <img src="${asset(card.id)}" data-cardimg="${card.id}" alt="${card.full}">
+        <img class="frame" id="dFrame" src="${frameSrc(3)}" alt="마패 테두리">
+      </div>
+      <div class="detail-meta">
+        <p class="kick">${mo.m}월 · ${mo.name} ${mo.hanja}</p>
+        <h2>${card.m}월 ${card.label}</h2>
+        <p class="sym">${mo.note}</p>
+        <p class="fine">마패 테두리 미리보기 — <span id="dGrade">3마패</span></p>
+        <div class="grade-pick" id="gradePick">${gradeButtons}</div>
+        <div class="style-pick" id="stylePick">
+          <button type="button" data-set="A" class="${S.style==='A'?'on':''}">원색판 A</button>
+          <button type="button" data-set="B" class="${S.style==='B'?'on':''}">금·검정 B</button>
+        </div>
+      </div>
+    </div>
+    <div class="compare">
+      <figure><img src="assets/${card.id}_A.webp" alt="${card.full} 원색판"><figcaption>원색판 A</figcaption></figure>
+      <figure><img src="assets/${card.id}_B.webp" alt="${card.full} 금·검정판"><figcaption>금·검정판 B</figcaption></figure>
+    </div>
+  `,'패 상세');
+
+  const frame=$('#dFrame',modalBody);
+  const gradeText=$('#dGrade',modalBody);
+  $('#gradePick',modalBody).addEventListener('click',e=>{
+    const b=e.target.closest('[data-grade]');
+    if(!b) return;
+    const g=Number(b.dataset.grade);
+    frame.src=frameSrc(g);
+    gradeText.textContent=GRADE_NAMES[g];
+    $$('#gradePick button',modalBody).forEach(x=>x.classList.toggle('on',x===b));
+  });
+  $('#stylePick',modalBody).addEventListener('click',e=>{
+    const b=e.target.closest('[data-set]');
+    if(!b) return;
+    setStyle(b.dataset.set);
+  });
+}
+
+/* 마패 테두리 6종 */
+function renderFrames(){
+  const base=byId('m01_gwang');
+  $('#frameGrid').innerHTML=GRADE_NAMES.map((name,g)=>`
+    <figure>
+      <div class="art">
+        <img src="${asset(base.id)}" data-cardimg="${base.id}" alt="1월 광에 ${name} 테두리를 씌운 예시">
+        <img class="frame" src="${frameSrc(g)}" alt="${name} 테두리">
+      </div>
+      <figcaption>${name}</figcaption>
+    </figure>`).join('');
+}
+
+/* ── 운세 ─────────────────────────────── */
+const WD=['일','월','화','수','목','금','토'];
+const NOW=new Date();
+const TODAY_KEY=`${NOW.getFullYear()}-${NOW.getMonth()+1}-${NOW.getDate()}`;
+
+function hash32(str){
+  let h=2166136261;
+  for(let i=0;i<str.length;i++){
+    h^=str.charCodeAt(i);
+    h=Math.imul(h,16777619);
+  }
+  return h>>>0;
+}
+const rand01=salt=>(hash32(TODAY_KEY+':'+salt)%10000)/10000;
+
+function fateCardFor(m){
+  const mo=MONTHS[m-1];
+  const kind=MONTH_KINDS[m].includes('gwang')?'gwang':'yeol';
+  return byId(idOf(m,kind));
+}
+
+function resetFate(){
+  S.fate.order=shuffle(MONTHS.map(m=>m.m));
+  S.fate.picked=null;
+  fateGrid.classList.remove('picked');
+  fateGrid.innerHTML=S.fate.order.map(m=>{
+    const c=fateCardFor(m);
+    return `<button type="button" class="flip" data-month="${m}" aria-label="${m}월 패 뒤집기">
+      <span class="flip-inner">
+        <span class="face back-face"><i class="back-mark">타짜</i></span>
+        <span class="face front-face"><img src="${asset(c.id)}" data-cardimg="${c.id}" alt="${c.full}" loading="lazy" draggable="false"></span>
+      </span>
+    </button>`;
+  }).join('');
+  fateResult.innerHTML='';
+}
+
+fateGrid.addEventListener('click',e=>{
+  const btn=e.target.closest('.flip');
+  if(!btn||S.fate.picked) return;
+  S.fate.picked=Number(btn.dataset.month);
+  btn.classList.add('on');
+  fateGrid.classList.add('picked');
+  $$('.flip',fateGrid).forEach(b=>{b.disabled=true;});
+  setTimeout(()=>showFate(S.fate.picked),420);
+});
+
+function showFate(m){
+  const mo=MONTHS[m-1];
+  const card=fateCardFor(m);
+  const label=(m===12&&card.kind==='gwang')?'비광':card.label;
+  const win=58+Math.floor(rand01(m+'w')*40);
+  const money=55+Math.floor(rand01(m+'m')*42);
+  const mix=win*0.55+money*0.45;
+  const g=mix>=86?5:mix>=80?4:mix>=73?3:mix>=67?2:mix>=61?1:0;
+
+  const winLine=win>=85?'판을 쥐었다. 오늘은 물러서지 마라.'
+    :win>=70?'반 장 차이의 승부 — 먼저 지르는 쪽이 웃는다.'
+    :win>=56?'무리한 승부는 금물. 한 장씩 쌓아라.'
+    :'오늘은 지키는 판. 잃지 않으면 이기는 날이다.';
+  const moneyLine=money>=85?'뜻밖의 재물이 들어온다. 다만 판돈은 나눠 걸어라.'
+    :money>=70?'작은 이익이 세 번 온다. 첫 번째를 놓치지 마라.'
+    :money>=56?'새는 재물 — 큰 지출은 하루만 미뤄라.'
+    :'오늘은 지출을 줄이는 것이 곧 버는 것이다.';
+
+  fateResult.innerHTML=`
+    <div class="fate-result">
+      <div class="art">
+        <img src="${asset(card.id)}" data-cardimg="${card.id}" alt="${card.full}">
+        <img class="frame" src="${frameSrc(g)}" alt="${GRADE_NAMES[g]} 테두리">
+      </div>
+      <div class="fate-copy">
+        <p class="kick">${mo.m}월 · ${mo.name} ${mo.hanja}</p>
+        <h3>${label} — ${mo.sym}</h3>
+        <p class="note">${mo.note}</p>
+        <div class="meter"><span>승부운</span><i><b style="width:${win}%"></b></i><em>${win}</em></div>
+        <div class="meter"><span>재물운</span><i><b style="width:${money}%"></b></i><em>${money}</em></div>
+        <p class="fate-line">${winLine}<br>${moneyLine}</p>
+        <p class="lucky">행운의 마패 <b>${GRADE_NAMES[g]}</b> <small>${GRADE_SUB[g]}</small></p>
+      </div>
+    </div>
+    <div class="actions"><button type="button" class="btn ghost" id="btnFateAgain">다른 패 뽑기</button></div>`;
+
+  const again=$('#btnFateAgain',fateResult);
+  if(again) again.addEventListener('click',resetFate);
+}
+
+/* ── 알림 배너 ────────────────────────── */
+$('#notifyBtn').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(b.dataset.done) return;
+  b.dataset.done='1';
+  b.textContent='관심 등록 완료 · 시안';
+  b.style.background='linear-gradient(170deg,#3a3020,#2a2318)';
+  b.style.color='#E8D7AE';
+  b.style.boxShadow='none';
+  const note=$('#notifyNote');
+  note.className='fine done';
+  note.textContent='관심 등록 1,248명 · 시안 화면에서는 아무 정보도 저장되거나 전송되지 않습니다.';
+});
+
+/* ── 넓은 화면 ────────────────────────── */
+function syncWide(){
+  const w=document.documentElement.clientWidth;
+  if(w>=760) document.documentElement.setAttribute('data-wide','');
+  else document.documentElement.removeAttribute('data-wide');
+}
+if('ResizeObserver' in window){
+  new ResizeObserver(syncWide).observe(appEl);
+}else{
+  window.addEventListener('resize',syncWide);
+}
+
+/* ── 시작 ─────────────────────────────── */
+$('#fateDate').textContent=`${NOW.getMonth()+1}월 ${NOW.getDate()}일 ${WD[NOW.getDay()]}요일 · 오늘의 패 12장`;
+
+renderChips();
+renderDeck();
+renderFrames();
+resetFate();
+newGame('한명회');
+syncWide();
+
+})();
+</script>
+</body>
+</html>
