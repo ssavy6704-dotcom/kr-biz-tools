@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터 (2026 공개 기준) | kr-biz-tools</title>
+<meta name="description" content="2026년 공개 공고 기준 소상공인 정책자금 자가진단과 대출 상환·이자 시뮬레이터. 소진공·신보·기보 공개 자료만으로 후보 자금·한도·금리와 월별 상환 스케줄을 계산합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#12294a">
+<link rel="canonical" href="https://kr-biz-tools.pages.dev/policy-fund/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kr-biz-tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터 (2026 공개 기준)">
+<meta property="og:description" content="소진공 정책자금과 신보·기보 보증 조건을 공개 자료만으로 정리한 무료 자가진단·상환 계산기. 후보 자금·예상 한도·금리와 월별 상환 스케줄을 한 화면에서.">
+<meta property="og:url" content="https://kr-biz-tools.pages.dev/policy-fund/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터">
+<meta name="twitter:description" content="2026 공개 공고 기준 소상공인 정책자금 자가진단과 대출 상환·이자 계산기.">
+<style>
+  :root{
+    --navy:#12294a; --blue:#1f5fa8; --blue-soft:#eaf1fa; --ink:#1b2430; --muted:#68737f;
+    --line:#e2e8f0; --bg:#f5f7fa; --card:#ffffff;
+    --ok:#0f7a4d; --ok-soft:#e7f5ee; --warn:#a35a06; --warn-soft:#fdf3e2;
+    --bad:#b42318; --bad-soft:#fdeceb; --radius:14px;
+    --shadow:0 1px 2px rgba(18,41,74,.06), 0 8px 24px rgba(18,41,74,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    line-height:1.6; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+  a{color:var(--blue)}
+  h1,h2,h3,h4{margin:0;line-height:1.35;letter-spacing:-.01em}
+
+  /* header */
+  header.top{background:linear-gradient(160deg,#12294a 0%,#1b3f6b 60%,#21538c 100%);color:#fff;padding:30px 0 24px}
+  header.top .eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#a9c4e6;font-weight:700}
+  header.top h1{font-size:26px;margin:8px 0 8px;font-weight:800}
+  header.top p.lead{margin:0;color:#d7e4f5;font-size:14.5px;max-width:760px}
+  .notice{
+    margin-top:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);
+    border-radius:12px;padding:12px 14px;font-size:13.5px;color:#fff;display:flex;gap:10px;align-items:flex-start
+  }
+  .notice b{color:#ffe08a}
+  .meta{margin-top:12px;font-size:12.5px;color:#b9cfe9;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .meta span{white-space:nowrap}
+
+  /* tabs */
+  nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 8px rgba(18,41,74,.04)}
+  nav.tabs .inner{max-width:1040px;margin:0 auto;padding:0 18px;display:flex;gap:4px;overflow-x:auto}
+  nav.tabs button{
+    appearance:none;border:0;background:transparent;padding:14px 14px 12px;font:inherit;font-size:14.5px;font-weight:700;
+    color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap
+  }
+  nav.tabs button[aria-selected="true"]{color:var(--navy);border-bottom-color:var(--blue)}
+  nav.tabs button:hover{color:var(--navy)}
+
+  main{padding:26px 0 10px}
+  section.tabpanel{display:none}
+  section.tabpanel.active{display:block}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-bottom:18px}
+  .card > h2{font-size:18px;margin-bottom:4px}
+  .card > .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+
+  .grid{display:grid;gap:14px}
+  .grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media(max-width:760px){.grid.g2,.grid.g3{grid-template-columns:1fr}}
+
+  label.field{display:block;font-size:13px;font-weight:700;color:#33404f;margin-bottom:6px}
+  label.field small{font-weight:500;color:var(--muted);display:block;font-size:11.5px;margin-top:2px}
+  input[type=number],input[type=text],select{
+    width:100%;padding:10px 12px;border:1px solid #cfd8e3;border-radius:10px;font:inherit;font-size:14.5px;background:#fff;color:var(--ink)
+  }
+  input[type=number]:focus,select:focus,input[type=text]:focus{outline:2px solid #b8d3f2;border-color:var(--blue)}
+  .hint{font-size:12px;color:var(--muted);margin-top:5px}
+
+  fieldset.flags{border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px;margin:0}
+  fieldset.flags legend{font-size:13px;font-weight:800;color:#33404f;padding:0 6px}
+  .flag{display:flex;gap:9px;align-items:flex-start;padding:7px 2px;font-size:13.5px;cursor:pointer}
+  .flag input{margin:3px 0 0;width:16px;height:16px;accent-color:var(--blue);flex:0 0 auto}
+  .flag span small{display:block;color:var(--muted);font-size:11.5px;font-weight:500}
+
+  .btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  button.btn{
+    appearance:none;font:inherit;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:11px;cursor:pointer;
+    border:1px solid var(--blue);background:var(--blue);color:#fff
+  }
+  button.btn:hover{filter:brightness(1.06)}
+  button.btn.ghost{background:#fff;color:var(--blue)}
+  button.btn.subtle{background:#fff;color:#44536a;border-color:#cfd8e3}
+  button.btn.tiny{padding:7px 12px;font-size:12.5px;border-radius:9px}
+
+  /* results */
+  .summary{background:var(--blue-soft);border:1px solid #cfe0f4;border-radius:12px;padding:14px 16px;font-size:14px;margin-bottom:16px}
+  .summary b{color:var(--navy)}
+  .summary .warnline{color:var(--bad);font-weight:700;margin-top:6px}
+  .fund{background:#fff;border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:12px;padding:16px;margin-bottom:12px}
+  .fund.no{border-left-color:#c9d2dd;background:#fbfcfd}
+  .fund .head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+  .fund h3{font-size:16.5px}
+  .fund .group{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:2px}
+  .pill{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+  .pill.ok{background:var(--ok-soft);color:var(--ok);border-color:#bfe4d0}
+  .pill.no{background:#eef1f5;color:#5b6773;border-color:#dde3ea}
+  .pill.way{background:#eef4fc;color:var(--blue);border-color:#cfdff3}
+  .fund .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 10px}
+  @media(max-width:760px){.fund .kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .kv .k{font-size:11.5px;color:var(--muted);font-weight:700}
+  .kv .v{font-size:15px;font-weight:800;color:var(--navy)}
+  .kv .v small{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}
+  ul.reqs{margin:8px 0 0;padding:0;list-style:none;font-size:13px}
+  ul.reqs li{padding:2px 0}
+  ul.reqs li .ic{font-weight:900;margin-right:6px}
+  ul.reqs li.y .ic{color:var(--ok)}
+  ul.reqs li.n .ic{color:#98a3ae}
+  ul.cautions{margin:10px 0 0;padding-left:18px;font-size:12.5px;color:#54606d}
+  ul.cautions li{margin:2px 0}
+  .ratecalc{font-size:12.5px;color:#54606d;background:#f7f9fc;border:1px dashed #d7e0ea;border-radius:9px;padding:8px 10px;margin-top:8px}
+  .ratecalc b{color:var(--navy)}
+  .fund .actions{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+
+  /* calculator */
+  .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 18px}
+  @media(max-width:860px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .metric{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .metric .k{font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+  .metric .v{font-size:19px;font-weight:900;color:var(--navy);margin-top:3px;letter-spacing:-.02em}
+  .metric .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .metric.hero{background:linear-gradient(160deg,#1b3f6b,#21538c);border-color:#1b3f6b}
+  .metric.hero .k{color:#b9cfe9}
+  .metric.hero .v{color:#fff}
+  .metric.hero .s{color:#cfe0f4}
+
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th:first-child,td:first-child{text-align:left}
+  thead th{background:#f2f5f9;font-size:12px;color:#41505f;position:sticky;top:0}
+  tbody tr:hover{background:#fafcfe}
+  .tablebox{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:12px}
+  .tablebox table{border:0}
+  .tablescroll{overflow-x:auto}
+
+  .sourcelist{font-size:12.5px;color:#4c5866}
+  .sourcelist ol{margin:8px 0 0;padding-left:18px}
+  .sourcelist li{margin:6px 0}
+  .sourcelist a{word-break:break-all}
+
+  footer{background:#0e1f38;color:#c3d3e6;padding:26px 0 34px;margin-top:26px;font-size:12.5px}
+  footer .disc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:12px 14px;color:#fff;font-size:13px}
+  footer .disc b{color:#ffe08a}
+  footer .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+  footer a{color:#9fc2ea}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .err{color:var(--bad);font-size:12.5px;font-weight:700;margin-top:6px}
+  .okmsg{color:var(--ok);font-size:12.5px;font-weight:700;margin-top:6px}
+  .divider{height:1px;background:var(--line);margin:18px 0}
+  .mini{font-size:12px;color:var(--muted)}
+
+  /* ---------- 사이트 공통 상단 메뉴 (kr-biz-tools) ---------- */
+  .sitenav{background:#0d1f36;border-bottom:1px solid rgba(255,255,255,.10);position:relative;z-index:30}
+  .sitenav .sn-in{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px 18px}
+  .sitenav .sn-brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.01em}
+  .sitenav .sn-brand small{font-size:11.5px;font-weight:600;color:#93aac8;letter-spacing:0}
+  .sitenav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+  .sitenav ul a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#c8d8ec;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+  .sitenav ul a:hover{background:rgba(255,255,255,.09);color:#fff}
+  .sitenav ul a[aria-current="page"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.26);color:#fff}
+  @media(max-width:640px){.sitenav .sn-brand small{display:none}.sitenav ul a{padding:5px 9px;font-size:12.5px}}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="kr-biz-tools 사이트 메뉴">
+  <div class="wrap sn-in">
+    <a class="sn-brand" href="/">kr-biz-tools <small>공공데이터 무료 계산기</small></a>
+    <ul>
+      <li><a href="/solar/">태양광 수익 계산기</a></li>
+      <li><a href="/policy-fund/" aria-current="page">소상공인 정책자금</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="top">
+  <div class="wrap">
+    <div class="eyebrow">2026 공개 공고 기준 · 소상공인 금융 자가진단</div>
+    <h1>소상공인 정책자금 자가진단 &amp; 대출 상환 시뮬레이터</h1>
+    <p class="lead">
+      소상공인시장진흥공단(소진공) 정책자금과 신용보증기금·기술보증기금 보증 조건을
+      <b>공개된 공고·공식 안내 자료만</b>으로 정리했습니다. 내 조건을 넣으면 후보 자금과 예상 한도·금리를,
+      금액을 넣으면 월별 상환 스케줄과 총 이자를 계산합니다.
+    </p>
+    <div class="notice" role="note">
+      <span>⚠️</span>
+      <div>
+        <b>100% 공개 공고 기준 참고용 시뮬레이터이며 실제 심사 결과는 기관 및 취급은행 심사에 따름.</b><br>
+        본 화면은 금융상품 중개·자문이 아니며, 한도·금리·자격은 신청 시점의 최신 공고와 개별 심사로 확정됩니다.
+      </div>
+    </div>
+    <div class="meta">
+      <span>기준일 2026-11-15</span>
+      <span>금리: 2026년 4분기 (2026-10-06 적용, 기준금리 연 4.12%)</span>
+      <span>근거: 중소벤처기업부 공고 제2026-576호(2026-10-01, 5차 변경)</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="화면 선택">
+  <div class="inner" role="tablist">
+    <button role="tab" id="tabbtn-check" aria-controls="tab-check" aria-selected="true" data-tab="check">① 공개 기준 자가진단</button>
+    <button role="tab" id="tabbtn-calc" aria-controls="tab-calc" aria-selected="false" data-tab="calc">② 대출 상환·이자 시뮬레이터</button>
+    <button role="tab" id="tabbtn-table" aria-controls="tab-table" aria-selected="false" data-tab="table">③ 2026 공개 기준표·출처</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ TAB 1 : 자가진단 ============ -->
+  <section class="tabpanel active" id="tab-check" role="tabpanel" aria-labelledby="tabbtn-check">
+    <div class="card">
+      <h2>내 사업 조건 입력</h2>
+      <p class="sub">입력값은 이 브라우저 안에서만 계산되며 어디에도 전송·저장되지 않습니다.</p>
+
+      <form id="profileForm" autocomplete="off">
+        <div class="grid g3">
+          <div>
+            <label class="field" for="f-years">업력 (년)<small>사업자등록 후 경과 연수</small></label>
+            <input type="number" id="f-years" min="0" max="60" step="0.5" value="3">
+          </div>
+          <div>
+            <label class="field" for="f-age">대표자 만 나이<small>청년 기준: 만 39세 이하</small></label>
+            <input type="number" id="f-age" min="15" max="100" step="1" value="44">
+          </div>
+          <div>
+            <label class="field" for="f-revenue">연매출 (만원)<small>최근 1년, 부가세 제외</small></label>
+            <input type="number" id="f-revenue" min="0" step="100" value="30000">
+          </div>
+        </div>
+
+        <div class="grid g3" style="margin-top:14px">
+          <div>
+            <label class="field" for="f-employees">상시근로자 수 (명)<small>대표자 제외</small></label>
+            <input type="number" id="f-employees" min="0" max="300" step="1" value="2">
+          </div>
+          <div>
+            <label class="field" for="f-industry">주된 업종</label>
+            <select id="f-industry">
+              <option value="제조">제조업 (소공인 대상)</option>
+              <option value="건설운수광업">건설업 · 운수업 · 광업</option>
+              <option value="기타" selected>도소매 · 음식점 · 서비스 등</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="f-ncb">개인 신용점수 (NICE, 0~1000)<small>신용취약 839점 이하 / 대환 919점 이하</small></label>
+            <input type="number" id="f-ncb" min="0" max="1000" step="1" value="820">
+          </div>
+        </div>
+
+        <div class="grid g2" style="margin-top:14px">
+          <div>
+            <label class="field" for="f-purpose">자금 용도</label>
+            <select id="f-purpose">
+              <option value="운전" selected>운전자금 (인건비·재료비·임차료 등)</option>
+              <option value="시설">시설자금 (기계·설비·점포)</option>
+              <option value="창업">창업 · 재창업 · 재도전</option>
+              <option value="스마트">스마트 · 디지털 전환</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="f-loancount">최근 5년 내 소진공 정책자금 지원 횟수<small>특별경영안정자금은 횟수에서 제외</small></label>
+            <select id="f-loancount">
+              <option value="0" selected>0~2회</option>
+              <option value="3">3회 이상</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="flags" style="margin-top:16px">
+          <legend>해당되는 항목 (우대금리·자격 판정에 반영)</legend>
+          <div class="grid g2">
+            <label class="flag"><input type="checkbox" id="f-f-women"><span>여성기업<small>우대 0.1%p</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-disabled"><span>장애인기업<small>우대 0.1%p · 장애인기업지원자금(연 2.0% 고정)</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-youth"><span>청년 대표(만 39세 이하) 또는 청년 근로자 고용 유지<small>청년고용연계자금 자격</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-noncapital"><span>비수도권 소재<small>우대 0.2%p</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-safety"><span>자영업자 고용보험 · 노란우산공제 · 풍수해보험 · 전통시장 화재공제 가입<small>우대 0.1%p</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-consulting"><span>소진공/은행권 컨설팅 수료 또는 제로페이·디지털 온누리상품권 가맹<small>우대 0.1%p</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-faithful"><span>소진공 직접대출 성실상환 (3년 내 10일 이상 연체 없음)<small>우대 0.3%p · 직접대출 자금 우대 요건</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-innovative"><span>수출 · 2년 연속 매출 10%↑ · 스마트공장 도입 · 강한소상공인/로컬크리에이터 · 졸업후보기업<small>혁신성장촉진자금(혁신형) 자격</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-smart"><span>스마트기술 도입 · 백년소상공인 · 사회연대경제조직 · 신사업창업사관학교 수료생<small>혁신성장촉진자금(일반형) 자격</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-tops"><span>TOPS 프로그램 선정 · 상생협약 플랫폼 추천 · 브랜드 소상공인 점프업<small>상생성장지원자금 자격</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-invest"><span>민간투자·펀딩 유치 + 소진공 선투자 추천서<small>민간투자연계형 매칭융자</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-disaster"><span>재해 피해 (지자체 재해확인증 발급)<small>연 2.0% 고정 재해자금</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-salesdrop"><span>최근 매출 15% 이상 감소(또는 고용·산업위기지역 등 예외 사유)<small>일시적 경영애로자금</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-highrate"><span>7% 이상 고금리 대출 또는 만기연장 애로 대출 보유<small>대환대출(연 4.5% 고정)</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-restart"><span>재창업 · 채무조정 성실상환 · 희망리턴패키지 이수<small>재도전특별자금</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-growth"><span>재창업 후 매출 5%↑ 또는 상시근로자 증가 (성장성 인정)<small>재도전특별자금(도약형)</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-homeplus"><span>홈플러스 회생절차 피해 소상공인<small>기준금리 −0.5%p 전용자금</small></span></label>
+            <label class="flag"><input type="checkbox" id="f-f-excluded"><span>융자제외 업종 (금융·보험·부동산·유흥주점·사행성 등)<small>해당하면 소진공 정책자금 신청 불가</small></span></label>
+          </div>
+        </fieldset>
+
+        <div class="btnrow">
+          <button type="button" class="btn" id="btn-diagnose">진단하기</button>
+          <button type="button" class="btn ghost" id="btn-reset">초기화</button>
+        </div>
+        <div class="hint">입력하면 결과가 자동으로 갱신됩니다. 법인·개인사업자 모두 사용할 수 있습니다.</div>
+      </form>
+    </div>
+
+    <div id="checkResult" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ TAB 2 : 시뮬레이터 ============ -->
+  <section class="tabpanel" id="tab-calc" role="tabpanel" aria-labelledby="tabbtn-calc">
+    <div class="card">
+      <h2>대출 조건 입력</h2>
+      <p class="sub">거치기간에는 이자만, 이후 원금을 나눠 갑니다. 정책자금은 70% 분할 + 30% 만기일시 구조가 원칙이지만, 여기서는 표준 3가지 방식으로 비교합니다.</p>
+
+      <div class="btnrow" style="margin:0 0 16px">
+        <button type="button" class="btn subtle tiny preset" data-preset="general">일반경영안정 7천만 · 4.72%</button>
+        <button type="button" class="btn subtle tiny preset" data-preset="refinance">대환대출 5천만 · 4.5% 고정</button>
+        <button type="button" class="btn subtle tiny preset" data-preset="innovative">혁신성장 1억 · 4.52%</button>
+        <button type="button" class="btn subtle tiny preset" data-preset="facility">소공인 시설 5억 · 4.72%</button>
+      </div>
+
+      <div class="grid g3">
+        <div>
+          <label class="field" for="c-principal">대출금액 (원)</label>
+          <input type="number" id="c-principal" min="100000" step="100000" value="70000000">
+          <div class="hint" id="c-principal-hint">7,000만원</div>
+        </div>
+        <div>
+          <label class="field" for="c-rate">연이율 (%)<small>정책자금은 4분기 공시금리. 변동금리는 분기마다 바뀝니다.</small></label>
+          <input type="number" id="c-rate" min="0" max="30" step="0.01" value="4.72">
+        </div>
+        <div>
+          <label class="field" for="c-method">상환방식</label>
+          <select id="c-method">
+            <option value="equal" selected>원리금균등분할</option>
+            <option value="principal">원금균등분할</option>
+            <option value="bullet">만기일시상환</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid g3" style="margin-top:14px">
+        <div>
+          <label class="field" for="c-grace">거치기간 (개월)<small>원금 상환 없이 이자만 납부</small></label>
+          <input type="number" id="c-grace" min="0" max="180" step="1" value="24">
+        </div>
+        <div>
+          <label class="field" for="c-term">총 상환기간 (개월)<small>거치기간 포함</small></label>
+          <input type="number" id="c-term" min="1" max="480" step="1" value="60">
+        </div>
+        <div>
+          <label class="field" for="c-guarantee">보증료율 (연 %, 선택)<small>보증서 대출이면 예: 0.5~2.0. 총 보증료를 참고 계산합니다.</small></label>
+          <input type="number" id="c-guarantee" min="0" max="5" step="0.01" value="0">
+        </div>
+      </div>
+
+      <div class="btnrow">
+        <button type="button" class="btn" id="btn-calc">계산하기</button>
+        <button type="button" class="btn ghost" id="btn-csv">CSV 다운로드</button>
+        <button type="button" class="btn subtle" id="btn-copy">결과 요약 복사</button>
+      </div>
+      <div id="calcErr" class="err" role="alert"></div>
+    </div>
+
+    <div id="calcResult" aria-live="polite"></div>
+  </section>
+
+  <!-- ============ TAB 3 : 기준표 ============ -->
+  <section class="tabpanel" id="tab-table" role="tabpanel" aria-labelledby="tabbtn-table">
+    <div class="card">
+      <h2>2026년 소상공인 정책자금 (소진공) — 자금별 공개 조건</h2>
+      <p class="sub">근거: 중소벤처기업부 공고 제2026-576호(2026-10-01, 5차 변경) · 금리는 2026년 4분기(2026-10-06 적용, 기준금리 연 4.12%) 기준이며 우대금리 적용 전 금액입니다.</p>
+      <div class="tablescroll">
+        <table id="fundTable">
+          <thead>
+            <tr><th>자금</th><th>방식</th><th>한도</th><th>금리(4분기)</th><th>기간(거치)</th><th>핵심 자격</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="mini" style="margin-top:10px">※ 우대금리는 유형별 0.1~0.3%p, 최대 0.8%p(같은 유형 내 중복 불가). 고정금리 상품은 우대금리 적용 제외.</div>
+    </div>
+
+    <div class="card">
+      <h2>보증기관 공개 조건 (신용보증기금 · 기술보증기금)</h2>
+      <p class="sub">보증기관은 <b>대출금리를 정하지 않습니다.</b> 보증서를 발급하면 취급은행이 자체 금리로 대출하고, 차주는 이자와 별도로 보증료를 부담합니다.</p>
+      <div class="tablescroll">
+        <table id="guaranteeTable">
+          <thead>
+            <tr><th>기관 / 상품</th><th>대상</th><th>보증한도</th><th>보증료율</th><th>보증비율</th><th>기간</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>공통 유의사항 (공고 원문 기준)</h2>
+      <ul class="cautions" style="font-size:13px">
+        <li>융자한도는 소진공 정책자금 대출잔액과 신규 대출예정액을 합산해 <b>기업당 운전자금 5억원(시설자금 포함 10억원) 이내</b>입니다. 긴급경영안정자금은 이 한도와 별도로 운용됩니다.</li>
+        <li>최근 5년 내 소진공 정책자금을 <b>3회 이상</b> 지원받은 소상공인은 제한됩니다(특별경영안정자금은 횟수 미포함, 시설자금·직접대출 성실상환은 1회 추가 가능).</li>
+        <li>동일 연도에 같은 자금을 신청해 부결·승인 후 전액포기한 경우 <b>6개월 경과 전</b>에는 재신청이 제한됩니다(직접대출 한정).</li>
+        <li>세금 체납(압류·매각 유예 등은 직접대출만 가능), 신용도판단정보·공공정보 등록, 휴·폐업, 허위 신청, 융자제외 업종은 지원이 제한됩니다.</li>
+        <li>모든 자금은 <b>예산 소진 시 조기 마감</b>되는 선착순 구조이며, 접수 시기·잔여 예산은 신청 시점에 소진공 누리집에서 확인해야 합니다.</li>
+        <li>본 도구의 소상공인 판정은 <b>상시근로자 수</b>만 반영합니다. 실제 소상공인 요건은 「소상공인기본법 시행령」의 업종별 상시근로자 수와 매출액 기준을 함께 봅니다.</li>
+      </ul>
+    </div>
+
+    <div class="card sourcelist">
+      <h2 style="margin-bottom:8px">출처 · 기준 시점</h2>
+      <ol>
+        <li><b>중소벤처기업부 공고 제2026-576호</b> 「2026년 중소벤처기업부 소상공인 정책자금 융자사업 공고(변경 5차)」, 2026-10-01 —
+          자금별 한도·금리·기간·자격, 우대금리, 융자제한 사유 (공고 원문 PDF 30쪽)<br>
+          <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1071565&amp;cbIdx=310" target="_blank" rel="noopener">mss.go.kr 공고 원문</a></li>
+        <li><b>소상공인시장진흥공단</b> 「소상공인정책자금 — 금리안내」 2026년 4/4분기 금리표(2026-10-06부터 적용, 기준금리 연 4.12%), 확인 2026-11-15<br>
+          <a href="https://semas.or.kr/web/SUP01/SUP0103/SUP010301.kmdc" target="_blank" rel="noopener">semas.or.kr 정책자금 안내</a> ·
+          <a href="https://ols.semas.or.kr" target="_blank" rel="noopener">ols.semas.or.kr 신청 사이트</a></li>
+        <li><b>신용보증기금</b> 보증이용절차 「보증서 발급」 — 보증료 연 0.5~3.0%(대기업 3.5%) 평가등급별 차등, 보증기간 5년 원칙, 창업단계 프로그램별 한도·보증비율(85~100%)<br>
+          <a href="https://www.kodit.or.kr/kodit/cm/cntnts/cntntsView.do?cntntsId=11070&amp;mi=2529" target="_blank" rel="noopener">kodit.or.kr 보증서 발급</a></li>
+        <li><b>기술보증기금</b> 보증한도(같은 기업 30억원, 기술평가등급별 10억~70억원), 보증료(등급별 기본 0.8~2.2% → 최종 0.5~3.0%), 보증비율(85%, 우대 90%·100%)<br>
+          <a href="https://www.kibo.or.kr/english/work/work010402.do" target="_blank" rel="noopener">kibo.or.kr 보증한도</a> ·
+          <a href="https://www.kibo.or.kr/english/work/work010404.do" target="_blank" rel="noopener">보증료</a> ·
+          <a href="https://www.kibo.or.kr/english/work/work010403.do" target="_blank" rel="noopener">보증비율</a></li>
+      </ol>
+      <div class="mini" style="margin-top:10px">
+        기준 시점: 2026-11-15 확인. 정책자금 기준금리는 분기(1·4·7·10월)마다 바뀌므로, 실제 신청 전에는 반드시 소진공 누리집의 해당 분기 금리표와 접수 공고를 다시 확인해야 합니다.
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="related-h">
+    <h2 id="related-h" style="font-size:16px">함께 쓰는 계산기</h2>
+    <p class="mini" style="margin:4px 0 10px">같은 사이트에서 운영하는 다른 무료 계산기입니다.</p>
+    <p style="margin:0;font-size:13.5px"><a href="/solar/">☀️ 소규모 태양광 현물시장 vs 전환입찰(고정가격) 수익 계산기</a> — SMP·REC 시세로 현물 판매와 장기 고정가격 계약의 연 순수익·DSCR·손익분기 REC 단가를 비교합니다.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>100% 공개 공고 기준 참고용 시뮬레이터이며 실제 심사 결과는 기관 및 취급은행 심사에 따름.</b><br>
+      이 페이지는 공개된 정부·공공기관 자료를 정리한 계산 도구로, 특정 금융상품의 중개·권유·자문이 아닙니다.
+      대출 실행 여부·한도·금리는 소상공인시장진흥공단, 신용보증기금, 기술보증기금 및 취급은행의 심사로 확정됩니다.
+      계산 결과는 입력값과 공시금리를 단순 적용한 추정치이며, 변동금리·우대금리·보증료·수수료에 따라 달라집니다.
+      입력값은 브라우저에서만 계산되고 저장·전송되지 않습니다.
+    </div>
+    <div class="links">
+      <a href="/">kr-biz-tools 홈</a>
+      <a href="/solar/">태양광 수익 계산기</a>
+      <span>기준일 2026-11-15</span>
+      <a href="https://semas.or.kr/web/SUP01/SUP0103/SUP010301.kmdc" target="_blank" rel="noopener">소진공 정책자금</a>
+      <a href="https://ols.semas.or.kr" target="_blank" rel="noopener">정책자금 신청</a>
+      <a href="https://www.kodit.or.kr" target="_blank" rel="noopener">신용보증기금</a>
+      <a href="https://www.kibo.or.kr" target="_blank" rel="noopener">기술보증기금</a>
+      <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터",
+  "url": "https://kr-biz-tools.pages.dev/policy-fund/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "description": "2026년 공개 공고 기준으로 소상공인 정책자금·보증 후보를 자가진단하고, 월별 상환 스케줄과 총이자를 계산하는 무료 도구.",
+  "isPartOf": { "@type": "WebSite", "name": "kr-biz-tools", "url": "https://kr-biz-tools.pages.dev/" },
+  "publisher": { "@type": "Organization", "name": "kr-biz-tools", "url": "https://kr-biz-tools.pages.dev/" }
+}
+</script>
+
+<script id="pfs-core">
+/* =====================================================================
+   PFS CORE — 순수 계산/데이터 모듈 (DOM을 건드리지 않음)
+   모든 수치의 근거는 아래 FUNDS 항목의 source와, 화면 ③ 기준표의 출처 목록.
+   ===================================================================== */
+var PFS = (function () {
+  'use strict';
+
+  var BASE = {
+    asOf: '2026-11-15',
+    quarter: '2026년 4분기',
+    appliedFrom: '2026-10-06',
+    baseRate: 4.12,
+    notice: '중소벤처기업부 공고 제2026-576호(2026-10-01, 5차 변경)'
+  };
+
+  /* ---------- 숫자 포맷 ---------- */
+  function group3(n) {
+    var s = String(Math.abs(Math.round(Number(n))));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function fmtWon(v) {
+    if (v === null || v === undefined || isNaN(v)) return '-';
+    var n = Math.round(Number(v));
+    return (n < 0 ? '-' : '') + group3(n) + '원';
+  }
+  function fmtNum(v) {
+    if (v === null || v === undefined || isNaN(v)) return '-';
+    var n = Math.round(Number(v));
+    return (n < 0 ? '-' : '') + group3(n);
+  }
+  function fmtEok(won) {
+    if (!won && won !== 0) return '-';
+    var eok = won / 100000000;
+    if (eok >= 1) return (Math.round(eok * 10) / 10) + '억원';
+    var man = won / 10000;
+    return fmtNum(man) + '만원';
+  }
+  function fmtPct(v, digits) {
+    var d = (digits === undefined) ? 2 : digits;
+    var n = Number(v);
+    if (isNaN(n)) return '-';
+    return (Math.round(n * Math.pow(10, d)) / Math.pow(10, d)).toFixed(d).replace(/\.?0+$/, '') + '%';
+  }
+
+  /* ---------- 우대금리 (공고 2쪽) ---------- */
+  function discountDetail(p) {
+    var out = [];
+    if (p.flags.consulting) out.push({ type: '정책 우대', value: 0.1, why: '컨설팅 수료·제로페이·온누리상품권 가맹' });
+    if (p.flags.women || p.flags.disabled) out.push({ type: '정책 배려', value: 0.1, why: '여성기업·장애인기업·일회용품 규제 적응 우수기업' });
+    if (p.flags.safety) out.push({ type: '사회안전망', value: 0.1, why: '고용보험·노란우산공제·풍수해보험·전통시장 화재공제' });
+    if (p.flags.faithful) out.push({ type: '성실상환', value: 0.3, why: '최근 3년 내 10일 이상 연체 없이 분할상환 중이거나 완제' });
+    if (p.flags.noncapital) out.push({ type: '지역 격차해소', value: 0.2, why: '비수도권 소재(수도권 내 인구감소지역 포함)' });
+    return out;
+  }
+  function discountSum(p) {
+    var d = discountDetail(p).reduce(function (a, x) { return a + x.value; }, 0);
+    return Math.min(0.8, Math.round(d * 10) / 10); // 최대 0.8%p
+  }
+
+  /* ---------- 자금 데이터 (중기부 공고 제2026-576호) ---------- */
+  var FUNDS = [
+    {
+      id: 'general', name: '일반경영안정자금', group: '일반경영안정자금', way: '대리대출',
+      tags: ['운전'], limits: { '운전': 70000000 }, limitText: '연간 7,000만원',
+      rate: { type: '변동', spread: 0.6 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [{ label: '업력 무관 소상공인', fn: function (p) { return isSmallBusiness(p); } }],
+      cautions: ['동일기업 운전자금 잔액 합산 5억원(시설 포함 10억원) 이내', '예산 소진 시 조기 마감'],
+      source: '공고 6쪽'
+    },
+    {
+      id: 'temporary', name: '긴급경영안정자금 — 일시적 경영애로', group: '특별경영안정자금', way: '대리대출',
+      tags: ['운전'], limits: { '운전': 70000000 }, limitText: '7,000만원',
+      rate: { type: '변동', spread: 0 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '매출 15% 이상 감소 또는 예외 사유(고용·산업위기지역 등)', fn: function (p) { return !!p.flags.salesdrop; } }
+      ],
+      cautions: ['직전 매출과 직전 전 매출(연·반기·분기·월) 비교로 15% 이상 감소 확인', '연매출 1억 400만원 미만 + 업력 7년 미만은 직접대출 가능'],
+      source: '공고 8~9쪽'
+    },
+    {
+      id: 'disaster', name: '긴급경영안정자금 — 재해', group: '특별경영안정자금', way: '대리대출(예외 직접)',
+      tags: ['운전'], limits: { '운전': 100000000 }, limitText: '1억원',
+      rate: { type: '고정', fixed: 2.0 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '지자체 재해확인증 발급', fn: function (p) { return !!p.flags.disaster; } }
+      ],
+      cautions: ['고정금리 연 2.0% · 우대금리 적용 제외', '재해 소상공인 유형 대출잔액 합산 1억원 한도'],
+      source: '공고 8~9쪽'
+    },
+    {
+      id: 'homeplus', name: '긴급경영안정자금 — 홈플러스 피해', group: '특별경영안정자금', way: '직접대출',
+      tags: ['운전'], limits: { '운전': 100000000 }, limitText: '1억원',
+      rate: { type: '변동', spread: -0.5 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '홈플러스 회생절차 피해 소상공인', fn: function (p) { return !!p.flags.homeplus; } }
+      ],
+      cautions: ['2026년 3차 변경 공고로 신설(피해 소상공인 전용)', '일시적 경영애로 유형 대출잔액과 합산'],
+      source: '공고 9쪽'
+    },
+    {
+      id: 'creditWeak', name: '신용취약소상공인자금', group: '특별경영안정자금', way: '직접대출',
+      tags: ['운전'], limits: { '운전': 30000000 }, limitText: '3,000만원',
+      rate: { type: '변동', spread: 1.6 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: 'NICE 개인신용점수 839점 이하', fn: function (p) { return p.ncb > 0 && p.ncb <= 839; } },
+        { label: '소상공인지식배움터 신용관리교육 사전 이수(신청 전 필요)', fn: function () { return true; } }
+      ],
+      cautions: ['대출 후 1년 경과 시 신용점수 70점↑ 또는 840점 회복하면 금리 0.5%p 인하 신청 가능', '유형 대출잔액 합산 3,000만원'],
+      source: '공고 10쪽'
+    },
+    {
+      id: 'refinance', name: '대환대출', group: '특별경영안정자금', way: '대리대출',
+      tags: ['운전'], limits: { '운전': 50000000 }, limitText: '5,000만원',
+      rate: { type: '고정', fixed: 4.5 }, terms: { '운전': { years: 10, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: 'NICE 개인신용점수 919점 이하', fn: function (p) { return p.ncb > 0 && p.ncb <= 919; } },
+        { label: '7% 이상 고금리 대출 또는 만기연장 애로 대출 보유', fn: function (p) { return !!p.flags.highrate; } }
+      ],
+      cautions: ['2025-06-30 이전 받은 사업자대출·사업용 가계대출이 대상', '10년(2년 거치) 또는 10년 분할 중 선택, 고정금리 4.5%', '기존 대환 실행액만큼 한도 차감'],
+      source: '공고 11~12쪽'
+    },
+    {
+      id: 'retryGeneral', name: '재도전특별자금 (일반형)', group: '특별경영안정자금', way: '직접대출',
+      tags: ['창업', '운전'], limits: { '운전': 70000000 }, limitText: '7,000만원',
+      rate: { type: '변동', spread: 1.6 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '재창업 준비·초기 또는 채무조정 성실상환', fn: function (p) { return !!p.flags.restart; } }
+      ],
+      cautions: ['재창업교육 25시간 이상 수료 등 세부 요건 확인 필요', '유형 대출잔액 합산'],
+      source: '공고 13~14쪽'
+    },
+    {
+      id: 'retryHope', name: '재도전특별자금 (희망형)', group: '특별경영안정자금', way: '직접대출',
+      tags: ['창업'], limits: { '운전': 100000000 }, limitText: '1억원',
+      rate: { type: '변동', spread: 0.6 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '희망리턴패키지 재기사업화 완료·선정', fn: function (p) { return !!p.flags.restart; } }
+      ],
+      cautions: ['채무조정 중이면 3회차 이상 성실상환 필요'],
+      source: '공고 14쪽'
+    },
+    {
+      id: 'retryLeap', name: '재도전특별자금 (도약형)', group: '특별경영안정자금', way: '직접대출',
+      tags: ['창업'], limits: { '운전': 200000000 }, limitText: '2억원',
+      rate: { type: '변동', spread: 0.4 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '재창업 후 성장성(매출 5%↑·고용 유지) + 성실상환', fn: function (p) { return !!p.flags.restart && !!p.flags.growth; } }
+      ],
+      cautions: ['재창업 기업 업력 2년 이상 등 세부 요건 확인'],
+      source: '공고 14쪽'
+    },
+    {
+      id: 'disabled', name: '장애인기업지원자금', group: '특별경영안정자금', way: '대리대출',
+      tags: ['운전'], limits: { '운전': 100000000 }, limitText: '1억원',
+      rate: { type: '고정', fixed: 2.0 }, terms: { '운전': { years: 7, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '장애인복지카드·국가유공자카드 또는 장애인기업확인서', fn: function (p) { return !!p.flags.disabled; } }
+      ],
+      cautions: ['고정금리 연 2.0%, 7년(거치 2년)', '우대금리 적용 제외'],
+      source: '공고 15쪽'
+    },
+    {
+      id: 'youth', name: '청년고용연계자금', group: '특별경영안정자금', way: '대리대출',
+      tags: ['운전', '창업'], limits: { '운전': 70000000 }, limitText: '7,000만원',
+      rate: { type: '변동', spread: 0 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        {
+          label: '업력 3년 미만 청년(만 39세 이하) 대표 · 청년 근로자 과반 · 최근 1년 내 청년 1인 이상 고용 유지 중 하나',
+          fn: function (p) { return !!p.flags.youth; }
+        }
+      ],
+      cautions: ['가산금리 0%p로 4분기 4.12%', '청년 대표 또는 청년 고용 요건 중 하나만 충족하면 됨'],
+      source: '공고 16쪽'
+    },
+    {
+      id: 'smallMfg', name: '소공인특화자금', group: '성장기반자금', way: '대리대출',
+      tags: ['운전', '시설', '스마트'], limits: { '운전': 100000000, '시설': 500000000 },
+      limitText: '운전 연 1억원 / 시설 연 5억원',
+      rate: { type: '변동', spread: 0.6 },
+      terms: { '운전': { years: 5, grace: 2 }, '시설': { years: 8, grace: 3 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '제조업(표준산업분류 C) 영위 소공인', fn: function (p) { return p.industry === '제조'; } }
+      ],
+      cautions: ['시설자금은 8년(거치 3년)', '업력 무관'],
+      source: '공고 18쪽'
+    },
+    {
+      id: 'innovative', name: '혁신성장촉진자금 (혁신형)', group: '성장기반자금', way: '직접대출',
+      tags: ['운전', '시설', '스마트'], limits: { '운전': 200000000, '시설': 1000000000 },
+      limitText: '운전 연 2억원 / 시설 연 10억원',
+      rate: { type: '변동', spread: 0.4 },
+      terms: { '운전': { years: 5, grace: 2 }, '시설': { years: 8, grace: 3 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '수출·2년 연속 매출 10%↑·스마트공장·강한소상공인·졸업후보기업·성실상환 중 하나', fn: function (p) { return !!p.flags.innovative; } }
+      ],
+      cautions: ['소상공인 졸업후보기업은 소기업 진입 시 금리 0.4%p 인하 + 중진공 자금 연계', '직접대출(소진공 심사)'],
+      source: '공고 19~20쪽'
+    },
+    {
+      id: 'innovativeGeneral', name: '혁신성장촉진자금 (일반형)', group: '성장기반자금', way: '직접대출',
+      tags: ['운전', '시설', '스마트'], limits: { '운전': 100000000, '시설': 500000000 },
+      limitText: '운전 연 1억원 / 시설 연 5억원',
+      rate: { type: '변동', spread: 0.4 },
+      terms: { '운전': { years: 5, grace: 2 }, '시설': { years: 8, grace: 3 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '스마트기술·백년소상공인·사회연대경제조직·신사업창업사관학교 수료생', fn: function (p) { return !!p.flags.smart; } }
+      ],
+      cautions: ['2023년까지의 「스마트자금」이 이 트랙으로 통합됨(2026년 공고에 스마트자금 별도 항목 없음)'],
+      source: '공고 19~20쪽'
+    },
+    {
+      id: 'matching', name: '민간투자연계형 매칭융자', group: '성장기반자금', way: '직접대출',
+      tags: ['운전', '시설', '스마트'], limits: { '운전': 500000000, '시설': 500000000 },
+      limitText: '민간투자금 5배와 5억원 중 낮은 금액',
+      rate: { type: '변동', spread: 0.4 },
+      terms: { '운전': { years: 8, grace: 3 }, '시설': { years: 8, grace: 3 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '민간투자 유치 + 소진공 선투자 추천서', fn: function (p) { return !!p.flags.invest; } }
+      ],
+      cautions: ['8년(거치 3년)', '투자금액에 연동되므로 한도는 투자 유치 규모로 결정'],
+      source: '공고 21쪽'
+    },
+    {
+      id: 'winwinGeneral', name: '상생성장지원자금 (일반형)', group: '성장기반자금', way: '직접대출',
+      tags: ['스마트', '운전'], limits: { '운전': 70000000 }, limitText: '운전 연 7,000만원',
+      rate: { type: '변동', spread: 0.4 }, terms: { '운전': { years: 5, grace: 2 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: 'TOPS 프로그램 1단계 선정', fn: function (p) { return !!p.flags.tops; } }
+      ],
+      cautions: ['온라인 플랫폼 상생협약 기반 자금'],
+      source: '공고 22쪽'
+    },
+    {
+      id: 'winwinGrow', name: '상생성장지원자금 (성장형)', group: '성장기반자금', way: '직접대출',
+      tags: ['스마트', '운전', '시설'], limits: { '운전': 100000000, '시설': 500000000 },
+      limitText: '운전 연 1억원 / 시설 연 5억원',
+      rate: { type: '변동', spread: 0.4 },
+      terms: { '운전': { years: 5, grace: 2 }, '시설': { years: 8, grace: 3 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: 'TOPS 2단계 선정 또는 상생협약 플랫폼 추천', fn: function (p) { return !!p.flags.tops; } }
+      ],
+      cautions: ['플랫폼사 추천 명단으로 지원대상 확인'],
+      source: '공고 22쪽'
+    },
+    {
+      id: 'winwinLeap', name: '상생성장지원자금 (도약형)', group: '성장기반자금', way: '직접대출',
+      tags: ['스마트'], limits: { '운전': 200000000, '시설': 1000000000 },
+      limitText: '운전 연 2억원 / 시설 연 10억원',
+      rate: { type: '변동', spread: 0.4 },
+      terms: { '운전': { years: 5, grace: 2 }, '시설': { years: 8, grace: 3 } },
+      reqs: [
+        { label: '소상공인 기본요건', fn: function (p) { return isSmallBusiness(p); } },
+        { label: '브랜드 소상공인 점프업 사업 선정', fn: function (p) { return !!p.flags.tops; } }
+      ],
+      cautions: ['2026년 브랜드 소상공인 점프업 선정 기업 전용'],
+      source: '공고 22쪽'
+    }
+  ];
+
+  /* ---------- 보증기관 (신보·기보) — 금리를 정하지 않음 ---------- */
+  var GUARANTEES = [
+    {
+      id: 'kodit', name: '신용보증기금 — 일반보증',
+      target: '영리 목적 개인·법인기업(개인사업자 포함). 사행성·사치·부동산투기 조장 업종 등 제한',
+      limit: '같은 기업당 최고 30억원(프로그램별 별도 한도). 운전자금은 매출액 기준 한도 내에서 결정',
+      fee: '연 0.5~3.0%(대기업 3.5%) — 평가등급별 차등',
+      ratio: '일반 85~90%, 우대 프로그램 90~100%',
+      term: '보증기간 5년 원칙(근보증 1년 이내)',
+      note: '대출금리는 취급은행이 결정. 신보는 보증서만 발급(보증서부 대출).'
+    },
+    {
+      id: 'kibo', name: '기술보증기금 — 기술보증',
+      target: '신기술사업(제품·공정 개발, R&D 사업화, 도입기술 개량 등)을 영위하는 중소기업',
+      limit: '같은 기업당 30억원(기술평가등급별 10억~70억원, 수출·기술집약형 최대 50~70억원)',
+      fee: '기본 연 0.8~2.2%(등급별) → 감면·가산 후 최종 연 0.5~3.0%',
+      ratio: '신규 85%, 핵심분야·수출자금 90%(우대 시 최대 100%)',
+      term: '보증기간 최대 5년(연장 가능)',
+      note: '기술평가(KTRS) 통과 필요. 대출금리는 취급은행이 결정.'
+    }
+  ];
+
+  function isSmallBusiness(p) {
+    var cap = (p.industry === '제조' || p.industry === '건설운수광업') ? 10 : 5;
+    return p.employees < cap;
+  }
+  function smallBusinessCap(p) {
+    return (p.industry === '제조' || p.industry === '건설운수광업') ? 10 : 5;
+  }
+
+  /* ---------- 금리 계산 ---------- */
+  function baseRateOf(fund) {
+    if (fund.rate.type === '고정') return fund.rate.fixed;
+    return Math.round((BASE.baseRate + fund.rate.spread) * 100) / 100;
+  }
+  function rateOf(fund, p) {
+    var list = baseRateOf(fund);
+    var applied = (fund.rate.type === '고정') ? 0 : discountSum(p || { flags: {} });
+    var final = Math.max(0.1, Math.round((list - applied) * 100) / 100);
+    return { list: list, discount: applied, final: final, fixed: fund.rate.type === '고정' };
+  }
+  function termOf(fund, purpose) {
+    return fund.terms[purpose] || fund.terms['운전'];
+  }
+  function limitOf(fund, purpose) {
+    return fund.limits[purpose] || null;
+  }
+
+  /* ---------- 자가진단 ---------- */
+  function evaluate(p) {
+    var warnings = [];
+    if (!isSmallBusiness(p)) {
+      warnings.push('상시근로자 ' + p.employees + '명은 소상공인 기준(이 업종 ' + smallBusinessCap(p) + '명 미만)을 넘습니다. 소진공 정책자금 대상이 아닐 수 있습니다.');
+    }
+    if (p.flags.excluded) {
+      warnings.push('융자제외 업종(금융·보험·부동산·유흥주점·사행성 등)에 해당하면 소진공 정책자금 신청이 불가합니다.');
+    }
+    if (p.loanCount >= 3) {
+      warnings.push('최근 5년 내 정책자금 3회 이상 지원 이력은 원칙적으로 제한됩니다(시설자금·직접대출 성실상환은 1회 추가 가능).');
+    }
+    if (!p.ncb) {
+      warnings.push('신용점수를 입력하면 신용취약자금·대환대출 해당 여부를 판정할 수 있습니다.');
+    }
+
+    var items = FUNDS.filter(function (f) {
+      return f.tags.indexOf(p.purpose) >= 0;
+    }).map(function (f) {
+      var reqs = f.reqs.map(function (r) {
+        var ok = true;
+        try { ok = !!r.fn(p); } catch (e) { ok = false; }
+        return { label: r.label, ok: ok };
+      });
+      var eligible = reqs.every(function (r) { return r.ok; });
+      if (p.flags.excluded) eligible = false;
+      if (!isSmallBusiness(p)) eligible = false;
+      var limit = limitOf(f, p.purpose);
+      var term = termOf(f, p.purpose);
+      return {
+        fund: f, purpose: p.purpose, reqs: reqs, eligible: eligible,
+        limit: limit, term: term, rate: rateOf(f, p),
+        limitText: f.limitText, cautions: f.cautions, source: f.source
+      };
+    });
+
+    items.sort(function (a, b) {
+      if (a.eligible !== b.eligible) return a.eligible ? -1 : 1;
+      if (b.limit !== a.limit) return (b.limit || 0) - (a.limit || 0);
+      return a.rate.final - b.rate.final;
+    });
+
+    var ok = items.filter(function (x) { return x.eligible; });
+    return { items: items, eligibleCount: ok.length, warnings: warnings, discount: discountDetail(p), discountSum: discountSum(p) };
+  }
+
+  /* ---------- 상환 계산 ---------- */
+  function amortize(input) {
+    var P = Math.round(Number(input.principal) || 0);
+    var annual = Number(input.annualRate) || 0;
+    var total = Math.round(Number(input.totalMonths) || 0);
+    var method = input.method || 'equal';
+    var g = Math.round(Number(input.graceMonths) || 0);
+
+    if (P <= 0) throw new Error('대출금액을 1원 이상 입력하세요.');
+    if (total <= 0) throw new Error('총 상환기간을 1개월 이상 입력하세요.');
+    if (annual < 0 || annual > 30) throw new Error('연이율은 0~30% 범위로 입력하세요.');
+    if (g < 0) throw new Error('거치기간은 0개월 이상이어야 합니다.');
+    var clamped = false;
+    if (g >= total) { g = Math.max(0, total - 1); clamped = true; }
+
+    var i = annual / 100 / 12;
+    var repay = total - g;
+    var rows = [];
+    var bal = P;
+    var totalInterest = 0;
+    var totalPrincipal = 0;
+
+    var fixedPmt = 0;
+    if (method === 'equal') {
+      fixedPmt = (i === 0) ? P / repay : P * i / (1 - Math.pow(1 + i, -repay));
+    }
+    var principalStep = (method === 'principal') ? P / repay : 0;
+
+    for (var m = 1; m <= total; m++) {
+      var interest = Math.round(bal * i);
+      var principalPart = 0;
+      var payment = 0;
+
+      if (m <= g) {
+        principalPart = 0;
+        payment = interest;
+      } else if (method === 'bullet') {
+        principalPart = (m === total) ? bal : 0;
+        payment = principalPart + interest;
+      } else if (method === 'principal') {
+        principalPart = (m === total) ? bal : Math.min(bal, Math.round(principalStep));
+        payment = principalPart + interest;
+      } else { // equal
+        principalPart = (m === total) ? bal : Math.min(bal, Math.max(0, Math.round(fixedPmt) - interest));
+        payment = principalPart + interest;
+      }
+
+      bal = bal - principalPart;
+      if (bal < 0) bal = 0;
+      totalInterest += interest;
+      totalPrincipal += principalPart;
+      rows.push({ month: m, payment: payment, principal: principalPart, interest: interest, balance: bal, inGrace: m <= g });
+    }
+
+    var firstAfterGrace = null, lastPayment = null;
+    for (var k = 0; k < rows.length; k++) {
+      if (!rows[k].inGrace) { firstAfterGrace = rows[k]; break; }
+    }
+    lastPayment = rows[rows.length - 1];
+    var graceMonthly = (g > 0) ? rows[0].payment : 0;
+    var sumPayments = rows.reduce(function (a, r) { return a + r.payment; }, 0);
+
+    return {
+      input: { principal: P, annualRate: annual, grace: g, total: total, method: method },
+      rows: rows,
+      totalInterest: totalInterest,
+      totalPrincipal: totalPrincipal,
+      totalPayment: sumPayments,
+      graceMonths: g,
+      repayMonths: total - g,
+      graceMonthly: graceMonthly,
+      firstAfterGrace: firstAfterGrace,
+      lastPayment: lastPayment,
+      clamped: clamped
+    };
+  }
+
+  var METHOD_LABEL = { equal: '원리금균등분할', principal: '원금균등분할', bullet: '만기일시상환' };
+
+  function compareMethods(input) {
+    return ['equal', 'principal', 'bullet'].map(function (m) {
+      var r = amortize({
+        principal: input.principal, annualRate: input.annualRate,
+        graceMonths: input.graceMonths, totalMonths: input.totalMonths, method: m
+      });
+      return {
+        method: m, label: METHOD_LABEL[m],
+        totalInterest: r.totalInterest, totalPayment: r.totalPayment,
+        graceMonthly: r.graceMonthly,
+        firstAfterGrace: r.firstAfterGrace ? r.firstAfterGrace.payment : 0,
+        lastPayment: r.lastPayment ? r.lastPayment.payment : 0
+      };
+    });
+  }
+
+  /* 공식 정책자금 상환방식(원금 70% 분기 분할 + 30% 만기일시) 참고 계산 */
+  function policyStyle(input) {
+    var P = Math.round(Number(input.principal) || 0);
+    var annual = Number(input.annualRate) || 0;
+    var total = Math.round(Number(input.totalMonths) || 0);
+    var g = Math.round(Number(input.graceMonths) || 0);
+    if (g >= total) g = Math.max(0, total - 1);
+    var i = annual / 100 / 12;
+    var repay = total - g;
+    var part = Math.round(P * 0.7 / repay);
+    var rows = [], bal = P, ti = 0;
+    for (var m = 1; m <= total; m++) {
+      var interest = Math.round(bal * i);
+      var principalPart = 0;
+      if (m > g) {
+        principalPart = (m === total) ? bal : Math.min(bal, part);
+      }
+      bal -= principalPart;
+      if (bal < 0) bal = 0;
+      ti += interest;
+      rows.push({ month: m, payment: principalPart + interest, principal: principalPart, interest: interest, balance: bal, inGrace: m <= g });
+    }
+    return { rows: rows, totalInterest: ti, totalPayment: rows.reduce(function (a, r) { return a + r.payment; }, 0) };
+  }
+
+  function guaranteeFeeTotal(principal, ratePct, months) {
+    var P = Number(principal) || 0, r = Number(ratePct) || 0, m = Number(months) || 0;
+    if (r <= 0 || m <= 0) return 0;
+    return Math.round(P * (r / 100) * (m / 12));
+  }
+
+  /* ---------- CSV ---------- */
+  function toCSV(rows, meta) {
+    var lines = [];
+    lines.push('구분,' + meta);
+    lines.push('회차,상환방식,월납입액(원),원금(원),이자(원),잔액(원),거치기간여부');
+    rows.forEach(function (r) {
+      lines.push([r.month, r.methodLabel || '', r.payment, r.principal, r.interest, r.balance, r.inGrace ? 'Y' : 'N'].join(','));
+    });
+    return lines.join('\r\n');
+  }
+
+  return {
+    BASE: BASE, FUNDS: FUNDS, GUARANTEES: GUARANTEES,
+    fmtWon: fmtWon, fmtNum: fmtNum, fmtEok: fmtEok, fmtPct: fmtPct,
+    discountDetail: discountDetail, discountSum: discountSum,
+    evaluate: evaluate, amortize: amortize, compareMethods: compareMethods,
+    policyStyle: policyStyle, guaranteeFeeTotal: guaranteeFeeTotal,
+    rateOf: rateOf, baseRateOf: baseRateOf, termOf: termOf, limitOf: limitOf,
+    isSmallBusiness: isSmallBusiness, toCSV: toCSV, METHOD_LABEL: METHOD_LABEL
+  };
+})();
+</script>
+
+<script id="pfs-ui">
+/* =====================================================================
+   PFS UI — 화면 렌더링 (DOM)
+   ===================================================================== */
+(function () {
+  if (typeof document === 'undefined') return;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* ---------- 탭 ---------- */
+  function switchTab(name) {
+    var panels = document.querySelectorAll('.tabpanel');
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.toggle('active', panels[i].id === 'tab-' + name);
+    }
+    var btns = document.querySelectorAll('nav.tabs button');
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute('aria-selected', btns[j].getAttribute('data-tab') === name ? 'true' : 'false');
+    }
+  }
+  var tabNav = document.querySelector('nav.tabs');
+  if (tabNav) {
+    tabNav.addEventListener('click', function (e) {
+      var t = e.target;
+      while (t && t.tagName !== 'BUTTON') t = t.parentNode;
+      if (!t) return;
+      var name = t.getAttribute('data-tab');
+      if (name) switchTab(name);
+    });
+  }
+
+  /* ---------- 입력 읽기 ---------- */
+  function readProfile() {
+    var g = function (id) { var el = $(id); return el ? el.checked : false; };
+    return {
+      years: Number(($('f-years') || {}).value) || 0,
+      age: Number(($('f-age') || {}).value) || 0,
+      revenueWon: (Number(($('f-revenue') || {}).value) || 0) * 10000,
+      employees: Number(($('f-employees') || {}).value) || 0,
+      industry: ($('f-industry') || {}).value || '기타',
+      ncb: Number(($('f-ncb') || {}).value) || 0,
+      purpose: ($('f-purpose') || {}).value || '운전',
+      loanCount: Number(($('f-loancount') || {}).value) || 0,
+      flags: {
+        women: g('f-f-women'), disabled: g('f-f-disabled'), youth: g('f-f-youth'),
+        noncapital: g('f-f-noncapital'), safety: g('f-f-safety'), consulting: g('f-f-consulting'),
+        faithful: g('f-f-faithful'), innovative: g('f-f-innovative'), smart: g('f-f-smart'),
+        tops: g('f-f-tops'), invest: g('f-f-invest'), disaster: g('f-f-disaster'),
+        salesdrop: g('f-f-salesdrop'), highrate: g('f-f-highrate'), restart: g('f-f-restart'),
+        growth: g('f-f-growth'), homeplus: g('f-f-homeplus'), excluded: g('f-f-excluded'),
+        youthHireHold: g('f-f-youth')
+      }
+    };
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  /* ---------- 자가진단 렌더 ---------- */
+  function renderCheck() {
+    var box = $('checkResult');
+    if (!box) return;
+    var p = readProfile();
+    var res = PFS.evaluate(p);
+    var html = '';
+
+    html += '<div class="card"><h2>진단 결과</h2><div class="summary">';
+    html += '업력 ' + esc(p.years) + '년 · 상시근로자 ' + esc(p.employees) + '명 · 연매출 ' + PFS.fmtEok(p.revenueWon) +
+      ' · 신용점수 ' + (p.ncb ? esc(p.ncb) : '미입력') + ' · 용도 <b>' + esc(p.purpose) + '</b><br>';
+    html += '조건에 맞는 후보 자금 <b>' + res.eligibleCount + '건</b>';
+    if (res.discountSum > 0) {
+      html += ' · 적용 가능한 우대금리 합계 <b>' + PFS.fmtPct(res.discountSum, 1) + 'p</b> (최대 0.8%p)';
+    }
+    html += '<div class="mini" style="margin-top:6px">4분기 기준금리 ' + PFS.fmtPct(PFS.BASE.baseRate) +
+      '(2026-10-06 적용) 기준이며, 우대금리는 같은 유형 내 중복 적용되지 않습니다.</div>';
+    res.warnings.forEach(function (w) {
+      html += '<div class="warnline">⚠ ' + esc(w) + '</div>';
+    });
+    html += '</div>';
+
+    if (res.items.length === 0) {
+      html += '<p class="mini">선택한 용도에 해당하는 자금이 없습니다. 용도를 바꾸거나 ③ 기준표에서 전체 자금을 확인하세요.</p>';
+    }
+
+    if (res.discount.length > 0) {
+      html += '<div class="ratecalc" style="margin-bottom:14px"><b>우대금리 적용 내역</b> — ' +
+        res.discount.map(function (d) { return d.type + ' ' + PFS.fmtPct(d.value, 1) + 'p(' + d.why + ')'; }).join(' / ') +
+        ' → 합계 ' + PFS.fmtPct(res.discountSum, 1) + 'p</div>';
+    }
+
+    res.items.forEach(function (it) {
+      var f = it.fund;
+      var cls = it.eligible ? 'fund' : 'fund no';
+      html += '<div class="' + cls + '">';
+      html += '<div class="head"><div><div class="group">' + esc(f.group) + ' · ' + esc(f.agency || '소상공인시장진흥공단') + '</div>';
+      html += '<h3>' + esc(f.name) + '</h3></div><div>';
+      html += '<span class="pill ' + (it.eligible ? 'ok' : 'no') + '">' + (it.eligible ? '조건 충족' : '요건 미충족') + '</span> ';
+      html += '<span class="pill way">' + esc(f.way) + '</span></div></div>';
+
+      html += '<div class="kv">';
+      html += '<div><div class="k">예상 한도</div><div class="v">' + (it.limit ? PFS.fmtEok(it.limit) : '-') +
+        '<small>' + esc(it.limitText) + '</small></div></div>';
+      html += '<div><div class="k">금리 (' + PFS.BASE.quarter + ')</div><div class="v">연 ' + PFS.fmtPct(it.rate.final) +
+        '<small>' + (it.rate.fixed
+          ? '고정금리 · 우대 적용 제외'
+          : '변동 · 공시 ' + PFS.fmtPct(it.rate.list) +
+            ' · 우대 반영 시 ' + PFS.fmtPct(Math.max(0.1, it.rate.list - 0.8)) + '~' + PFS.fmtPct(it.rate.list) +
+            (it.rate.discount ? ' (' + PFS.fmtPct(it.rate.discount, 1) + 'p 적용)' : '')) + '</small></div></div>';
+      html += '<div><div class="k">기간</div><div class="v">' + it.term.years + '년<small>거치 ' + it.term.grace + '년 포함</small></div></div>';
+      html += '<div><div class="k">용도</div><div class="v">' + esc(p.purpose) + '<small>' + esc(f.source) + '</small></div></div>';
+      html += '</div>';
+
+      html += '<ul class="reqs">';
+      it.reqs.forEach(function (r) {
+        html += '<li class="' + (r.ok ? 'y' : 'n') + '"><span class="ic">' + (r.ok ? '✓' : '·') + '</span>' + esc(r.label) + '</li>';
+      });
+      html += '</ul>';
+
+      if (it.cautions && it.cautions.length) {
+        html += '<ul class="cautions">';
+        it.cautions.forEach(function (c) { html += '<li>' + esc(c) + '</li>'; });
+        html += '</ul>';
+      }
+
+      html += '<div class="actions">';
+      if (it.limit) {
+        html += '<button type="button" class="btn tiny to-calc" data-fund="' + esc(f.id) + '" data-purpose="' + esc(p.purpose) + '">이 조건으로 상환 계산</button>';
+      }
+      html += '</div></div>';
+    });
+
+    html += '<div class="card sourcelist"><h2 style="font-size:16px">이 결과의 근거</h2>' +
+      '<div class="mini">한도·금리·기간·자격은 중소벤처기업부 공고 제2026-576호(2026-10-01)와 소진공 2026년 4분기 금리표(2026-10-06 적용)에서 인용했습니다. ' +
+      '예산 소진 시 조기 마감되고, 실제 한도·금리는 개별 심사로 결정됩니다.</div></div>';
+
+    box.innerHTML = html;
+
+    var btns = box.querySelectorAll('.to-calc');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].addEventListener('click', onToCalc);
+    }
+  }
+
+  function onToCalc(e) {
+    var id = e.currentTarget.getAttribute('data-fund');
+    var purpose = e.currentTarget.getAttribute('data-purpose');
+    var p = readProfile();
+    var fund = null;
+    for (var i = 0; i < PFS.FUNDS.length; i++) if (PFS.FUNDS[i].id === id) fund = PFS.FUNDS[i];
+    if (!fund) return;
+    var limit = PFS.limitOf(fund, purpose) || PFS.limitOf(fund, '운전');
+    var term = PFS.termOf(fund, purpose);
+    var rate = PFS.rateOf(fund, p);
+    if ($('c-principal')) $('c-principal').value = limit;
+    if ($('c-rate')) $('c-rate').value = rate.final;
+    if ($('c-grace')) $('c-grace').value = term.grace * 12;
+    if ($('c-term')) $('c-term').value = term.years * 12;
+    if ($('c-method')) $('c-method').value = 'equal';
+    switchTab('calc');
+    renderCalc();
+  }
+
+  /* ---------- 시뮬레이터 ---------- */
+  var lastCalc = null;
+
+  function renderCalc() {
+    var errBox = $('calcErr');
+    var out = $('calcResult');
+    if (errBox) errBox.textContent = '';
+    var input = {
+      principal: Number(($('c-principal') || {}).value) || 0,
+      annualRate: Number(($('c-rate') || {}).value) || 0,
+      graceMonths: Number(($('c-grace') || {}).value) || 0,
+      totalMonths: Number(($('c-term') || {}).value) || 0,
+      method: ($('c-method') || {}).value || 'equal',
+      guaranteeRate: Number(($('c-guarantee') || {}).value) || 0
+    };
+    var hint = $('c-principal-hint');
+    if (hint) hint.textContent = input.principal > 0 ? PFS.fmtWon(input.principal) : '금액을 입력하세요';
+
+    var r;
+    try {
+      r = PFS.amortize(input);
+    } catch (e) {
+      if (errBox) errBox.textContent = e.message;
+      if (out) out.innerHTML = '';
+      lastCalc = null;
+      return;
+    }
+
+    var fee = PFS.guaranteeFeeTotal(input.principal, input.guaranteeRate, input.totalMonths);
+    var cmp = PFS.compareMethods(input);
+    var policy = PFS.policyStyle(input);
+    var methodLabel = PFS.METHOD_LABEL[r.input.method];
+
+    var html = '';
+    html += '<div class="card"><h2>계산 결과</h2><p class="sub">' + PFS.fmtWon(input.principal) + ' · 연 ' +
+      PFS.fmtPct(input.annualRate) + ' · ' + methodLabel + ' · 총 ' + input.totalMonths + '개월(거치 ' + r.graceMonths + '개월)</p>';
+
+    if (r.clamped) {
+      html += '<div class="err" style="margin-bottom:10px">거치기간이 총 상환기간 이상이어서 ' + r.graceMonths + '개월로 조정했습니다.</div>';
+    }
+
+    html += '<div class="metrics">';
+    html += '<div class="metric hero"><div class="k">거치 후 월 납입액</div><div class="v">' +
+      (r.firstAfterGrace ? PFS.fmtWon(r.firstAfterGrace.payment) : '-') + '</div><div class="s">' +
+      (r.input.method === 'bullet' ? '만기일시: 이자만 납부' : '상환 ' + r.repayMonths + '개월 중 첫 달') + '</div></div>';
+    html += '<div class="metric"><div class="k">거치기간 월 납입액</div><div class="v">' +
+      (r.graceMonths > 0 ? PFS.fmtWon(r.graceMonthly) : '없음') + '</div><div class="s">' +
+      (r.graceMonths > 0 ? '이자만 ' + r.graceMonths + '개월' : '거치 없음') + '</div></div>';
+    html += '<div class="metric"><div class="k">총 이자</div><div class="v">' + PFS.fmtWon(r.totalInterest) +
+      '</div><div class="s">원금 대비 ' + PFS.fmtPct(input.principal ? r.totalInterest / input.principal * 100 : 0, 1) + '</div></div>';
+    html += '<div class="metric"><div class="k">총 상환액</div><div class="v">' + PFS.fmtWon(r.totalPayment) +
+      '</div><div class="s">원금 + 이자' + (fee ? ' (보증료 별도)' : '') + '</div></div>';
+    html += '</div>';
+
+    html += '<div class="tablescroll"><table style="margin-bottom:12px"><thead><tr><th>항목</th><th>금액 / 값</th></tr></thead><tbody>';
+    html += '<tr><td>마지막 회차 납입액</td><td>' + (r.lastPayment ? PFS.fmtWon(r.lastPayment.payment) : '-') + '</td></tr>';
+    html += '<tr><td>평균 월 납입액(거치 제외)</td><td>' + PFS.fmtWon(Math.round((r.totalPayment - r.graceMonthly * r.graceMonths) / r.repayMonths)) + '</td></tr>';
+    if (fee > 0) {
+      html += '<tr><td>보증료 총액 (연 ' + PFS.fmtPct(input.guaranteeRate) + ' 가정)</td><td>' + PFS.fmtWon(fee) + '</td></tr>';
+      html += '<tr><td>이자 + 보증료 합계</td><td><b>' + PFS.fmtWon(r.totalInterest + fee) + '</b></td></tr>';
+      html += '<tr><td>총 부담액(원금 + 이자 + 보증료)</td><td><b>' + PFS.fmtWon(r.totalPayment + fee) + '</b></td></tr>';
+    }
+    html += '<tr><td>소진공 정책자금 상환방식(원금 70% 분할 + 30% 만기일시) 참고</td><td>총 이자 ' + PFS.fmtWon(policy.totalInterest) + ' / 총 상환 ' + PFS.fmtWon(policy.totalPayment) + '</td></tr>';
+    html += '</tbody></table></div>';
+
+    html += '<h3 style="font-size:15px;margin:18px 0 8px">상환방식별 비교 (같은 금액·금리·기간)</h3>';
+    html += '<div class="tablescroll"><table><thead><tr><th>방식</th><th>거치 중 월 납입</th><th>거치 후 첫 달</th><th>마지막 달</th><th>총 이자</th><th>총 상환액</th></tr></thead><tbody>';
+    cmp.forEach(function (c) {
+      var on = (c.method === input.method) ? ' style="background:#eef4fc;font-weight:800"' : '';
+      html += '<tr' + on + '><td>' + c.label + (c.method === input.method ? ' (선택)' : '') + '</td><td>' +
+        (c.graceMonthly ? PFS.fmtWon(c.graceMonthly) : '-') + '</td><td>' + PFS.fmtWon(c.firstAfterGrace) + '</td><td>' +
+        PFS.fmtWon(c.lastPayment) + '</td><td>' + PFS.fmtWon(c.totalInterest) + '</td><td>' + PFS.fmtWon(c.totalPayment) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    var cheapest = cmp.slice().sort(function (a, b) { return a.totalInterest - b.totalInterest; })[0];
+    html += '<div class="mini" style="margin-top:8px">총 이자가 가장 적은 방식은 <b>' + cheapest.label + '</b>(' + PFS.fmtWon(cheapest.totalInterest) + ')입니다. 다만 초기 월 납입액이 커지므로 현금흐름과 함께 판단해야 합니다.</div>';
+
+    html += '<h3 style="font-size:15px;margin:20px 0 8px">월별 상환 스케줄 (' + r.rows.length + '회차)</h3>';
+    html += '<div class="tablebox"><table><thead><tr><th>회차</th><th>납입액</th><th>원금</th><th>이자</th><th>잔액</th></tr></thead><tbody>';
+    r.rows.forEach(function (row) {
+      html += '<tr' + (row.inGrace ? ' style="background:#fbfaf5"' : '') + '><td>' + row.month + (row.inGrace ? ' (거치)' : '') + '</td><td>' +
+        PFS.fmtNum(row.payment) + '</td><td>' + PFS.fmtNum(row.principal) + '</td><td>' + PFS.fmtNum(row.interest) + '</td><td>' + PFS.fmtNum(row.balance) + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="mini" style="margin-top:10px">단위: 원. 실제 정책자금은 3개월 단위 분할상환·이자 후취 등 기관 약정 방식에 따라 납입 시기가 달라질 수 있습니다. 변동금리 자금은 기준금리 변동에 따라 이후 이자가 달라집니다.</div>';
+    html += '</div>';
+
+    html += '<div class="card" style="background:#fbfcfd"><div class="mini">이 계산은 입력한 금리가 만기까지 동일하다고 가정한 단순 추정입니다. 실제 조건은 기관·은행 약정서를 따릅니다.</div></div>';
+
+    if (out) out.innerHTML = html;
+
+    lastCalc = {
+      rows: r.rows.map(function (row) {
+        return { month: row.month, payment: row.payment, principal: row.principal, interest: row.interest, balance: row.balance, inGrace: row.inGrace, methodLabel: methodLabel };
+      }),
+      input: input, result: r, fee: fee
+    };
+  }
+
+  /* ---------- CSV ---------- */
+  function downloadCSV() {
+    if (!lastCalc) { renderCalc(); }
+    if (!lastCalc) return;
+    var meta = [
+      '대출금액 ' + lastCalc.input.principal + '원',
+      '연이율 ' + lastCalc.input.annualRate + '%',
+      '거치 ' + lastCalc.result.graceMonths + '개월',
+      '총 ' + lastCalc.input.totalMonths + '개월',
+      PFS.METHOD_LABEL[lastCalc.input.method],
+      '총이자 ' + lastCalc.result.totalInterest + '원',
+      '기준일 ' + PFS.BASE.asOf
+    ].join(' ');
+    var csv = '\ufeff' + PFS.toCSV(lastCalc.rows, meta);
+    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '상환스케줄_' + PFS.METHOD_LABEL[lastCalc.input.method] + '_' + PFS.BASE.asOf + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+  }
+
+  /* ---------- 요약 복사 ---------- */
+  function copySummary() {
+    if (!lastCalc) renderCalc();
+    if (!lastCalc) return;
+    var i = lastCalc.input, r = lastCalc.result;
+    var txt = [
+      '[정책자금 상환 시뮬레이션 · 공개 기준 참고용]',
+      '기준일 ' + PFS.BASE.asOf + ' / 2026년 4분기 기준금리 ' + PFS.BASE.baseRate + '%',
+      '대출금액 ' + PFS.fmtWon(i.principal) + ' / 연 ' + i.annualRate + '% / ' + PFS.METHOD_LABEL[i.method],
+      '거치 ' + r.graceMonths + '개월, 총 ' + i.totalMonths + '개월',
+      '거치 중 월 ' + PFS.fmtWon(r.graceMonthly) + ' / 거치 후 월 ' + (r.firstAfterGrace ? PFS.fmtWon(r.firstAfterGrace.payment) : '-'),
+      '총 이자 ' + PFS.fmtWon(r.totalInterest) + ' / 총 상환 ' + PFS.fmtWon(r.totalPayment),
+      '실제 심사 결과는 기관·취급은행 심사에 따릅니다.'
+    ].join('\n');
+    var done = function () {
+      var b = $('btn-copy');
+      if (!b) return;
+      var old = b.textContent;
+      b.textContent = '복사했습니다';
+      setTimeout(function () { b.textContent = old; }, 1600);
+    };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(done, function () { fallbackCopy(txt, done); });
+      } else { fallbackCopy(txt, done); }
+    } catch (e) { fallbackCopy(txt, done); }
+  }
+  function fallbackCopy(txt, done) {
+    var ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    done();
+  }
+
+  /* ---------- 프리셋 ---------- */
+  var PRESETS = {
+    general: { principal: 70000000, rate: 4.72, grace: 24, term: 60, method: 'equal' },
+    refinance: { principal: 50000000, rate: 4.5, grace: 24, term: 120, method: 'equal' },
+    innovative: { principal: 100000000, rate: 4.52, grace: 24, term: 60, method: 'equal' },
+    facility: { principal: 500000000, rate: 4.72, grace: 36, term: 96, method: 'principal' }
+  };
+  function applyPreset(name) {
+    var pv = PRESETS[name];
+    if (!pv) return;
+    if ($('c-principal')) $('c-principal').value = pv.principal;
+    if ($('c-rate')) $('c-rate').value = pv.rate;
+    if ($('c-grace')) $('c-grace').value = pv.grace;
+    if ($('c-term')) $('c-term').value = pv.term;
+    if ($('c-method')) $('c-method').value = pv.method;
+    renderCalc();
+  }
+
+  /* ---------- 기준표 ---------- */
+  function renderTables() {
+    var tb = document.querySelector('#fundTable tbody');
+    if (tb) {
+      var html = '';
+      PFS.FUNDS.forEach(function (f) {
+        var rateTxt;
+        if (f.rate.type === '고정') rateTxt = '연 ' + PFS.fmtPct(f.rate.fixed) + ' (고정)';
+        else rateTxt = '기준 ' + PFS.fmtPct(PFS.BASE.baseRate) + ' + ' + PFS.fmtPct(f.rate.spread, 1) + 'p = 연 ' + PFS.fmtPct(PFS.baseRateOf(f));
+        var termTxt = Object.keys(f.terms).map(function (k) {
+          var t = f.terms[k];
+          return (Object.keys(f.terms).length > 1 ? k + ' ' : '') + t.years + '년(거치 ' + t.grace + '년)';
+        }).join(' / ');
+        html += '<tr><td><b>' + esc(f.name) + '</b><br><span class="mini">' + esc(f.source) + '</span></td><td>' + esc(f.way) +
+          '</td><td style="text-align:left;white-space:normal">' + esc(f.limitText) + '</td><td>' + rateTxt + '</td><td>' + termTxt +
+          '</td><td style="text-align:left;white-space:normal">' + esc(f.reqs[f.reqs.length - 1].label) + '</td></tr>';
+      });
+      tb.innerHTML = html;
+    }
+    var gt = document.querySelector('#guaranteeTable tbody');
+    if (gt) {
+      var h2 = '';
+      PFS.GUARANTEES.forEach(function (g) {
+        h2 += '<tr><td><b>' + esc(g.name) + '</b></td><td style="text-align:left;white-space:normal">' + esc(g.target) +
+          '</td><td style="text-align:left;white-space:normal">' + esc(g.limit) + '</td><td style="text-align:left;white-space:normal">' + esc(g.fee) +
+          '</td><td>' + esc(g.ratio) + '</td><td>' + esc(g.term) + '</td></tr>';
+      });
+      gt.innerHTML = h2;
+    }
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function bind() {
+    var form = $('profileForm');
+    if (form) {
+      form.addEventListener('input', renderCheck);
+      form.addEventListener('change', renderCheck);
+    }
+    var bd = $('btn-diagnose'); if (bd) bd.addEventListener('click', function () { renderCheck(); switchTab('check'); });
+    var br = $('btn-reset');
+    if (br) br.addEventListener('click', function () {
+      if ($('f-years')) $('f-years').value = 3;
+      if ($('f-age')) $('f-age').value = 44;
+      if ($('f-revenue')) $('f-revenue').value = 30000;
+      if ($('f-employees')) $('f-employees').value = 2;
+      if ($('f-industry')) $('f-industry').value = '기타';
+      if ($('f-ncb')) $('f-ncb').value = 820;
+      if ($('f-purpose')) $('f-purpose').value = '운전';
+      if ($('f-loancount')) $('f-loancount').value = '0';
+      var cbs = form ? form.querySelectorAll('input[type=checkbox]') : [];
+      for (var i = 0; i < cbs.length; i++) cbs[i].checked = false;
+      renderCheck();
+    });
+    var bc = $('btn-calc'); if (bc) bc.addEventListener('click', renderCalc);
+    var bcs = $('btn-csv'); if (bcs) bcs.addEventListener('click', downloadCSV);
+    var bcp = $('btn-copy'); if (bcp) bcp.addEventListener('click', copySummary);
+    var calcCard = $('tab-calc');
+    if (calcCard) {
+      calcCard.addEventListener('input', function (e) {
+        if (e.target && e.target.id && e.target.id.indexOf('c-') === 0) renderCalc();
+      });
+      calcCard.addEventListener('change', function (e) {
+        if (e.target && e.target.id && e.target.id.indexOf('c-') === 0) renderCalc();
+      });
+      calcCard.addEventListener('click', function (e) {
+        var t = e.target;
+        while (t && t.tagName !== 'BUTTON') t = t.parentNode;
+        if (!t) return;
+        var pv = t.getAttribute('data-preset');
+        if (pv) applyPreset(pv);
+      });
+    }
+  }
+
+  function init() {
+    bind();
+    renderCheck();
+    renderCalc();
+    renderTables();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  // 테스트용 노출
+  if (typeof window !== 'undefined') {
+    window.__PFS_UI__ = { init: init, renderCheck: renderCheck, renderCalc: renderCalc, renderTables: renderTables, readProfile: readProfile };
+  }
+})();
+</script>
+</body>
+</html>
