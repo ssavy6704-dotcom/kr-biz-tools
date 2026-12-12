@@ -12,6 +12,7 @@ Cloudflare Pages `https://kr-biz-tools.pages.dev/` 가 이 저장소의 `main` �
 | `/policy-fund/` | `policy-fund/index.html` | 소상공인 정책자금 자가진단 & 대출 상환 시뮬레이터 |
 | `/robots.txt` | `robots.txt` | 전체 허용 + sitemap 안내 |
 | `/sitemap.xml` | `sitemap.xml` | 위 3개 URL |
+| `/404.html` | `404.html` | 없는 주소 안내(noindex) — 사이트맵에 넣지 않음 |
 
 ## 원본(제작 소스)
 
@@ -40,7 +41,7 @@ python3 repos/kr-biz-tools/tests/site_test.py
 - 외부 스크립트·스타일·이미지 없음 (자기 canonical 주소만 허용)
 - 개인정보·소속기관·계좌 형태 문자열 없음
 - 계산기 구성(탭·id·면책 문구)과 정책자금 코어 계산(quickjs 있을 때)
-- robots.txt·sitemap.xml 정합성
+- robots.txt·sitemap.xml 정합성, 404 페이지(noindex·복귀 링크)
 
 정책자금 계산 로직·UI 전체 검증은 `projects/ai-income/.src/test_pfs.py`(84건),
 태양광 계산기는 `projects/ai-income/tests/solar_*_test.py`가 원본 파일을 대상으로 검사한다.

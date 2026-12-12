@@ -200,6 +200,18 @@ ok("Disallow:" not in robots, "robots.txt 차단 없음")
 sm = read("sitemap.xml")
 locs = re.findall(r"<loc>([^<]+)</loc>", sm)
 ok(sorted(locs) == sorted(ORIGIN + p for p in PAGES), "sitemap URL 3개 일치", locs)
+ok(ORIGIN + "/404.html" not in sm and ORIGIN + "/404" not in sm, "sitemap에 404 없음")
+
+print("\n== G-2. 404 페이지 ==")
+nf_path = os.path.join(ROOT, "404.html")
+if not os.path.exists(nf_path):
+    ok(False, "404.html 존재")
+else:
+    nf = read("404.html")
+    ok(True, "404.html 존재")
+    ok((meta(nf, "name", "robots") or "").startswith("noindex"), "404 noindex", meta(nf, "name", "robots"))
+    ok('class="sitenav"' in nf, "404 공통 메뉴")
+    ok('href="/"' in nf and 'href="/solar/"' in nf and 'href="/policy-fund/"' in nf, "404 복귀 링크 3개")
 
 print("\n== H. 정책자금 코어 계산(quickjs) ==")
 try:
