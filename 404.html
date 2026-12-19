@@ -21,6 +21,7 @@ a{color:var(--blue)}
 .sitenav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
 .sitenav ul a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#c8d8ec;text-decoration:none;border:1px solid transparent;white-space:nowrap}
 .sitenav ul a:hover{background:rgba(255,255,255,.09);color:#fff}
+.sitenav ul a[aria-current="page"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.26);color:#fff}
 main{padding:56px 0 64px}
 .card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(16,28,46,.05),0 8px 24px rgba(16,28,46,.06);padding:28px 26px;max-width:680px}
 .code{font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
@@ -31,6 +32,8 @@ p{margin:0 0 14px;color:var(--ink2);font-size:14.5px}
 .links a.primary{background:var(--blue);color:#fff}
 .links a.ghost{color:var(--blue);background:#fff}
 footer{background:var(--navy);color:#c3d3e6;padding:22px 0 28px;font-size:12.5px;margin-top:20px}
+footer a{color:#9fc2ea}
+footer .flinks{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px 16px}
 </style>
 </head>
 <body>
@@ -39,8 +42,13 @@ footer{background:var(--navy);color:#c3d3e6;padding:22px 0 28px;font-size:12.5px
   <div class="wrap sn-in">
     <a class="sn-brand" href="/">kr-biz-tools <small>공공데이터 무료 계산기</small></a>
     <ul>
+      <li><a href="/">홈</a></li>
       <li><a href="/solar/">태양광 수익 계산기</a></li>
       <li><a href="/policy-fund/">소상공인 정책자금</a></li>
+      <li><a href="/guides/">가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+      <li><a href="/terms.html">이용약관</a></li>
     </ul>
   </div>
 </nav>
@@ -54,12 +62,24 @@ footer{background:var(--navy);color:#c3d3e6;padding:22px 0 28px;font-size:12.5px
       <a class="primary" href="/">계산기 목록으로</a>
       <a class="ghost" href="/solar/">태양광 수익 계산기</a>
       <a class="ghost" href="/policy-fund/">정책자금 시뮬레이터</a>
+      <a class="ghost" href="/guides/">실전 가이드</a>
     </div>
   </div>
 </main>
 
 <footer>
-  <div class="wrap">kr-biz-tools · 공개 자료 기준 무료 계산기. 입력값은 브라우저에서만 계산됩니다.</div>
+  <div class="wrap">
+    kr-biz-tools · 공개 자료 기준 무료 계산기. 입력값은 브라우저에서만 계산됩니다.
+    <div class="flinks">
+      <a href="/">홈</a>
+      <a href="/solar/">태양광 수익 계산기</a>
+      <a href="/policy-fund/">정책자금 시뮬레이터</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+    </div>
+  </div>
 </footer>
 
 </body>

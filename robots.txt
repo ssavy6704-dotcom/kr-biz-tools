@@ -1,4 +1,12 @@
+# kr-biz-tools — https://kr-biz-tools.pages.dev
+# Canonical host is the Cloudflare Pages address; if a custom domain is connected, replace the
+# host in the Sitemap line below, in sitemap.xml and in each page's canonical / og:url.
+
 User-agent: *
+Allow: /
+
+# AdSense crawler must be able to read the pages it serves ads on.
+User-agent: Mediapartners-Google
 Allow: /
 
 Sitemap: https://kr-biz-tools.pages.dev/sitemap.xml

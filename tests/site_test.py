@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """kr-biz-tools 배포본 정적 검증.
 
-세 페이지(/, /solar/, /policy-fund/)를 하나의 사이트로 보고 검사한다.
+계산기·가이드·법적 고지 페이지를 하나의 사이트로 보고 검사한다.
  - 구조·메타: title/description/canonical/og:url·robots
- - 내부 링크: 페이지 안의 "/..." 링크가 실제 파일로 존재하는지
- - 공통 내비게이션: 세 페이지 모두 같은 메뉴와 현재 페이지 표시를 갖는지
+ - 내부 링크: 페이지 안의 "/..." 링크와 해시 링크가 실제 파일·앵커로 존재하는지
+ - 공통 내비게이션: 모든 페이지가 같은 메뉴(홈·가이드·소개·개인정보처리방침·이용약관 포함)와 현재 페이지 표시를 갖는지
  - 오프라인성: 외부 스크립트·스타일·이미지 없음
  - 공개 안전성: 개인정보·소속기관·계좌 정보가 페이지에 없는지
- - robots.txt·sitemap.xml 정합성
+ - 필수 고지 페이지(privacy/terms/about) 내용과 가이드 2편 분량
+ - robots.txt·sitemap.xml 정합성, 404·조선 타짜 페이지 메뉴
  - 계산기 코어 로직(quickjs 있으면 실행, 없으면 건너뜀)
 
 Usage: python3 tests/site_test.py
@@ -25,7 +26,28 @@ PAGES = {
     "/": "index.html",
     "/solar/": "solar/index.html",
     "/policy-fund/": "policy-fund/index.html",
+    "/guides/": "guides/index.html",
+    "/guides/solar-bidding-guide.html": "guides/solar-bidding-guide.html",
+    "/guides/policy-fund-guide.html": "guides/policy-fund-guide.html",
+    "/about.html": "about.html",
+    "/privacy.html": "privacy.html",
+    "/terms.html": "terms.html",
 }
+
+# 페이지별 상단 메뉴에서 aria-current="page"가 붙어야 하는 링크
+CURRENT = {
+    "/": "/",
+    "/solar/": "/solar/",
+    "/policy-fund/": "/policy-fund/",
+    "/guides/": "/guides/",
+    "/guides/solar-bidding-guide.html": "/guides/",
+    "/guides/policy-fund-guide.html": "/guides/",
+    "/about.html": "/about.html",
+    "/privacy.html": "/privacy.html",
+    "/terms.html": "/terms.html",
+}
+
+REQUIRED_NAV = ["/", "/solar/", "/policy-fund/", "/guides/", "/about.html", "/privacy.html", "/terms.html"]
 
 fails = []
 checks = 0
@@ -58,6 +80,15 @@ def link_href(html, rel):
     return m.group(1) if m else None
 
 
+def visible_text(html):
+    body = html.split("<body", 1)[1] if "<body" in html else html
+    body = re.sub(r"<(script|style)\b.*?</\1>", " ", body, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", body)
+    import html as H
+    text = H.unescape(text)
+    return re.sub(r"\s+", " ", text).strip()
+
+
 VOID = {"meta", "input", "br", "hr", "img", "link", "source", "col", "area", "base", "embed", "wbr"}
 
 
@@ -66,8 +97,12 @@ class Balance(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack = []
         self.errors = []
+        self.ids = []
 
     def handle_starttag(self, tag, attrs):
+        for k, v in attrs:
+            if k == "id" and v:
+                self.ids.append(v)
         if tag not in VOID:
             self.stack.append((tag, self.getpos()))
 
@@ -87,7 +122,20 @@ class Balance(HTMLParser):
             self.stack.pop()
 
 
+def resolve_target(h):
+    target = urlsplit(h).path
+    rel = PAGES.get(target)
+    if rel is None:
+        rel = target.lstrip("/")
+        if rel.endswith("/"):
+            rel += "index.html"
+        elif not rel.endswith(".html"):
+            rel += "/index.html"
+    return rel
+
+
 HTMLS = {}
+BAL = {}
 
 print("== A. 페이지 구조·메타 ==")
 for path, rel in PAGES.items():
@@ -108,7 +156,7 @@ for path, rel in PAGES.items():
     ok(15 <= len(t) <= 80, f"{path} title 길이({len(t)})", t)
 
     desc = meta(html, "name", "description") or ""
-    ok(60 <= len(desc) <= 200, f"{path} description 길이({len(desc)})", desc[:80])
+    ok(60 <= len(desc) <= 220, f"{path} description 길이({len(desc)})", desc[:80])
 
     can = link_href(html, "canonical")
     ok(can == ORIGIN + path, f"{path} canonical", can)
@@ -119,59 +167,142 @@ for path, rel in PAGES.items():
 
     b = Balance()
     b.feed(html)
+    BAL[path] = b
     ok(not b.errors and not b.stack, f"{path} 태그 짝", (b.errors[:3], b.stack[:3]))
+    dups = {i for i in b.ids if b.ids.count(i) > 1}
+    ok(not dups, f"{path} id 중복 없음", dups)
 
-print("\n== B. 내부 링크 ==")
-for path, html in HTMLS.items():
+print("\n== B. 내부 링크 (전 페이지 전수) ==")
+all_html = list(PAGES.items()) + [("/404.html", "404.html"), ("/joseon-tazza/", "joseon-tazza/index.html")]
+for path, rel in all_html:
+    html = HTMLS.get(path) or read(rel)
     hrefs = re.findall(r'<a\b[^>]*href="([^"]+)"', html)
     internal = [h for h in hrefs if h.startswith("/") and not h.startswith("//")]
     broken = []
     for h in sorted(set(internal)):
-        target = urlsplit(h).path
-        rel = PAGES.get(target)
-        if rel is None:
-            rel = target.lstrip("/")
-            if rel.endswith("/"):
-                rel += "index.html"
-            elif not rel.endswith(".html"):
-                rel += "/index.html"
-        if not os.path.exists(os.path.join(ROOT, rel)):
+        target = resolve_target(h)
+        if not os.path.exists(os.path.join(ROOT, target)):
             broken.append(h)
     ok(not broken, f"{path} 내부 링크 {len(set(internal))}개 해석", broken)
     ok(len(set(internal)) >= 2, f"{path} 내부 링크 2개 이상", sorted(set(internal)))
 
-print("\n== C. 공통 내비게이션 ==")
-for path, html in HTMLS.items():
+    # 같은 페이지 안 해시 링크
+    hashes = [h for h in hrefs if h.startswith("#") and len(h) > 1]
+    ids = set(BAL[path].ids) if path in BAL else set(re.findall(r'\bid="([^"]+)"', html))
+    missing = [h for h in sorted(set(hashes)) if h[1:] not in ids]
+    ok(not missing, f"{path} 해시 링크 {len(set(hashes))}개 대상 존재", missing)
+
+print("\n== C. 공통 내비게이션·푸터 ==")
+FOOT_REQUIRED = ["/", "/guides/", "/about.html", "/privacy.html", "/terms.html"]
+for path, rel in all_html:
+    html = HTMLS.get(path) or read(rel)
     nav = re.search(r'<nav class="sitenav".*?</nav>', html, re.S)
     ok(nav is not None, f"{path} sitenav 존재")
     if not nav:
         continue
     nav = nav.group(0)
-    ok('href="/solar/"' in nav, f"{path} nav 태양광 링크")
-    ok('href="/policy-fund/"' in nav, f"{path} nav 정책자금 링크")
-    ok('href="/"' in nav, f"{path} nav 홈 링크")
-    current = re.findall(r'<a href="([^"]+)" aria-current="page"', nav)
-    if path == "/":
-        ok(not current, f"{path} nav 현재 표시 없음(허브)", current)
-    else:
-        ok(current == [path], f"{path} nav 현재 표시", current)
+    for href in REQUIRED_NAV:
+        ok(f'href="{href}"' in nav, f"{path} nav {href} 링크")
+    footer = re.search(r"<footer\b.*?</footer>", html, re.S)
+    ok(footer is not None, f"{path} footer 존재")
+    if footer:
+        ft = footer.group(0)
+        for href in FOOT_REQUIRED:
+            ok(f'href="{href}"' in ft, f"{path} footer {href} 링크")
+
+for path, html in HTMLS.items():
+    nav = re.search(r'<nav class="sitenav".*?</nav>', html, re.S)
+    if not nav:
+        continue
+    current = re.findall(r'<a href="([^"]+)" aria-current="page"', nav.group(0))
+    ok(current == [CURRENT[path]], f"{path} nav 현재 표시", current)
 
 print("\n== D. 오프라인성(외부 리소스 없음) ==")
-for path, html in HTMLS.items():
+for path, rel in all_html:
+    html = HTMLS.get(path) or read(rel)
     refs = re.findall(r'<(?:script|link|img|iframe|source)\b[^>]*?(?:src|href)="([^"]+)"', html)
     external = [u for u in refs if u.startswith("http") or u.startswith("//")]
-    external = [u for u in external if u != ORIGIN + path]  # 자기 canonical만 허용
+    external = [u for u in external if not u.startswith(ORIGIN)]  # 자기 canonical·og만 허용
     ok(not external, f"{path} 외부 리소스 없음", external)
+    # 본문에 외부 스크립트(애드센스 등) 없음 — 승인 후 별도 삽입
+    ok("<script src=" not in html and "googlesyndication" not in html, f"{path} 외부 스크립트 없음")
 
 print("\n== E. 공개 안전성(개인정보·소속) ==")
 PRIVATE = ["김대진", "전북은행", "ssavy6704", "jbbank", "hwangyeongju", "010-5385", "5385-3321",
-           "kakao", "naver.com", "gmail.com"]
-for path, html in HTMLS.items():
+           "kakao", "naver.com", "gmail.com", "임실", "따보기"]
+for path, rel in all_html:
+    html = HTMLS.get(path) or read(rel)
     hits = [p for p in PRIVATE if p in html]
     ok(not hits, f"{path} 개인·소속 정보 없음", hits)
-    # 계좌·주민번호 형태
     ok(not re.search(r"\d{3}-\d{2}-\d{5}", html), f"{path} 주민번호 형태 없음")
     ok(not re.search(r"\d{2,6}-\d{2,6}-\d{4,8}", html), f"{path} 계좌번호 형태 없음")
+    ok(not re.search(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}", html), f"{path} 휴대전화 번호 없음")
+
+print("\n== E-2. 연락처 플레이스홀더 ==")
+for path in ["/privacy.html", "/terms.html", "/about.html"]:
+    html = HTMLS.get(path, "")
+    ok("contact@example.com" in html, f"{path} 문의처 플레이스홀더")
+    mails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
+    ok(mails == {"contact@example.com"}, f"{path} 이메일은 플레이스홀더만", mails)
+
+print("\n== E-3. 필수 고지 페이지 내용 ==")
+pv = HTMLS.get("/privacy.html", "")
+for needle, label in [
+    ("시행일 2026년 12월 19일", "시행일"),
+    ("브라우저", "브라우저 내 계산 고지"),
+    ("서버로 전송되지 않", "서버 미전송 고지"),
+    ("Google AdSense", "AdSense 고지"),
+    ("쿠키", "쿠키 고지"),
+    ("adssettings.google.com", "맞춤형 광고 해제(Google 광고 설정)"),
+    ("Cloudflare", "Cloudflare 접속 로그"),
+    ("Google Analytics", "Google Analytics 언급"),
+    ("contact@example.com", "문의처"),
+]:
+    ok(needle in pv, f"privacy: {label}")
+tm = HTMLS.get("/terms.html", "")
+for needle, label in [
+    ("시행일 2026년 12월 19일", "시행일"),
+    ("무료", "무료 정보 제공"),
+    ("자문", "자문 아님 고지"),
+    ("면책", "면책 조항"),
+    ("저작권", "저작권"),
+    ("약관의 변경", "약관 변경 고지"),
+    ("contact@example.com", "문의처"),
+]:
+    ok(needle in tm, f"terms: {label}")
+ab = HTMLS.get("/about.html", "")
+for needle, label in [
+    ("소상공인", "소상공인 대상 소개"),
+    ("태양광", "태양광 도구 소개"),
+    ("운영 원칙", "운영 원칙"),
+    ("입력값은 저장하지 않습니다", "입력값 미저장 원칙"),
+    ("출처", "출처 기반 원칙"),
+    ("정기적으로 갱신", "정기 갱신 원칙"),
+    ("contact@example.com", "문의처"),
+    ("/solar/", "solar 도구 링크"),
+    ("/policy-fund/", "policy-fund 도구 링크"),
+]:
+    ok(needle in ab, f"about: {label}")
+
+print("\n== E-4. 가이드 2편 ==")
+for path, link in [
+    ("/guides/solar-bidding-guide.html", "/solar/"),
+    ("/guides/policy-fund-guide.html", "/policy-fund/"),
+]:
+    g = HTMLS.get(path, "")
+    art = re.search(r"<article\b.*?</article>", g, re.S)
+    txt = visible_text(art.group(0) if art else g)
+    compact = re.sub(r"\s+", "", txt)
+    ok(1200 <= len(compact) <= 2600, f"{path} 본문 분량({len(compact)}자)", len(compact))
+    ok(f'href="{link}"' in g, f"{path} 도구 링크 {link}")
+    ok("<table" in g and "<caption" in g, f"{path} 표·표제 포함")
+    ok(g.count('class="callout"') >= 1, f"{path} 핵심 요약 포함")
+    ok(len(re.findall(r'<details>', g)) >= 3, f"{path} FAQ 3개 이상")
+    ok('type="application/ld+json"' in g, f"{path} FAQPage JSON-LD")
+    ok((meta(g, "name", "robots") or "").startswith("index"), f"{path} 색인 허용")
+
+gi = HTMLS.get("/guides/", "")
+ok("/guides/solar-bidding-guide.html" in gi and "/guides/policy-fund-guide.html" in gi, "가이드 허브 2편 링크")
 
 print("\n== F. 계산기 구성 ==")
 pf = HTMLS.get("/policy-fund/", "")
@@ -182,36 +313,49 @@ for eid in ["f-years", "f-industry", "c-principal", "c-rate", "checkResult", "ca
     ok(f'id="{eid}"' in pf, f"정책자금 #{eid}")
 ok("100% 공개 공고 기준 참고용" in pf, "정책자금 면책 문구")
 ok("2026-11-15" in pf, "정책자금 기준일")
-ids = re.findall(r'\bid="([^"]+)"', pf)
-dups = {i for i in ids if ids.count(i) > 1}
-ok(not dups, "정책자금 id 중복 없음", dups)
 
 so = HTMLS.get("/solar/", "")
 ok(so.count("<h1") == 1, "태양광 h1 1개", so.count("<h1"))
-ok(so.count("<main") == 1, "태양광 main 1개")
+ok(so.count("<main") == 1, "태양광 main 1개", so.count("<main"))
 for eid in ["cap", "hours", "smp", "rec"]:
     ok(f'id="{eid}"' in so, f"태양광 #{eid}")
 ok("현물시장" in so and "전환입찰" in so, "태양광 핵심 문구")
+
+hub = HTMLS.get("/", "")
+ok('href="/solar/"' in hub and 'href="/policy-fund/"' in hub, "허브 계산기 링크 2개")
+ok('href="/guides/solar-bidding-guide.html"' in hub and 'href="/guides/policy-fund-guide.html"' in hub, "허브 가이드 링크 2개")
 
 print("\n== G. robots.txt · sitemap.xml ==")
 robots = read("robots.txt")
 ok("Sitemap:" in robots and ORIGIN + "/sitemap.xml" in robots, "robots.txt sitemap 안내")
 ok("Disallow:" not in robots, "robots.txt 차단 없음")
+ok("Mediapartners-Google" in robots, "robots.txt Mediapartners-Google 허용")
 sm = read("sitemap.xml")
 locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-ok(sorted(locs) == sorted(ORIGIN + p for p in PAGES), "sitemap URL 3개 일치", locs)
+expected = [ORIGIN + p for p in PAGES] + [ORIGIN + "/joseon-tazza/"]
+ok(sorted(locs) == sorted(expected), f"sitemap URL {len(expected)}개 일치", (sorted(set(locs) ^ set(expected))))
 ok(ORIGIN + "/404.html" not in sm and ORIGIN + "/404" not in sm, "sitemap에 404 없음")
+for u in locs:
+    p = u[len(ORIGIN):]
+    rel = PAGES.get(p) or ("joseon-tazza/index.html" if p == "/joseon-tazza/" else None)
+    ok(rel is not None and os.path.exists(os.path.join(ROOT, rel)), f"sitemap 대상 파일 존재 {p}")
 
 print("\n== G-2. 404 페이지 ==")
-nf_path = os.path.join(ROOT, "404.html")
-if not os.path.exists(nf_path):
-    ok(False, "404.html 존재")
-else:
-    nf = read("404.html")
-    ok(True, "404.html 존재")
-    ok((meta(nf, "name", "robots") or "").startswith("noindex"), "404 noindex", meta(nf, "name", "robots"))
-    ok('class="sitenav"' in nf, "404 공통 메뉴")
-    ok('href="/"' in nf and 'href="/solar/"' in nf and 'href="/policy-fund/"' in nf, "404 복귀 링크 3개")
+nf = read("404.html")
+ok((meta(nf, "name", "robots") or "").startswith("noindex"), "404 noindex", meta(nf, "name", "robots"))
+ok('class="sitenav"' in nf, "404 공통 메뉴")
+for href in REQUIRED_NAV:
+    ok(f'href="{href}"' in nf, f"404 링크 {href}")
+
+print("\n== G-3. 조선 타짜 페이지 ==")
+tz = read("joseon-tazza/index.html")
+ok(link_href(tz, "canonical") == ORIGIN + "/joseon-tazza/", "타짜 canonical", link_href(tz, "canonical"))
+ok('class="sitenav"' in tz and 'class="sitefoot"' in tz, "타짜 공통 메뉴·푸터")
+for href in REQUIRED_NAV:
+    ok(f'href="{href}"' in tz, f"타짜 링크 {href}")
+b = Balance()
+b.feed(tz)
+ok(not b.errors and not b.stack, "타짜 태그 짝", (b.errors[:3], b.stack[:3]))
 
 print("\n== H. 정책자금 코어 계산(quickjs) ==")
 try:

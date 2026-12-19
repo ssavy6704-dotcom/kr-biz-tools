@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>태양광 현물거래 vs 고정가격계약 비교 가이드 | kr-biz-tools</title>
+<meta name="description" content="소규모 태양광 현물시장(SMP+REC) 판매와 전환입찰 고정가격계약을 비교하는 실전 가이드. 수익 구조, 손익분기 REC 단가, 가중치·설비 체크포인트, 2027~2029년 일정을 정리했습니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0d1f36">
+<link rel="canonical" href="https://kr-biz-tools.pages.dev/guides/solar-bidding-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kr-biz-tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="태양광 현물거래 vs 고정가격계약 비교 가이드 | kr-biz-tools">
+<meta property="og:description" content="소규모 태양광 현물시장(SMP+REC) 판매와 전환입찰 고정가격계약을 비교하는 실전 가이드. 수익 구조, 손익분기 REC 단가, 가중치·설비 체크포인트, 2027~2029년 일정을 정리했습니다.">
+<meta property="og:url" content="https://kr-biz-tools.pages.dev/guides/solar-bidding-guide.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="태양광 현물거래 vs 고정가격계약 비교 가이드 | kr-biz-tools">
+<meta name="twitter:description" content="소규모 태양광 현물시장(SMP+REC) 판매와 전환입찰 고정가격계약을 비교하는 실전 가이드. 수익 구조, 손익분기 REC 단가, 가중치·설비 체크포인트, 2027~2029년 일정을 정리했습니다.">
+<style>
+:root{
+  --ink:#101c2e; --ink2:#33425a; --muted:#64748b; --line:#e3e8f0;
+  --bg:#f4f6fa; --card:#fff; --navy:#0d1f36; --blue:#1d4ed8; --blue-soft:#eef2ff;
+  --amber:#f59e0b; --amber-2:#b45309; --amber-soft:#fff7ea;
+  --teal:#0f766e; --teal-soft:#eefaf7; --radius:16px;
+  --shadow:0 1px 2px rgba(16,28,46,.05), 0 8px 24px rgba(16,28,46,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;letter-spacing:-.01em;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.025em}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* 사이트 공통 상단 메뉴 */
+.sitenav{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.10);position:relative;z-index:30}
+.sitenav .sn-in{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px 18px}
+.sitenav .sn-brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:15px}
+.sitenav .sn-brand small{font-size:11.5px;font-weight:600;color:#93aac8}
+.sitenav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.sitenav ul a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#c8d8ec;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.sitenav ul a:hover{background:rgba(255,255,255,.09);color:#fff}
+.sitenav ul a[aria-current="page"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.26);color:#fff}
+@media(max-width:640px){.sitenav .sn-brand small{display:none}.sitenav ul a{padding:5px 9px;font-size:12.5px}}
+
+/* 문서 머리말 */
+.pagehead{background:linear-gradient(160deg,#0d1f36 0%,#17395f 62%,#1c4a7d 100%);color:#fff;padding:34px 0 30px}
+.pagehead .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9db9dc;font-weight:800}
+.pagehead h1{font-size:28px;font-weight:800;margin:8px 0 10px;max-width:820px}
+.pagehead .sub{max-width:780px;color:#d3e1f2;font-size:14.5px}
+.pagehead .updated{margin-top:12px;font-size:12.5px;color:#b9cde6;font-weight:700}
+
+main{padding:26px 0 8px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px 22px;max-width:880px;margin:0 auto}
+.doc.wide{max-width:1040px}
+.doc h2{font-size:19px;margin:26px 0 8px;scroll-margin-top:14px}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:15.5px;margin:16px 0 6px;color:var(--ink)}
+.doc p{font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+.doc li{margin-bottom:5px}
+.doc b{color:var(--ink)}
+.doc .lead{font-size:15.5px;color:var(--ink2);margin-bottom:14px}
+.callout{background:var(--amber-soft);border:1px solid #f6dfb4;border-radius:12px;padding:14px 16px;font-size:13.8px;color:#5b3a07;margin:0 0 16px;line-height:1.65}
+.callout b{color:var(--amber-2)}
+.callout.blue{background:var(--blue-soft);border-color:#d8e1fb;color:#1e3a8a}
+.callout.blue b{color:#1e40af}
+.callout ul{margin:6px 0 0;padding-left:18px;font-size:13.6px}
+.toc{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;font-size:13.5px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px;font-size:13.5px}
+.toc li{margin-bottom:2px}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:560px}
+table.tbl caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:6px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+table.tbl th{background:#f8fafc;color:var(--ink);font-weight:800;white-space:nowrap}
+table.tbl thead th{font-size:12.5px}
+table.tbl td:first-child{font-weight:700;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chips a{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--blue-soft);border:1px solid #d8e1fb;font-size:13px;font-weight:800;text-decoration:none;color:#1e40af}
+.chips a:hover{background:#e0e8fd}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 6px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.gcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.gcard:hover{border-color:#c7d5ee}
+.gcard .for{font-size:12px;font-weight:800;color:var(--amber-2);letter-spacing:.02em}
+.gcard .for.blue{color:#1e40af}
+.gcard h3{font-size:16.5px;color:var(--ink)}
+.gcard p{font-size:13.5px;color:var(--ink2);margin:0}
+.gcard .cta{font-weight:800;font-size:13.5px;color:var(--blue);margin-top:auto}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:0 14px;margin-bottom:8px}
+.faq details summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
+.faq details summary::-webkit-details-marker{display:none}
+.faq details summary::after{content:"+";font-weight:800;color:var(--blue);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details .a{padding:0 0 12px;font-size:14px;color:var(--ink2)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 14px;padding:0;list-style:none;counter-reset:s}
+@media(max-width:760px){.steps3{grid-template-columns:1fr}}
+.steps3 li{counter-increment:s;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;font-size:13.5px;color:var(--ink2);margin:0}
+.steps3 li::before{content:counter(s);display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.steps3 li b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+footer{background:var(--navy);color:#c3d3e6;padding:26px 0 34px;margin-top:30px;font-size:12.5px}
+footer .disc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:13px 15px;color:#fff;font-size:13px}
+footer .disc b{color:#ffe08a}
+footer .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+footer a{color:#9fc2ea}
+@media(max-width:640px){.pagehead h1{font-size:23px}.doc{padding:20px 16px 16px}.doc p,.doc ul,.doc ol{font-size:14px}}
+@media print{.sitenav,.pagehead{background:#fff;color:#000}.pagehead .kick,.pagehead .sub,.pagehead .updated{color:#000}footer{background:#fff;color:#000}footer .disc{background:#fff;color:#000;border-color:#ccc}footer a{color:#000}}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="kr-biz-tools 사이트 메뉴">
+  <div class="wrap sn-in">
+    <a class="sn-brand" href="/">kr-biz-tools <small>공공데이터 무료 계산기</small></a>
+    <ul>
+      <li><a href="/">홈</a></li>
+      <li><a href="/solar/">태양광 수익 계산기</a></li>
+      <li><a href="/policy-fund/">소상공인 정책자금</a></li>
+      <li><a href="/guides/" aria-current="page">가이드</a></li>
+      <li><a href="/about.html">소개</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+      <li><a href="/terms.html">이용약관</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <p class="kick">GUIDE 01 · 태양광</p>
+    <h1>태양광 현물거래(SMP+REC) vs 고정가격계약(입찰) 비교 실전 가이드</h1>
+    <p class="sub">소규모(500kW 이하) 태양광 설비 운영자가 현물 판매와 장기 고정가격 계약 중 무엇을 택할지 판단할 때 볼 기준을 정리했습니다.</p>
+    <p class="updated">작성 2026년 12월 19일 · 계산기 기준일 2026년 12월 2일(2026.11.27 제도 개편 반영)</p>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="doc">
+<div class="callout">
+  <b>핵심 요약.</b>
+  <ul>
+    <li>현물 수입은 <b>발전량 × SMP + REC 발급량 × REC 가격</b>, 고정가격 수입은 <b>발전량 × 계약단가(원/kWh)</b>입니다.</li>
+    <li>2026년 1차 육지 태양광 평균 낙찰가는 146.92원/kWh, 2026-11-26 REC 현물 종가는 70,900원. 이 조건에서 100kW 설비(일 3.6시간)의 현물 실효단가는 215.9원/kWh로 계약단가를 웃돌았습니다.</li>
+    <li>그러나 <b>REC 현물시장은 2029년 12월 31일에 끝납니다.</b> 2027~2029년 세 차례 전환입찰이 열리고, 대출 부담이 크면(DSCR 1.2 미만) 고정가격이 안전합니다.</li>
+  </ul>
+</div>
+
+<div class="chips">
+  <a href="/solar/">☀️ 수익 계산기로 내 조건 계산하기</a>
+  <a href="/guides/policy-fund-guide.html">소상공인 정책자금 준비 가이드</a>
+</div>
+
+<h2>1. 두 판매 방식의 수익 구조</h2>
+<p>수입은 전력 판매 대금(SMP)과 공급인증서(REC) 판매 대금에서 나옵니다. 고정가격 계약은 이 둘을 합친 단일 단가로 정산합니다.</p>
+<p><b>연간 발전량(kWh) = 설비용량(kW) × 일평균 발전시간(h) × 365</b><br>
+<b>REC 발급량(REC) = 연간 발전량(MWh) × 가중치</b> (REC 1개 = 1MWh)<br>
+<b>현물 수입 = 발전량 × SMP + REC 발급량 × REC 가격</b><br>
+<b>고정가격 수입 = 발전량 × 계약단가</b></p>
+
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 1. 현물시장 판매와 전환입찰(고정가격) 계약 비교</caption>
+  <thead><tr><th scope="col">구분</th><th scope="col">현물시장 판매</th><th scope="col">전환입찰(고정가격) 계약</th></tr></thead>
+  <tbody>
+    <tr><td>정산 방식</td><td>시간대별 SMP와 REC 현물시세를 따로 정산</td><td>SMP와 REC를 합친 단일 단가(원/kWh)</td></tr>
+    <tr><td>가격 변동</td><td>SMP·REC 시세에 따라 매달 달라짐</td><td>계약기간 내내 고정</td></tr>
+    <tr><td>계약기간</td><td>현물시장은 2029.12.31 종료</td><td>20년에서 운영기간을 뺀 값</td></tr>
+    <tr><td>유리한 경우</td><td>실효단가가 높고 하락을 버틸 수 있을 때</td><td>매출을 고정해 상환 계획을 세울 때</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. 수익을 흔드는 변수</h2>
+<ul>
+  <li><b>시간대별 SMP</b> — 태양광은 낮에 몰려 발전해 연평균 SMP보다 낮게 정산되는 경우가 많습니다.</li>
+  <li><b>REC 현물 가격</b> — 2026-11-26 종가 70,900원은 kWh당 70.9원. SMP 145원을 더하면 실효단가 215.9원/kWh입니다.</li>
+  <li><b>REC 가중치</b> — 용량·설치유형·지목에 따라 0.7~1.5입니다. 일반부지 100kW 이상 1.0, 100kW 미만 1.2, 건축물·수상 등 우대 1.5(예시)이며, 실제 값은 RPS 운영지침과 설비검사 결과로 확인합니다.</li>
+  <li><b>손익분기 REC 단가</b> — (계약단가 − SMP) × 1,000 ÷ 가중치. 이보다 REC가 비싸면 현물, 싸면 고정가격이 유리합니다(기본값 146.9원·145원·1.0에서 약 1,900원).</li>
+  <li><b>DSCR</b> — (수입 − 유지관리비) ÷ 연 원리금. 1.0이면 겨우 상환, 1.2 이상이면 여유가 있는 수준입니다.</li>
+</ul>
+
+<h2>3. 가중치·설비 체크포인트</h2>
+<ul>
+  <li><b>가중치 근거</b> — 용량, 설치 유형(지붕·건축물·수상·영농형 등), 지목을 확인하고 RPS 운영지침·설비검사 결과를 기준으로 삼습니다.</li>
+  <li><b>사용전검사</b> — 마쳐야 REC가 계속 발급됩니다. 기한은 설비 유형과 입찰 선정 여부에 따라 다릅니다.</li>
+  <li><b>운영기간</b> — 전환계약 기간은 20년에서 운영기간을 뺀 값(7년 운영 시 잔여 13년)입니다.</li>
+  <li><b>500kW 이하</b> — 대형 사업자와 경쟁하지 않는 별도 계약시장이 추진됩니다. 상한가는 같아 소규모끼리 경쟁하므로 통합사업자(집합자원) 묶음 참여도 검토하세요.</li>
+</ul>
+
+<h2>4. 2027~2029년 일정 미리 보기</h2>
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 2. 2026.11.27 설명회에서 공개된 제도 개편 일정(고시 제정안 기준)</caption>
+  <thead><tr><th scope="col">시기</th><th scope="col">내용</th></tr></thead>
+  <tbody>
+    <tr><td>2026년 12월</td><td>계약시장 고시 제·개정안 행정예고 예정, 2026년 2차 경쟁입찰 공고</td></tr>
+    <tr><td>2027년 1월 1일</td><td>개정 재생에너지법 시행. 신규 사업자 REC 발급 제한, 기존 설비는 최대 20년까지 기존 방식 보장</td></tr>
+    <tr><td>2027~2029년 상반기</td><td>전환 경쟁입찰 연 1회, 총 3회. 계약기간 20년 − 운영기간, 상한가 연차별 하향 검토</td></tr>
+    <tr><td>2029년 하반기</td><td>잔여 설비 대상, 직전 평균 낙찰가 이하의 무경쟁 전환계약 방안 제시</td></tr>
+    <tr><td>2029년 12월 31일</td><td>REC 현물시장 종료. 이후 장기 고정가격 계약·기업 PPA 등으로만 판매</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">고시는 제정안(초안)이라 2026년 12월 행정예고를 거치며 달라질 수 있습니다.</p>
+
+<h2>5. 계산기로 내 조건 확인하기</h2>
+<p><a href="/solar/">태양광 수익 계산기</a>에 설비 용량, 일평균 발전시간(보통 3.4~3.8시간), SMP, REC 단가, 가중치, 계약단가, 유지관리비, 대출 조건을 넣으면 연 순수익, 20년 누적 차액, SMP·REC ±15% 민감도, 손익분기 REC 단가를 보여 줍니다. 기본값은 SMP 145원, REC 70,900원, 계약단가 146.9원, 발전시간 3.6시간, 100kW이며 입력값은 브라우저에서만 계산됩니다.</p>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+  <details>
+    <summary>현물과 고정가격 중 무엇이 유리한가요?</summary>
+    <div class="a">현물 실효단가(SMP + REC × 가중치 ÷ 1,000)가 계약단가보다 높은지, 손익분기 REC 단가가 어디인지, DSCR이 1.2를 넘는지를 봅니다. 실효단가가 높아도 DSCR이 1.0에 가깝다면 상환이 막히므로 고정계약이 안전합니다.</div>
+  </details>
+  <details>
+    <summary>손익분기 REC 단가는 어떻게 계산하나요?</summary>
+    <div class="a">(계약단가 − SMP) × 1,000 ÷ 가중치입니다. 기본값(146.9원·145원·1.0)에서 약 1,900원이며, 이보다 REC가 비싸면 현물이, 싸면 고정가격이 유리합니다.</div>
+  </details>
+  <details>
+    <summary>2029년 현물시장이 끝나면 어떻게 되나요?</summary>
+    <div class="a">기존 설비의 REC 발급·거래는 최대 20년까지 보장되지만 현물시장 경로는 2029년 12월 31일까지만 열립니다. 그 전에 전환입찰 장기 고정가격 계약이나 기업 PPA로 판로를 바꿔야 합니다.</div>
+  </details>
+  <details>
+    <summary>500kW 이하 소규모 설비는 무엇이 다른가요?</summary>
+    <div class="a">대형 사업자와 경쟁하지 않는 별도 계약시장이 마련됩니다. 상한가는 같아 소규모끼리 경쟁하므로 통합사업자(집합자원)로 묶어 참여하는 방식도 검토할 수 있습니다.</div>
+  </details>
+</div>
+
+<p class="note">작성 2026-12-19 · 근거: 기후에너지환경부·한국에너지공단 설명회 자료(2026.11.27), 전력거래소 REC 현물시세(2026.11.26), 2026년 1차 태양광 경쟁입찰 낙찰 결과. 참고용이며 투자 자문이 아닙니다.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>모든 계산기와 가이드는 공개 자료 기준 참고용이며, 실제 심사·계약 결과는 기관과 계약 조건에 따릅니다.</b><br>
+      이 사이트는 공개된 정부·공공기관 자료를 정리한 계산 도구 모음으로, 특정 금융상품이나 투자 상품의 중개·권유·자문이 아닙니다.
+      입력값은 브라우저에서만 계산되고 저장·전송되지 않습니다.
+    </div>
+    <div class="links">
+      <a href="/">홈</a>
+      <a href="/solar/">태양광 수익 계산기</a>
+      <a href="/policy-fund/">정책자금 시뮬레이터</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <span>최종 갱신 2026-12-19</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "현물과 고정가격 중 무엇이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "현물 실효단가(SMP + REC × 가중치 ÷ 1,000)가 계약단가보다 높은지, 손익분기 REC 단가가 어디인지, DSCR이 1.2를 넘는지를 봅니다. 실효단가가 높아도 DSCR이 1.0에 가깝다면 시세 하락 시 상환이 막히므로 고정계약이 안전합니다."}},
+    {"@type": "Question", "name": "손익분기 REC 단가는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "(계약단가 − SMP) × 1,000 ÷ 가중치입니다. 기본값(146.9원·145원·1.0)에서 약 1,900원이며, 이보다 REC가 비싸면 현물이, 싸면 고정가격이 유리합니다."}},
+    {"@type": "Question", "name": "2029년 현물시장이 끝나면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "기존 설비의 REC 발급·거래는 최대 20년까지 보장되지만 현물시장 경로는 2029년 12월 31일까지만 열립니다. 그 전에 전환입찰 장기 고정가격 계약이나 기업 PPA로 판로를 바꿔야 합니다."}},
+    {"@type": "Question", "name": "500kW 이하 소규모 설비는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "대형 사업자와 경쟁하지 않는 별도 계약시장이 마련됩니다. 상한가는 같아 소규모끼리 경쟁하므로 통합사업자(집합자원)로 묶어 참여하는 방식도 검토할 수 있습니다."}}
+  ]
+}
+</script>
+</body>
+</html>

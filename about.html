@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사이트 소개 | kr-biz-tools</title>
+<meta name="description" content="kr-biz-tools는 소상공인·예비창업자·소규모 태양광 사업자를 위한 무료 실전 계산기와 가이드 허브입니다. 제공 도구, 운영 원칙, 자료 출처와 문의처를 안내합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0d1f36">
+<link rel="canonical" href="https://kr-biz-tools.pages.dev/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kr-biz-tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="사이트 소개 | kr-biz-tools">
+<meta property="og:description" content="kr-biz-tools는 소상공인·예비창업자·소규모 태양광 사업자를 위한 무료 실전 계산기와 가이드 허브입니다. 제공 도구, 운영 원칙, 자료 출처와 문의처를 안내합니다.">
+<meta property="og:url" content="https://kr-biz-tools.pages.dev/about.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="사이트 소개 | kr-biz-tools">
+<meta name="twitter:description" content="kr-biz-tools는 소상공인·예비창업자·소규모 태양광 사업자를 위한 무료 실전 계산기와 가이드 허브입니다. 제공 도구, 운영 원칙, 자료 출처와 문의처를 안내합니다.">
+<style>
+:root{
+  --ink:#101c2e; --ink2:#33425a; --muted:#64748b; --line:#e3e8f0;
+  --bg:#f4f6fa; --card:#fff; --navy:#0d1f36; --blue:#1d4ed8; --blue-soft:#eef2ff;
+  --amber:#f59e0b; --amber-2:#b45309; --amber-soft:#fff7ea;
+  --teal:#0f766e; --teal-soft:#eefaf7; --radius:16px;
+  --shadow:0 1px 2px rgba(16,28,46,.05), 0 8px 24px rgba(16,28,46,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;letter-spacing:-.01em;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.025em}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* 사이트 공통 상단 메뉴 */
+.sitenav{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.10);position:relative;z-index:30}
+.sitenav .sn-in{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px 18px}
+.sitenav .sn-brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:15px}
+.sitenav .sn-brand small{font-size:11.5px;font-weight:600;color:#93aac8}
+.sitenav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.sitenav ul a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#c8d8ec;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.sitenav ul a:hover{background:rgba(255,255,255,.09);color:#fff}
+.sitenav ul a[aria-current="page"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.26);color:#fff}
+@media(max-width:640px){.sitenav .sn-brand small{display:none}.sitenav ul a{padding:5px 9px;font-size:12.5px}}
+
+/* 문서 머리말 */
+.pagehead{background:linear-gradient(160deg,#0d1f36 0%,#17395f 62%,#1c4a7d 100%);color:#fff;padding:34px 0 30px}
+.pagehead .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9db9dc;font-weight:800}
+.pagehead h1{font-size:28px;font-weight:800;margin:8px 0 10px;max-width:820px}
+.pagehead .sub{max-width:780px;color:#d3e1f2;font-size:14.5px}
+.pagehead .updated{margin-top:12px;font-size:12.5px;color:#b9cde6;font-weight:700}
+
+main{padding:26px 0 8px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px 22px;max-width:880px;margin:0 auto}
+.doc.wide{max-width:1040px}
+.doc h2{font-size:19px;margin:26px 0 8px;scroll-margin-top:14px}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:15.5px;margin:16px 0 6px;color:var(--ink)}
+.doc p{font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+.doc li{margin-bottom:5px}
+.doc b{color:var(--ink)}
+.doc .lead{font-size:15.5px;color:var(--ink2);margin-bottom:14px}
+.callout{background:var(--amber-soft);border:1px solid #f6dfb4;border-radius:12px;padding:14px 16px;font-size:13.8px;color:#5b3a07;margin:0 0 16px;line-height:1.65}
+.callout b{color:var(--amber-2)}
+.callout.blue{background:var(--blue-soft);border-color:#d8e1fb;color:#1e3a8a}
+.callout.blue b{color:#1e40af}
+.callout ul{margin:6px 0 0;padding-left:18px;font-size:13.6px}
+.toc{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;font-size:13.5px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px;font-size:13.5px}
+.toc li{margin-bottom:2px}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:560px}
+table.tbl caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:6px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+table.tbl th{background:#f8fafc;color:var(--ink);font-weight:800;white-space:nowrap}
+table.tbl thead th{font-size:12.5px}
+table.tbl td:first-child{font-weight:700;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chips a{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--blue-soft);border:1px solid #d8e1fb;font-size:13px;font-weight:800;text-decoration:none;color:#1e40af}
+.chips a:hover{background:#e0e8fd}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 6px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.gcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.gcard:hover{border-color:#c7d5ee}
+.gcard .for{font-size:12px;font-weight:800;color:var(--amber-2);letter-spacing:.02em}
+.gcard .for.blue{color:#1e40af}
+.gcard h3{font-size:16.5px;color:var(--ink)}
+.gcard p{font-size:13.5px;color:var(--ink2);margin:0}
+.gcard .cta{font-weight:800;font-size:13.5px;color:var(--blue);margin-top:auto}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:0 14px;margin-bottom:8px}
+.faq details summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
+.faq details summary::-webkit-details-marker{display:none}
+.faq details summary::after{content:"+";font-weight:800;color:var(--blue);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details .a{padding:0 0 12px;font-size:14px;color:var(--ink2)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 14px;padding:0;list-style:none;counter-reset:s}
+@media(max-width:760px){.steps3{grid-template-columns:1fr}}
+.steps3 li{counter-increment:s;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;font-size:13.5px;color:var(--ink2);margin:0}
+.steps3 li::before{content:counter(s);display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.steps3 li b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+footer{background:var(--navy);color:#c3d3e6;padding:26px 0 34px;margin-top:30px;font-size:12.5px}
+footer .disc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:13px 15px;color:#fff;font-size:13px}
+footer .disc b{color:#ffe08a}
+footer .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+footer a{color:#9fc2ea}
+@media(max-width:640px){.pagehead h1{font-size:23px}.doc{padding:20px 16px 16px}.doc p,.doc ul,.doc ol{font-size:14px}}
+@media print{.sitenav,.pagehead{background:#fff;color:#000}.pagehead .kick,.pagehead .sub,.pagehead .updated{color:#000}footer{background:#fff;color:#000}footer .disc{background:#fff;color:#000;border-color:#ccc}footer a{color:#000}}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="kr-biz-tools 사이트 메뉴">
+  <div class="wrap sn-in">
+    <a class="sn-brand" href="/">kr-biz-tools <small>공공데이터 무료 계산기</small></a>
+    <ul>
+      <li><a href="/">홈</a></li>
+      <li><a href="/solar/">태양광 수익 계산기</a></li>
+      <li><a href="/policy-fund/">소상공인 정책자금</a></li>
+      <li><a href="/guides/">가이드</a></li>
+      <li><a href="/about.html" aria-current="page">소개</a></li>
+      <li><a href="/privacy.html">개인정보처리방침</a></li>
+      <li><a href="/terms.html">이용약관</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <p class="kick">ABOUT · 사이트 소개</p>
+    <h1>kr-biz-tools는 어떤 사이트인가요</h1>
+    <p class="sub">공개된 정부·공공기관 자료를 정리한 무료 계산기와 실전 가이드를 한곳에 모았습니다. 누구를 위해, 무엇을, 어떤 원칙으로 만드는지 소개합니다.</p>
+    <p class="updated">최종 갱신 2026년 12월 19일</p>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="doc">
+<p class="lead">kr-biz-tools는 공개된 정부·공공기관 자료를 그대로 옮겨 만든 <b>무료 실전 계산기와 가이드 허브</b>입니다. 사업을 시작하거나 운영하면서 마주치는 숫자 — 태양광 설비의 수익, 정책자금의 한도와 월 상환액 — 를 내 조건에 넣어 한 화면에서 확인할 수 있게 만들었습니다. 회원가입이나 로그인은 필요 없고, 모든 계산은 브라우저 안에서만 이루어집니다.</p>
+
+<h2>누구를 위한 사이트인가요</h2>
+<ul>
+  <li><b>소상공인·자영업자</b> — 사업자 대출을 알아보기 전에 내 조건에 맞는 정책자금 후보와 월 상환 부담을 먼저 가늠해 보려는 분</li>
+  <li><b>예비창업자</b> — 정책자금과 보증부 대출의 구조, 준비 서류를 미리 정리해 보려는 분</li>
+  <li><b>소규모 태양광 설비 운영자(500kW 이하)</b> — 현물시장 판매와 장기 고정가격 계약 중 어떤 구조가 내 설비와 형편에 맞는지 비교하려는 분</li>
+  <li><b>가르치거나 상담하는 분</b> — 공개 자료 기준의 계산 근거와 출처를 함께 확인하려는 분</li>
+</ul>
+
+<h2>제공하는 도구와 가이드</h2>
+<div class="cards">
+  <a class="gcard" href="/solar/">
+    <span class="for">태양광 설비 운영자 · 500kW 이하</span>
+    <h3>태양광 현물시장 vs 전환입찰(고정가격) 수익 계산기</h3>
+    <p>설비 용량, 일평균 발전시간, SMP, REC 현물 단가, 가중치, 계약단가를 넣으면 현물 판매와 고정가격 계약의 월·연 매출, 순수익, DSCR(원리금 상환 커버리지), 손익분기 REC 단가를 비교합니다. 2029년 12월 31일 REC 현물시장 종료와 2027~2029년 전환입찰 일정도 함께 안내합니다.</p>
+    <span class="cta">계산기 열기 →</span>
+  </a>
+  <a class="gcard" href="/policy-fund/">
+    <span class="for blue">소상공인 · 소규모 사업자</span>
+    <h3>정책자금 자가진단 &amp; 대출 상환 시뮬레이터</h3>
+    <p>업력, 매출, 상시근로자 수, 신용점수, 자금 용도를 넣으면 2026년 공개 공고 기준 소상공인 정책자금 18종 중 조건에 맞는 후보와 예상 한도·금리·우대금리를 보여 주고, 금액을 넣으면 상환 방식별 월별 상환 스케줄과 총 이자를 계산합니다.</p>
+    <span class="cta">시뮬레이터 열기 →</span>
+  </a>
+  <a class="gcard" href="/guides/solar-bidding-guide.html">
+    <span class="for">실전 가이드 · 태양광</span>
+    <h3>현물거래(SMP+REC) vs 고정가격계약 비교 실전 가이드</h3>
+    <p>두 판매 방식의 수익 구조, 수익을 흔드는 변수, REC 가중치와 설비 체크포인트, 2027~2029년 전환입찰 일정을 정리했습니다.</p>
+    <span class="cta">가이드 읽기 →</span>
+  </a>
+  <a class="gcard" href="/guides/policy-fund-guide.html">
+    <span class="for blue">실전 가이드 · 소상공인 금융</span>
+    <h3>소상공인 정책자금 및 특례보증 준비 가이드</h3>
+    <p>정책자금과 보증부 대출의 차이, 기본 신청 흐름, 준비 서류 체크리스트, 탈락·지연이 자주 나는 사유를 정리했습니다.</p>
+    <span class="cta">가이드 읽기 →</span>
+  </a>
+</div>
+
+<h2>운영 원칙</h2>
+<ol>
+  <li><b>입력값은 저장하지 않습니다.</b> 계산기에 넣는 어떤 숫자도 서버로 전송되지 않으며, 데이터베이스나 브라우저 저장소에 보관되지 않습니다. 페이지를 닫으면 사라집니다.</li>
+  <li><b>출처를 밝힙니다.</b> 모든 수치와 제도 설명에는 기준일과 근거 자료(공고 번호, 기관명, 발표일)를 붙입니다. 확인되지 않은 수치는 쓰지 않습니다.</li>
+  <li><b>정기적으로 갱신합니다.</b> 정책자금 기준금리는 분기마다 바뀌고, 태양광 제도는 입찰 공고와 고시에 따라 달라집니다. 각 페이지에 기준일을 표시하고, 바뀐 내용을 확인해 반영합니다.</li>
+  <li><b>중개·권유하지 않습니다.</b> 특정 상품이나 기관을 추천하거나 대출·계약을 중개하지 않습니다. 공개 자료를 정리한 계산 도구이며, 실제 심사와 계약은 해당 기관과 계약 조건에 따릅니다.</li>
+  <li><b>개인정보를 요구하지 않습니다.</b> 회원가입, 이메일 수집, 댓글 기능이 없습니다. 사이트 운영에 필요한 최소한의 접속 기록 외에는 아무것도 수집하지 않습니다. 자세한 내용은 <a href="/privacy.html">개인정보처리방침</a>을 보세요.</li>
+</ol>
+
+<h2>기준과 자료 출처</h2>
+<ul>
+  <li><b>태양광 계산기·가이드</b> — 기후에너지환경부·한국에너지공단 「2027년도 재생에너지 보급 제도 및 정책 설명회」 자료집(2026.11.27), 전력거래소 REC 현물시장 시세(2026.11.26 종가 70,900원), 2026년 1차 태양광 경쟁입찰 낙찰 결과(육지 상한가 147.686원·평균 낙찰가 146.92원)</li>
+  <li><b>정책자금 시뮬레이터·가이드</b> — 중소벤처기업부 공고 제2026-576호(2026-10-01, 5차 변경), 소상공인시장진흥공단 2026년 4분기 금리표(기준금리 연 4.12%), 신용보증기금·기술보증기금 공개 보증 조건</li>
+</ul>
+<p>기준일과 상세 출처는 각 계산기 페이지 하단에 적어 두었습니다.</p>
+
+<h2>독립성과 광고</h2>
+<p>kr-biz-tools는 정부·공공기관·금융기관·보증기관과 무관한 독립 사이트입니다. 기관명은 공개 자료를 설명하기 위해서만 사용하며, 어떤 기관의 승인이나 후원도 받지 않았습니다. 사이트는 무료로 운영되며, 운영 비용을 위해 광고(Google AdSense)가 표시될 수 있습니다. 광고는 계산 결과에 영향을 주지 않습니다.</p>
+
+<h2>문의처</h2>
+<p>자료 오류 제보, 수정 요청, 인용 문의는 아래로 보내 주세요.</p>
+<ul>
+  <li>이메일: <a href="mailto:contact@example.com">contact@example.com</a></li>
+</ul>
+<p>오류를 알려 주실 때는 페이지 주소, 틀린 부분, 근거가 되는 공식 자료와 확인 날짜를 함께 적어 주시면 반영이 빠릅니다. 계좌번호·비밀번호·주민등록번호 같은 민감한 정보는 보내지 마세요.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>모든 계산기와 가이드는 공개 자료 기준 참고용이며, 실제 심사·계약 결과는 기관과 계약 조건에 따릅니다.</b><br>
+      이 사이트는 공개된 정부·공공기관 자료를 정리한 계산 도구 모음으로, 특정 금융상품이나 투자 상품의 중개·권유·자문이 아닙니다.
+      입력값은 브라우저에서만 계산되고 저장·전송되지 않습니다.
+    </div>
+    <div class="links">
+      <a href="/">홈</a>
+      <a href="/solar/">태양광 수익 계산기</a>
+      <a href="/policy-fund/">정책자금 시뮬레이터</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about.html">소개</a>
+      <a href="/privacy.html">개인정보처리방침</a>
+      <a href="/terms.html">이용약관</a>
+      <span>최종 갱신 2026-12-19</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
