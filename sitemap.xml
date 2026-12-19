@@ -4,6 +4,7 @@
   Canonical host below is the Cloudflare Pages address https://kr-biz-tools.pages.dev
   — if a custom domain is connected, replace that host here, in robots.txt and in the
   canonical / og:url tags of every HTML page in one pass.
+  URLs are the clean (pretty) forms Cloudflare Pages serves; *.html requests 308-redirect to them.
   404.html is intentionally excluded (noindex).
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -32,13 +33,13 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kr-biz-tools.pages.dev/guides/solar-bidding-guide.html</loc>
+    <loc>https://kr-biz-tools.pages.dev/guides/solar-bidding-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kr-biz-tools.pages.dev/guides/policy-fund-guide.html</loc>
+    <loc>https://kr-biz-tools.pages.dev/guides/policy-fund-guide</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -50,19 +51,19 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://kr-biz-tools.pages.dev/about.html</loc>
+    <loc>https://kr-biz-tools.pages.dev/about</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://kr-biz-tools.pages.dev/privacy.html</loc>
+    <loc>https://kr-biz-tools.pages.dev/privacy</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://kr-biz-tools.pages.dev/terms.html</loc>
+    <loc>https://kr-biz-tools.pages.dev/terms</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

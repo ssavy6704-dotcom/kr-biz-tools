@@ -5,21 +5,23 @@ Cloudflare Pages `https://kr-biz-tools.pages.dev/` 가 이 저장소의 `main` �
 
 ## 경로
 
-| 경로 | 파일 | 내용 |
+| 경로(최종 URL) | 파일 | 내용 |
 |---|---|---|
 | `/` | `index.html` | 허브 — 계산기 2종·가이드 2편 소개, 기준과 출처, 운영 원칙 |
 | `/solar/` | `solar/index.html` | 소규모 태양광 현물시장 vs 전환입찰(고정가격) 수익 계산기 |
 | `/policy-fund/` | `policy-fund/index.html` | 소상공인 정책자금 자가진단 & 대출 상환 시뮬레이터 |
 | `/guides/` | `guides/index.html` | 실전 가이드 목록 |
-| `/guides/solar-bidding-guide.html` | `guides/solar-bidding-guide.html` | 태양광 현물거래(SMP+REC) vs 고정가격계약 비교 실전 가이드 |
-| `/guides/policy-fund-guide.html` | `guides/policy-fund-guide.html` | 소상공인·개인사업자 정책자금 및 특례보증 준비 가이드 |
-| `/about.html` | `about.html` | 사이트 소개 — 대상, 제공 도구, 운영 원칙, 출처, 문의처 |
-| `/privacy.html` | `privacy.html` | 개인정보처리방침 — 브라우저 내 계산, 쿠키·Google AdSense, Cloudflare 로그, 맞춤형 광고 해제 (시행일 2026-12-19) |
-| `/terms.html` | `terms.html` | 이용약관 — 참고용 정보·자문 아님, 면책, 저작권, 변경 고지 (시행일 2026-12-19) |
+| `/guides/solar-bidding-guide` | `guides/solar-bidding-guide.html` | 태양광 현물거래(SMP+REC) vs 고정가격계약 비교 실전 가이드 |
+| `/guides/policy-fund-guide` | `guides/policy-fund-guide.html` | 소상공인·개인사업자 정책자금 및 특례보증 준비 가이드 |
+| `/about` | `about.html` | 사이트 소개 — 대상, 제공 도구, 운영 원칙, 출처, 문의처 |
+| `/privacy` | `privacy.html` | 개인정보처리방침 — 브라우저 내 계산, 쿠키·Google AdSense, Cloudflare 로그, 맞춤형 광고 해제 (시행일 2026-12-19) |
+| `/terms` | `terms.html` | 이용약관 — 참고용 정보·자문 아님, 면책, 저작권, 변경 고지 (시행일 2026-12-19) |
 | `/joseon-tazza/` | `joseon-tazza/index.html` | 《조선 타짜》 1분 화투 체험판 (별도 화풍, 공통 메뉴·푸터만 연결) |
 | `/robots.txt` | `robots.txt` | 전체 허용 + Mediapartners-Google + sitemap 안내 |
 | `/sitemap.xml` | `sitemap.xml` | 위 공개 URL 10개 (404 제외) |
 | `/404.html` | `404.html` | 없는 주소 안내(noindex) — 사이트맵에 넣지 않음 |
+
+> Cloudflare Pages가 `*.html` 요청을 확장자 없는 주소로 308 리다이렉트(pretty URL)하므로, canonical·og:url·sitemap·내부 링크는 모두 최종 200 주소(`/privacy`, `/guides/solar-bidding-guide` 등)를 쓴다. `.html` 주소로 들어와도 같은 페이지로 넘어간다.
 
 모든 페이지 상단 메뉴(`.sitenav`): 홈 · 태양광 수익 계산기 · 소상공인 정책자금 · 가이드 · 소개 · 개인정보처리방침 · 이용약관.
 

@@ -22,16 +22,18 @@ from urllib.parse import urlsplit
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ORIGIN = "https://kr-biz-tools.pages.dev"
 
+# Cloudflare Pages 가 *.html 요청을 확장자 없는 주소로 308 리다이렉트하므로,
+# canonical·og:url·sitemap·내부 링크는 모두 최종 200 주소(확장자 없음)를 쓴다.
 PAGES = {
     "/": "index.html",
     "/solar/": "solar/index.html",
     "/policy-fund/": "policy-fund/index.html",
     "/guides/": "guides/index.html",
-    "/guides/solar-bidding-guide.html": "guides/solar-bidding-guide.html",
-    "/guides/policy-fund-guide.html": "guides/policy-fund-guide.html",
-    "/about.html": "about.html",
-    "/privacy.html": "privacy.html",
-    "/terms.html": "terms.html",
+    "/guides/solar-bidding-guide": "guides/solar-bidding-guide.html",
+    "/guides/policy-fund-guide": "guides/policy-fund-guide.html",
+    "/about": "about.html",
+    "/privacy": "privacy.html",
+    "/terms": "terms.html",
 }
 
 # 페이지별 상단 메뉴에서 aria-current="page"가 붙어야 하는 링크
@@ -40,14 +42,14 @@ CURRENT = {
     "/solar/": "/solar/",
     "/policy-fund/": "/policy-fund/",
     "/guides/": "/guides/",
-    "/guides/solar-bidding-guide.html": "/guides/",
-    "/guides/policy-fund-guide.html": "/guides/",
-    "/about.html": "/about.html",
-    "/privacy.html": "/privacy.html",
-    "/terms.html": "/terms.html",
+    "/guides/solar-bidding-guide": "/guides/",
+    "/guides/policy-fund-guide": "/guides/",
+    "/about": "/about",
+    "/privacy": "/privacy",
+    "/terms": "/terms",
 }
 
-REQUIRED_NAV = ["/", "/solar/", "/policy-fund/", "/guides/", "/about.html", "/privacy.html", "/terms.html"]
+REQUIRED_NAV = ["/", "/solar/", "/policy-fund/", "/guides/", "/about", "/privacy", "/terms"]
 
 fails = []
 checks = 0
@@ -129,6 +131,8 @@ def resolve_target(h):
         rel = target.lstrip("/")
         if rel.endswith("/"):
             rel += "index.html"
+        elif not rel.endswith(".html") and os.path.exists(os.path.join(ROOT, rel + ".html")):
+            rel += ".html"          # Cloudflare Pages pretty URL
         elif not rel.endswith(".html"):
             rel += "/index.html"
     return rel
@@ -193,7 +197,7 @@ for path, rel in all_html:
     ok(not missing, f"{path} 해시 링크 {len(set(hashes))}개 대상 존재", missing)
 
 print("\n== C. 공통 내비게이션·푸터 ==")
-FOOT_REQUIRED = ["/", "/guides/", "/about.html", "/privacy.html", "/terms.html"]
+FOOT_REQUIRED = ["/", "/guides/", "/about", "/privacy", "/terms"]
 for path, rel in all_html:
     html = HTMLS.get(path) or read(rel)
     nav = re.search(r'<nav class="sitenav".*?</nav>', html, re.S)
@@ -239,14 +243,14 @@ for path, rel in all_html:
     ok(not re.search(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}", html), f"{path} 휴대전화 번호 없음")
 
 print("\n== E-2. 연락처 플레이스홀더 ==")
-for path in ["/privacy.html", "/terms.html", "/about.html"]:
+for path in ["/privacy", "/terms", "/about"]:
     html = HTMLS.get(path, "")
     ok("contact@example.com" in html, f"{path} 문의처 플레이스홀더")
     mails = set(re.findall(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", html))
     ok(mails == {"contact@example.com"}, f"{path} 이메일은 플레이스홀더만", mails)
 
 print("\n== E-3. 필수 고지 페이지 내용 ==")
-pv = HTMLS.get("/privacy.html", "")
+pv = HTMLS.get("/privacy", "")
 for needle, label in [
     ("시행일 2026년 12월 19일", "시행일"),
     ("브라우저", "브라우저 내 계산 고지"),
@@ -259,7 +263,7 @@ for needle, label in [
     ("contact@example.com", "문의처"),
 ]:
     ok(needle in pv, f"privacy: {label}")
-tm = HTMLS.get("/terms.html", "")
+tm = HTMLS.get("/terms", "")
 for needle, label in [
     ("시행일 2026년 12월 19일", "시행일"),
     ("무료", "무료 정보 제공"),
@@ -270,7 +274,7 @@ for needle, label in [
     ("contact@example.com", "문의처"),
 ]:
     ok(needle in tm, f"terms: {label}")
-ab = HTMLS.get("/about.html", "")
+ab = HTMLS.get("/about", "")
 for needle, label in [
     ("소상공인", "소상공인 대상 소개"),
     ("태양광", "태양광 도구 소개"),
@@ -286,8 +290,8 @@ for needle, label in [
 
 print("\n== E-4. 가이드 2편 ==")
 for path, link in [
-    ("/guides/solar-bidding-guide.html", "/solar/"),
-    ("/guides/policy-fund-guide.html", "/policy-fund/"),
+    ("/guides/solar-bidding-guide", "/solar/"),
+    ("/guides/policy-fund-guide", "/policy-fund/"),
 ]:
     g = HTMLS.get(path, "")
     art = re.search(r"<article\b.*?</article>", g, re.S)
@@ -302,7 +306,7 @@ for path, link in [
     ok((meta(g, "name", "robots") or "").startswith("index"), f"{path} 색인 허용")
 
 gi = HTMLS.get("/guides/", "")
-ok("/guides/solar-bidding-guide.html" in gi and "/guides/policy-fund-guide.html" in gi, "가이드 허브 2편 링크")
+ok("/guides/solar-bidding-guide" in gi and "/guides/policy-fund-guide" in gi, "가이드 허브 2편 링크")
 
 print("\n== F. 계산기 구성 ==")
 pf = HTMLS.get("/policy-fund/", "")
@@ -323,7 +327,7 @@ ok("현물시장" in so and "전환입찰" in so, "태양광 핵심 문구")
 
 hub = HTMLS.get("/", "")
 ok('href="/solar/"' in hub and 'href="/policy-fund/"' in hub, "허브 계산기 링크 2개")
-ok('href="/guides/solar-bidding-guide.html"' in hub and 'href="/guides/policy-fund-guide.html"' in hub, "허브 가이드 링크 2개")
+ok('href="/guides/solar-bidding-guide"' in hub and 'href="/guides/policy-fund-guide"' in hub, "허브 가이드 링크 2개")
 
 print("\n== G. robots.txt · sitemap.xml ==")
 robots = read("robots.txt")
@@ -335,6 +339,7 @@ locs = re.findall(r"<loc>([^<]+)</loc>", sm)
 expected = [ORIGIN + p for p in PAGES] + [ORIGIN + "/joseon-tazza/"]
 ok(sorted(locs) == sorted(expected), f"sitemap URL {len(expected)}개 일치", (sorted(set(locs) ^ set(expected))))
 ok(ORIGIN + "/404.html" not in sm and ORIGIN + "/404" not in sm, "sitemap에 404 없음")
+ok(".html</loc>" not in sm, "sitemap은 확장자 없는 최종 URL만")
 for u in locs:
     p = u[len(ORIGIN):]
     rel = PAGES.get(p) or ("joseon-tazza/index.html" if p == "/joseon-tazza/" else None)
