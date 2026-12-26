@@ -312,11 +312,63 @@ print("\n== F. 계산기 구성 ==")
 pf = HTMLS.get("/policy-fund/", "")
 ok(pf.count('<script id="pfs-core">') == 1, "정책자금 코어 스크립트 1개")
 ok(pf.count('<script id="pfs-ui">') == 1, "정책자금 UI 스크립트 1개")
-ok(len(re.findall(r'<section class="tabpanel', pf)) == 3, "정책자금 탭 패널 3개")
+ok(len(re.findall(r'<section class="tabpanel', pf)) == 4, "정책자금 탭 패널 4개(2027 판별기 포함)")
 for eid in ["f-years", "f-industry", "c-principal", "c-rate", "checkResult", "calcResult"]:
     ok(f'id="{eid}"' in pf, f"정책자금 #{eid}")
 ok("100% 공개 공고 기준 참고용" in pf, "정책자금 면책 문구")
 ok("2026-11-15" in pf, "정책자금 기준일")
+
+print("\n== F-2. 2027 중진공 vs 소진공 이차보전 판별기 ==")
+for needle, label in [
+    ("2027 중진공 vs 소진공 이차보전 실전 판별기", "판별기 제목"),
+    ("중소벤처기업부 공고 제2026-686호", "중기부 공고 제2026-686호"),
+    ("5조 2,506억 원", "중진공 총 5조 2,506억 원"),
+    ("직접융자 4조 2,506억 원", "직접융자 4조 2,506억 원"),
+    ("이차보전 1조 원", "이차보전 1조 원"),
+    ("1조 6,898억 원", "창업기업지원자금 1조 6,898억 원"),
+    ("2조 4,898억 원", "성장기업지원자금 2조 4,898억 원"),
+    ("6,900억 원", "재도약지원자금 6,900억 원"),
+    ("3,810억 원", "긴급경영안정·공급망지원자금 3,810억 원"),
+    ("60억 원 이내", "기업당 60억 원 한도"),
+    ("4조 5,500억 원", "소진공 2027 4조 5,500억 원"),
+    ("200억 원", "소상공인 이차보전 예산 200억 원"),
+    ("1,681억", "지역신보 재보증 1,681억"),
+    ("3,429억", "지역신보 재보증 3,429억"),
+    ("2027-01-04", "서울·지방 접수 개시 1/4"),
+    ("2027-01-05", "서울·지방 접수 1/5"),
+    ("2027-01-06", "경기·인천 접수 개시 1/6"),
+    ("2027-01-07", "경기·인천 접수 1/7"),
+    ("2026-12-27", "2027 판별기 기준일"),
+    ("세부 융자사업 공고 전", "소진공 세부 공고 전 표시"),
+    ("10명 미만", "소상공인 10명 미만 기준 안내"),
+    ("5명 미만", "소상공인 5명 미만 기준 안내"),
+    ("은행 여신심사", "은행 여신심사 체크"),
+    ("보증 필요성", "보증 필요성 체크"),
+    ("2027 자금 유형 비교표", "자금 유형 비교표"),
+    ("1811-3655", "중진공 전담콜센터"),
+    ("www.kosmes.or.kr", "중진공 신청 사이트"),
+    ("최종 자격·한도·금리·접수일은 각 기관 공고 원문 기준이며, 승인 여부를 보장하지 않습니다", "운영·출처 고지"),
+]:
+    ok(needle in pf, f"2027: {label}")
+ok(pf.count('<details class="faq"') == 5, "2027 FAQ 5문항", pf.count('<details class="faq"'))
+ok('id="tab-pf2027"' in pf and 'id="pf27Form"' in pf and 'id="p27Result"' in pf, "2027 판별기 탭·폼·결과 영역")
+for eid in ["p27-employees", "p27-industry", "p27-region", "p27-bank", "p27-guarantee"]:
+    ok(f'id="{eid}"' in pf, f"2027 #{eid}")
+
+import json as _json
+lds = re.findall(r'<script type="application/ld\+json">(.*?)</script>', pf, re.S)
+parsed_ld = []
+ldok = True
+for blk in lds:
+    try:
+        parsed_ld.append(_json.loads(blk))
+    except ValueError:
+        ldok = False
+ok(ldok and len(parsed_ld) == 2, "정책자금 JSON-LD 파싱(2블록)", len(lds))
+ok(any(x.get("@type") == "FAQPage" for x in parsed_ld), "정책자금 FAQPage JSON-LD")
+faq_ld = [x for x in parsed_ld if x.get("@type") == "FAQPage"]
+ok(faq_ld and len(faq_ld[0].get("mainEntity", [])) == 5, "FAQPage Question 5개")
+ok(any(x.get("@type") == "WebApplication" for x in parsed_ld), "정책자금 WebApplication JSON-LD 유지")
 
 so = HTMLS.get("/solar/", "")
 ok(so.count("<h1") == 1, "태양광 h1 1개", so.count("<h1"))
@@ -375,6 +427,13 @@ try:
     ok(ctx.eval("__r.rows.length") == 60, "원리금균등 60회차")
     ok(ctx.eval("__r.rows[59].balance") == 0, "최종 잔액 0")
     ok(abs(ctx.eval("__r.totalPrincipal") - 70_000_000) <= 2, "원금 합계 = 대출금액")
+    ok(ctx.eval("typeof PFS.judgePF27") == "function", "2027 판별 함수 로드")
+    ok(ctx.eval("PFS.PF27.kosmes.totalEok") == 52506, "2027 중진공 5조 2,506억")
+    ok(ctx.eval("PFS.PF27.semas.totalEok") == 45500, "2027 소진공 4조 5,500억")
+    ok("2027-01-04" in ctx.eval("PFS.judgePF27({employees:2,industry:'기타',region:'서울',bank:'가능',guarantee:'없음'}).schedule.dates"), "서울 1/4 접수 일정")
+    ok("2027-01-06" in ctx.eval("PFS.judgePF27({employees:2,industry:'기타',region:'경기인천',bank:'가능',guarantee:'없음'}).schedule.dates"), "경기·인천 1/6 접수 일정")
+    ok(ctx.eval("PFS.judgePF27({employees:2,industry:'기타',region:'서울',bank:'어려움',guarantee:'모름'}).routes[0].title") .find("직접대출") >= 0, "은행 심사 어려움 → 직접대출 1순위")
+    ok(ctx.eval("PFS.judgePF27({employees:6,industry:'기타',region:'서울',bank:'가능',guarantee:'없음'}).isSmall") is False, "소상공인 기준 초과 판별")
 except ImportError:
     print("  SKIP  quickjs 없음 — 코어 실행 검사 건너뜀")
 

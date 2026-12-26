@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터 (2026 공개 기준) | kr-biz-tools</title>
-<meta name="description" content="2026년 공개 공고 기준 소상공인 정책자금 자가진단과 대출 상환·이자 시뮬레이터. 소진공·신보·기보 공개 자료만으로 후보 자금·한도·금리와 월별 상환 스케줄을 계산합니다.">
+<title>2027 정책자금 판별기 · 중진공 vs 소진공 이차보전 | kr-biz-tools</title>
+<meta name="description" content="2027 중진공(5조 2,506억 원) vs 소진공(4조 5,500억 원) 이차보전을 내 조건으로 판별하고, 2026 공개 공고 기준 소상공인 정책자금 자가진단·대출 상환 시뮬레이터·FAQ를 무료로 제공합니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#12294a">
 <link rel="canonical" href="https://kr-biz-tools.pages.dev/policy-fund/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="kr-biz-tools">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터 (2026 공개 기준)">
-<meta property="og:description" content="소진공 정책자금과 신보·기보 보증 조건을 공개 자료만으로 정리한 무료 자가진단·상환 계산기. 후보 자금·예상 한도·금리와 월별 상환 스케줄을 한 화면에서.">
+<meta property="og:title" content="2027 정책자금 판별기 · 중진공 vs 소진공 이차보전">
+<meta property="og:description" content="2027년 중소기업 정책자금(중진공·공고 제2026-686호)과 소상공인 정책자금(소진공)을 업종·상시근로자·지역·은행 심사로 판별합니다. 2026 공개 공고 기준 자가진단·상환 시뮬레이터 포함.">
 <meta property="og:url" content="https://kr-biz-tools.pages.dev/policy-fund/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터">
-<meta name="twitter:description" content="2026 공개 공고 기준 소상공인 정책자금 자가진단과 대출 상환·이자 계산기.">
+<meta name="twitter:title" content="2027 정책자금 판별기 · 중진공 vs 소진공 이차보전">
+<meta name="twitter:description" content="2027 중진공 5조 2,506억 원·1월 4일 접수 vs 소진공 4조 5,500억 원. 내 조건으로 판별하고 2026 공개 기준 자가진단·상환 시뮬레이터까지.">
 <style>
   :root{
     --navy:#12294a; --blue:#1f5fa8; --blue-soft:#eaf1fa; --ink:#1b2430; --muted:#68737f;
@@ -162,6 +162,40 @@
   .divider{height:1px;background:var(--line);margin:18px 0}
   .mini{font-size:12px;color:var(--muted)}
 
+  /* ---------- 2027 판별기 (pf27) ---------- */
+  .badge-new{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.04em;color:#fff;background:#c2410c;border-radius:999px;padding:2px 9px;margin-bottom:8px}
+  .keynums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+  @media(max-width:640px){.keynums{grid-template-columns:1fr}}
+  .kn{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .kn .k{font-size:11.5px;font-weight:800;color:var(--muted)}
+  .kn .v{font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.02em;margin-top:2px}
+  .kn .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .callout-warn{background:var(--warn-soft);border:1px solid #f0d9b5;border-radius:12px;padding:11px 14px;font-size:13px;color:#6b3d05}
+  .callout-warn b{color:var(--warn)}
+  .pf27-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  @media(max-width:760px){.pf27-grid{grid-template-columns:1fr}}
+  .route{background:#fff;border:1px solid var(--line);border-left:5px solid var(--blue);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .route.second{border-left-color:#9fb4cc}
+  .route.note{border-left-color:#c9d2dd;background:#fbfcfd}
+  .route h3{font-size:16px;margin-bottom:4px}
+  .route .pillrow{margin-bottom:6px}
+  .route p{margin:4px 0 0;font-size:13.5px}
+  .route ul{margin:8px 0 0;padding-left:18px;font-size:13px;color:#4a5663}
+  .sched{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+  @media(max-width:640px){.sched{grid-template-columns:1fr}}
+  .sched .box{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff}
+  .sched .box.hl{background:var(--ok-soft);border-color:#bfe4d0}
+  .sched .k{font-size:11.5px;font-weight:800;color:var(--muted)}
+  .sched .v{font-size:17px;font-weight:900;color:var(--navy);margin-top:2px}
+  .sched .s{font-size:12px;color:var(--muted);margin-top:3px}
+  details.faq{border:1px solid var(--line);border-radius:12px;padding:0;margin:10px 0;background:#fff}
+  details.faq summary{cursor:pointer;font-weight:800;font-size:14.5px;padding:12px 14px;list-style:none}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::before{content:"Q. ";color:var(--blue);font-weight:900}
+  details.faq .a{padding:0 14px 13px;font-size:13.5px;color:#3c4855}
+  details.faq[open] summary{color:var(--navy)}
+  .cmp-table th,.cmp-table td{white-space:normal;vertical-align:top;text-align:left}
+  .cmp-table td:first-child{font-weight:800;color:var(--navy);white-space:nowrap;min-width:84px}
   /* ---------- 사이트 공통 상단 메뉴 (kr-biz-tools) ---------- */
   .sitenav{background:#0d1f36;border-bottom:1px solid rgba(255,255,255,.10);position:relative;z-index:30}
   .sitenav .sn-in{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px 18px}
@@ -193,40 +227,209 @@
 
 <header class="top">
   <div class="wrap">
-    <div class="eyebrow">2026 공개 공고 기준 · 소상공인 금융 자가진단</div>
-    <h1>소상공인 정책자금 자가진단 &amp; 대출 상환 시뮬레이터</h1>
+    <div class="eyebrow">2026-12-27 공개 자료 기준 · 2027 정책자금 판별 + 2026 공개 기준 계산기</div>
+    <h1>2027 정책자금 판별기 &amp; 소상공인 정책자금 계산기</h1>
     <p class="lead">
-      소상공인시장진흥공단(소진공) 정책자금과 신용보증기금·기술보증기금 보증 조건을
-      <b>공개된 공고·공식 안내 자료만</b>으로 정리했습니다. 내 조건을 넣으면 후보 자금과 예상 한도·금리를,
-      금액을 넣으면 월별 상환 스케줄과 총 이자를 계산합니다.
+      <b>2027년 중소기업 정책자금(중진공 5조 2,506억 원)</b>과 <b>2027년 소상공인 정책자금(소진공 4조 5,500억 원)</b>을
+      업종·상시근로자·지역·은행 심사 조건으로 판별합니다. 이어서 2026년 공개 공고 기준 소진공 정책자금 자가진단과
+      신용보증기금·기술보증기금 보증 조건, 월별 상환 스케줄·총 이자 계산까지 <b>공개된 공고·공식 안내 자료만</b>으로 정리했습니다.
     </p>
     <div class="notice" role="note">
       <span>⚠️</span>
       <div>
         <b>100% 공개 공고 기준 참고용 시뮬레이터이며 실제 심사 결과는 기관 및 취급은행 심사에 따름.</b><br>
         본 화면은 금융상품 중개·자문이 아니며, 한도·금리·자격은 신청 시점의 최신 공고와 개별 심사로 확정됩니다.
+        최종 자격·한도·금리·접수일은 각 기관 공고 원문 기준이며, 승인 여부를 보장하지 않습니다.
       </div>
     </div>
     <div class="meta">
-      <span>기준일 2026-11-15</span>
-      <span>금리: 2026년 4분기 (2026-10-06 적용, 기준금리 연 4.12%)</span>
-      <span>근거: 중소벤처기업부 공고 제2026-576호(2026-10-01, 5차 변경)</span>
+      <span>2027 판별기 기준일 2026-12-27</span>
+      <span>2026 기준표 확인일 2026-11-15</span>
+      <span>2027 중진공: 중기부 공고 제2026-686호(2026-12-22)</span>
+      <span>2026 소진공 4분기 기준금리 연 4.12%(2026-10-06 적용)</span>
     </div>
   </div>
 </header>
 
 <nav class="tabs" aria-label="화면 선택">
   <div class="inner" role="tablist">
-    <button role="tab" id="tabbtn-check" aria-controls="tab-check" aria-selected="true" data-tab="check">① 공개 기준 자가진단</button>
-    <button role="tab" id="tabbtn-calc" aria-controls="tab-calc" aria-selected="false" data-tab="calc">② 대출 상환·이자 시뮬레이터</button>
-    <button role="tab" id="tabbtn-table" aria-controls="tab-table" aria-selected="false" data-tab="table">③ 2026 공개 기준표·출처</button>
+    <button role="tab" id="tabbtn-pf2027" aria-controls="tab-pf2027" aria-selected="true" data-tab="pf2027">① 2027 중진공 vs 소진공 판별기</button>
+    <button role="tab" id="tabbtn-check" aria-controls="tab-check" aria-selected="false" data-tab="check">② 공개 기준 자가진단</button>
+    <button role="tab" id="tabbtn-calc" aria-controls="tab-calc" aria-selected="false" data-tab="calc">③ 대출 상환·이자 시뮬레이터</button>
+    <button role="tab" id="tabbtn-table" aria-controls="tab-table" aria-selected="false" data-tab="table">④ 2026 공개 기준표·출처</button>
   </div>
 </nav>
 
 <main class="wrap">
 
+  <!-- ============ TAB 0 : 2027 판별기 ============ -->
+  <section class="tabpanel active" id="tab-pf2027" role="tabpanel" aria-labelledby="tabbtn-pf2027">
+    <div class="card">
+      <span class="badge-new">2027 NEW</span>
+      <h2>2027 중진공 vs 소진공 이차보전 실전 판별기</h2>
+      <p class="sub">2026-12-27 공개 자료 기준. <b>중소벤처기업부 공고 제2026-686호</b>(2026-12-22, 중진공)와 <b>2027년 소상공인 융자</b>(소진공, 세부 공고 전)를 내 조건으로 갈라 봅니다. 입력값은 이 브라우저 안에서만 계산되며 어디에도 전송·저장되지 않습니다.</p>
+
+      <div class="keynums">
+        <div class="kn">
+          <div class="k">2027 중소기업 정책자금 · 중진공 (공고 확정)</div>
+          <div class="v">5조 2,506억 원</div>
+          <div class="s">직접융자 4조 2,506억 원 + 민간은행 대출 이차보전 1조 원 · 2027-01-04 접수 개시</div>
+        </div>
+        <div class="kn">
+          <div class="k">2027 소상공인 정책자금 · 소진공 (예산 확정)</div>
+          <div class="v">4조 5,500억 원</div>
+          <div class="s">국회 확정 · 이차보전 신규 예산 200억 원 · 세부 융자사업 공고 전</div>
+        </div>
+      </div>
+
+      <div class="callout-warn" role="note">
+        <b>두 공고는 대상이 다른 별개 사업입니다.</b> 2027-01-04 접수는 중소기업(중진공) 일정이고, 소상공인(소진공) 2027년 세부 융자사업 공고는 2026-12-27 확인 기준 아직 발표되지 않았습니다. 두 금액을 합산하거나 1월 4일을 소상공인 접수일로 오인하지 마세요.
+      </div>
+
+      <form id="pf27Form" autocomplete="off" style="margin-top:16px">
+        <div class="pf27-grid">
+          <div>
+            <label class="field" for="p27-employees">상시근로자 수 (명)<small>대표자·임원 제외 · 직전 사업연도 월 평균</small></label>
+            <input type="number" id="p27-employees" min="0" max="500" step="1" value="2">
+          </div>
+          <div>
+            <label class="field" for="p27-industry">주된 업종<small>소상공인 상시근로자 기준: 제조·건설·운수·광업 10명 미만, 그 외 5명 미만</small></label>
+            <select id="p27-industry">
+              <option value="제조">제조업</option>
+              <option value="건설운수광업">광업 · 건설업 · 운수업</option>
+              <option value="기타" selected>도소매 · 음식점 · 서비스업 등</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="p27-region">사업장 지역<small>중진공 2027 첫 접수 일정이 갈립니다</small></label>
+            <select id="p27-region">
+              <option value="서울" selected>서울</option>
+              <option value="지방">지방(서울 제외)</option>
+              <option value="경기인천">경기 · 인천</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pf27-grid" style="margin-top:14px">
+          <div>
+            <label class="field" for="p27-bank">은행 여신심사 통과 가능성<small>이차보전은 민간은행 대출 심사를 먼저 통과해야 합니다</small></label>
+            <select id="p27-bank">
+              <option value="가능">가능 — 신용·담보 여력 있음</option>
+              <option value="어려움">어려움 — 연체·체납·저신용·담보 부족</option>
+              <option value="모름" selected>잘 모름</option>
+            </select>
+          </div>
+          <div>
+            <label class="field" for="p27-guarantee">보증 필요성<small>지역신용보증재단·신보·기보 보증서 필요 여부</small></label>
+            <select id="p27-guarantee">
+              <option value="없음">보증 없이 가능 (신용·담보 대출)</option>
+              <option value="필요">보증서 필요 (담보·신용 부족)</option>
+              <option value="모름" selected>잘 모름</option>
+            </select>
+          </div>
+          <div>
+            <label class="field">해당 항목 (선택)</label>
+            <fieldset class="flags" style="padding:8px 12px 4px">
+              <legend class="sr">추가 해당 항목</legend>
+              <label class="flag"><input type="checkbox" id="p27-f-exception"><span>혁신성장 · 초격차 · 신산업 분야 등<small>소상공인이어도 중진공 정책자금 예외 검토 가능</small></span></label>
+              <label class="flag"><input type="checkbox" id="p27-f-overdue"><span>국세·지방세 체납 있음<small>중진공·소진공 공통 융자 제한 사유</small></span></label>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="btnrow">
+          <button type="button" class="btn" id="btn-p27">판별하기</button>
+          <button type="button" class="btn ghost" id="btn-p27-reset">초기화</button>
+        </div>
+        <div class="hint">입력하면 결과가 자동으로 갱신됩니다. 상시근로자 수는 소상공인 여부 1차 판별에만 쓰이며, 업종별 매출액 기준은 공고 원문에서 확인하세요.</div>
+      </form>
+    </div>
+
+    <div id="p27Result" aria-live="polite"></div>
+
+    <div class="card">
+      <h2>2027 자금 유형 비교표 — 중진공 vs 소진공</h2>
+      <p class="sub">중진공 칸은 중기부 공고 제2026-686호(2026-12-22)로 확정된 내용이고, 소진공 칸은 국회 확정 예산(2026-12-02) 기준이며 세부 한도·금리·보전율·접수일은 공고 전입니다.</p>
+      <div class="tablescroll">
+        <table class="cmp-table" id="cmp27Table">
+          <caption class="sr">2027년 중진공(중소기업)과 소진공(소상공인) 정책자금 비교</caption>
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">중진공 — 2027 중소기업 정책자금</th><th scope="col">소진공 — 2027 소상공인 정책자금</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>대상</td><td>「중소기업기본법」상 중소기업. 소상공인은 원칙 제외(제조업·혁신성장·초격차·신산업 분야 등 예외 있음)</td><td>소상공인 — 상시근로자 제조·건설·운수·광업 10명 미만, 그 외 5명 미만 + 소기업 매출 기준</td></tr>
+            <tr><td>근거</td><td>중소벤처기업부 공고 제2026-686호(2026-12-22 공고, 12-23 기업마당 등록)</td><td>2027년 예산 국회 확정(2026-12-02) · 세부 융자사업 공고 전(2026-12-27 확인)</td></tr>
+            <tr><td>공급 규모</td><td>5조 2,506억 원 = 직접융자 4조 2,506억 원 + 민간은행 대출 이차보전 1조 원</td><td>4조 5,500억 원 (2026년 3조 3,620억 원보다 1조 1,880억 원 증가)</td></tr>
+            <tr><td>자금 구성</td><td>창업기업지원자금 1조 6,898억 원 · 성장기업지원자금 2조 4,898억 원(이차보전 1조 원 포함) · 재도약지원자금 6,900억 원 · 긴급경영안정·공급망지원자금 3,810억 원</td><td>자금별 규모는 공고 전. 2026년에는 특별·일반경영안정, 성장기반 등 18개 자금(공고 제2026-576호 기준)</td></tr>
+            <tr><td>기업당 한도</td><td>중진공 정책자금 대출잔액 + 신규 대출예정액 합산 60억 원 이내 (제조업·혁신성장·초격차 등 예외 있음)</td><td>2027년 한도 공고 전. 2026년 기준 운전 5억 원(시설 포함 10억 원) 이내</td></tr>
+            <tr><td>지원 방식</td><td>직접융자(직접·대리대출, 투·융자) + 이차보전(민간은행 대출 이자 부담 지원)</td><td>직접대출·대리대출 + 이차보전 전환 방향(정부안 기준 일반경영안정자금 1조 2,200억 원 → 민간대출 2조 원 규모, 이차보전 예산 200억 원 신설) · 지역신보 재보증 1,681억 → 3,429억 원</td></tr>
+            <tr><td>금리</td><td>분기별 정책자금 기준금리에서 사업별 자금·담보·우대조건에 따라 가감</td><td>2027년 금리 공고 전. 참고: 2026년 4분기 소진공 기준금리 연 4.12%(2026-10-06 적용)</td></tr>
+            <tr><td>접수·문의</td><td>서울·지방 2027-01-04(월)~05(화), 경기·인천 2027-01-06(수)~07(목), 이후 매월 초·예산 소진 시까지 · www.kosmes.or.kr · 1811-3655</td><td>세부 공고 후 접수 · 2027년 접수일은 공고문 확인 · ols.semas.or.kr</td></tr>
+            <tr><td>심사</td><td>중진공 기업평가(성장성·정책우선도 등). 이차보전은 민간은행 대출이 가능한 기업 대상</td><td>직접대출은 소진공 심사, 대리대출은 보증서 + 은행 심사. 이차보전 전환 시 은행 여신심사 필수 방향</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="mini" style="margin-top:10px">※ 2027년 소상공인 세부 조건(자금별 한도·금리·보전율·기간·접수일)은 공고문이 나오기 전까지 확정된 내용이 아닙니다. 최종 자격·한도·금리·접수일은 각 기관 공고 원문 기준이며, 승인 여부를 보장하지 않습니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>2027 접수 전 준비 체크리스트</h2>
+      <ul class="cautions" style="font-size:13px">
+        <li><b>업종·상시근로자 수</b> — 소상공인 상시근로자 기준(제조·건설·운수·광업 10명 미만, 그 외 5명 미만)과 업종별 매출 기준을 함께 확인합니다.</li>
+        <li><b>지역별 일정</b> — 중진공 2027년 첫 접수는 서울·지방 2027-01-04~05, 경기·인천 2027-01-06~07이며 이후 매월 초·예산 소진 시까지입니다.</li>
+        <li><b>세금 체납</b> — 국세·지방세 체납은 융자 제한 사유입니다. 납세증명서를 발급받아 먼저 정리하세요.</li>
+        <li><b>신용점수</b> — 2026년 공개 기준으로 신용취약소상공인자금은 NICE 839점 이하, 대환대출은 919점 이하가 참고선이었습니다(2027년 기준은 공고 확인).</li>
+        <li><b>온라인 계정</b> — 중진공 www.kosmes.or.kr, 소진공 ols.semas.or.kr 회원가입·본인인증을 미리 해 두세요.</li>
+        <li><b>공고문 원문</b> — 2027년 소상공인 세부 공고는 2026-12-27 확인 기준 아직 나오지 않았습니다. 공고가 나오면 한도·금리·접수일을 다시 대조하세요.</li>
+      </ul>
+    </div>
+
+    <div class="card" id="pf27-faq">
+      <h2>자주 묻는 질문 (FAQ)</h2>
+      <p class="sub">2027년 중진공·소진공 정책자금에서 가장 많이 헷갈리는 5가지를 공개 자료 기준으로 정리했습니다.</p>
+      <details class="faq" open>
+        <summary>2027년 중진공 정책자금 5조 2,506억 원과 소진공 소상공인 융자 4조 5,500억 원은 같은 사업인가요?</summary>
+        <div class="a">아닙니다. 중진공 정책자금은 「중소기업기본법」상 중소기업을 대상으로 하는 중기부 공고 제2026-686호(2026-12-22) 사업이고, 소진공 소상공인 융자는 소상공인을 대상으로 하는 별개 사업(2027년 예산 4조 5,500억 원 확정, 세부 공고 전)입니다. 대상과 규모가 다르므로 두 금액을 합산하지 마세요.</div>
+      </details>
+      <details class="faq">
+        <summary>소상공인도 2027년 중진공 정책자금을 받을 수 있나요?</summary>
+        <div class="a">소상공인은 원칙적으로 제외되지만 제조업·혁신성장·초격차·신산업 분야 소상공인 등은 예외가 인정됩니다. 소상공인 여부는 업종별 상시근로자 수(제조·건설·운수·광업 10명 미만, 그 외 5명 미만)와 매출액 기준을 함께 봅니다. 예외 해당 여부는 공고 원문과 중진공(1811-3655)에서 확인하세요.</div>
+      </details>
+      <details class="faq">
+        <summary>2027년 소상공인 정책자금·이차보전은 언제부터 신청할 수 있나요?</summary>
+        <div class="a">2026-12-27 확인 기준 2027년 소상공인 정책자금 세부 융자사업 공고가 아직 나오지 않아 접수일·한도·금리·보전율이 확정되지 않았습니다. 국회 확정 예산(융자 공급 4조 5,500억 원, 이차보전 예산 200억 원 신설)만 확인된 상태이므로, 공고가 나오면 소상공인정책자금 누리집(ols.semas.or.kr)에서 확인해야 합니다.</div>
+      </details>
+      <details class="faq">
+        <summary>서울·지방과 경기·인천의 중진공 접수 일정이 다른가요?</summary>
+        <div class="a">네. 2027년 중진공 정책자금은 서울·지방 소재 기업이 2027-01-04(월)~01-05(화), 경기·인천 소재 기업이 2027-01-06(수)~01-07(목)에 신청할 수 있고, 이후에는 매월 초에 신청을 받아 예산 소진 시까지 진행됩니다. 온라인 신청은 www.kosmes.or.kr입니다.</div>
+      </details>
+      <details class="faq">
+        <summary>이차보전과 직접융자는 어떻게 다른가요? 은행 심사에서 떨어지면요?</summary>
+        <div class="a">직접융자는 중진공·소진공이 직접 대출하거나(직접대출) 기관 확인 후 은행 대출로 이어지는 방식(대리대출)이고, 이차보전은 민간은행이 먼저 대출을 실행하면 정부가 그 이자의 일부를 보전하는 방식입니다. 이차보전은 은행 여신심사를 통과해야 하므로 신용·담보가 부족하면 지역신용보증재단 보증(2027년 재보증 예산 1,681억 원 → 3,429억 원 확대)이나 직접대출 자금을 함께 검토해야 합니다.</div>
+      </details>
+    </div>
+
+    <div class="card sourcelist">
+      <h2 style="margin-bottom:8px">2027 판별기 출처 · 기준 시점</h2>
+      <ol>
+        <li><b>중소벤처기업부 공고 제2026-686호</b> 「2027년도 중소기업 정책자금 융자계획 공고」(2026-12-22 공고, 기업마당 2026-12-23 등록) — 총 5조 2,506억 원(직접융자 4조 2,506억 원 + 이차보전 1조 원), 4대 자금 규모, 기업당 60억 원 한도, 1월 접수 일정<br>
+          <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128512" target="_blank" rel="noopener">기업마당 2027년 중소기업 정책자금 융자계획 공고</a> ·
+          <a href="https://www.kosmes.or.kr" target="_blank" rel="noopener">중소벤처기업진흥공단</a></li>
+        <li><b>중소벤처기업부</b> 「2027년 중소기업 정책자금 운용계획」(2026-12-23) — 이차보전 1조 원, 비수도권 62.5% 공급, 4대 자금 개편<br>
+          <a href="https://eiec.kdi.re.kr/policy/materialView.do?num=291867" target="_blank" rel="noopener">KDI 경제교육·정보센터 게재 자료</a></li>
+        <li><b>중소벤처기업부 보도자료</b> 「’27년 중기부 예산 18.3조원 규모로 국회 통과」(2026-12-03) — 소상공인 융자 4조 5,500억 원, 이차보전 지원 200억 원 신설, 지역신용보증재단 재보증 1,681억 → 3,429억 원<br>
+          <a href="https://www.korea.kr/news/policyFocusView.do?newsId=148977261" target="_blank" rel="noopener">대한민국 정책브리핑</a></li>
+        <li><b>소상공인정책자금 누리집</b> — 2027년 세부 융자사업 공고·접수 일정 확인처<br>
+          <a href="https://ols.semas.or.kr" target="_blank" rel="noopener">ols.semas.or.kr</a></li>
+      </ol>
+      <div class="mini" style="margin-top:10px">
+        2027 판별기 기준 시점: 2026-12-27 확인. 2027년 소상공인 세부 융자사업 공고는 이 시점 기준 아직 발표되지 않았으며, 공고 후 이 화면의 수치를 다시 대조해 갱신합니다. 최종 자격·한도·금리·접수일은 각 기관 공고 원문 기준이며, 승인 여부를 보장하지 않습니다.
+      </div>
+    </div>
+  </section>
+
   <!-- ============ TAB 1 : 자가진단 ============ -->
-  <section class="tabpanel active" id="tab-check" role="tabpanel" aria-labelledby="tabbtn-check">
+  <section class="tabpanel" id="tab-check" role="tabpanel" aria-labelledby="tabbtn-check">
     <div class="card">
       <h2>내 사업 조건 입력</h2>
       <p class="sub">입력값은 이 브라우저 안에서만 계산되며 어디에도 전송·저장되지 않습니다.</p>
@@ -467,7 +670,8 @@
       <a href="/about">소개</a>
       <a href="/privacy">개인정보처리방침</a>
       <a href="/terms">이용약관</a>
-      <span>기준일 2026-11-15</span>
+      <span>2027 판별기 2026-12-27 · 2026 기준표 2026-11-15</span>
+      <a href="https://www.kosmes.or.kr" target="_blank" rel="noopener">중진공 정책자금</a>
       <a href="https://semas.or.kr/web/SUP01/SUP0103/SUP010301.kmdc" target="_blank" rel="noopener">소진공 정책자금</a>
       <a href="https://ols.semas.or.kr" target="_blank" rel="noopener">정책자금 신청</a>
       <a href="https://www.kodit.or.kr" target="_blank" rel="noopener">신용보증기금</a>
@@ -481,16 +685,50 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "소상공인 정책자금 자가진단 · 대출 상환 시뮬레이터",
+  "name": "2027 정책자금 판별기 · 소상공인 정책자금 계산기",
   "url": "https://kr-biz-tools.pages.dev/policy-fund/",
   "applicationCategory": "FinanceApplication",
   "operatingSystem": "All",
   "inLanguage": "ko-KR",
   "isAccessibleForFree": true,
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "description": "2026년 공개 공고 기준으로 소상공인 정책자금·보증 후보를 자가진단하고, 월별 상환 스케줄과 총이자를 계산하는 무료 도구.",
+  "description": "2027년 중진공(5조 2,506억 원)과 소진공(4조 5,500억 원) 이차보전 정책자금을 내 조건으로 판별하고, 2026년 공개 공고 기준 소상공인 정책자금·보증 후보 자가진단과 월별 상환 스케줄·총이자를 계산하는 무료 도구.",
   "isPartOf": { "@type": "WebSite", "name": "kr-biz-tools", "url": "https://kr-biz-tools.pages.dev/" },
   "publisher": { "@type": "Organization", "name": "kr-biz-tools", "url": "https://kr-biz-tools.pages.dev/" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "2027년 중진공 정책자금 5조 2,506억 원과 소진공 소상공인 융자 4조 5,500억 원은 같은 사업인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 중진공 정책자금은 중소기업기본법상 중소기업을 대상으로 하는 중기부 공고 제2026-686호(2026-12-22) 사업이고, 소진공 소상공인 융자는 소상공인을 대상으로 하는 별개 사업(2027년 예산 4조 5,500억 원 확정, 세부 공고 전)입니다. 대상과 규모가 다르므로 두 금액을 합산하지 마세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "소상공인도 2027년 중진공 정책자금을 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "소상공인은 원칙적으로 제외되지만 제조업·혁신성장·초격차·신산업 분야 소상공인 등은 예외가 인정됩니다. 소상공인 여부는 업종별 상시근로자 수(제조·건설·운수·광업 10명 미만, 그 외 5명 미만)와 매출액 기준을 함께 봅니다. 예외 해당 여부는 공고 원문과 중진공(1811-3655)에서 확인하세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "2027년 소상공인 정책자금·이차보전은 언제부터 신청할 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026-12-27 확인 기준 2027년 소상공인 정책자금 세부 융자사업 공고가 아직 나오지 않아 접수일·한도·금리·보전율이 확정되지 않았습니다. 국회 확정 예산(융자 공급 4조 5,500억 원, 이차보전 예산 200억 원 신설)만 확인된 상태이므로, 공고가 나오면 소상공인정책자금 누리집(ols.semas.or.kr)에서 확인해야 합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "서울·지방과 경기·인천의 중진공 접수 일정이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "네. 2027년 중진공 정책자금은 서울·지방 소재 기업이 2027-01-04(월)~01-05(화), 경기·인천 소재 기업이 2027-01-06(수)~01-07(목)에 신청할 수 있고, 이후에는 매월 초에 신청을 받아 예산 소진 시까지 진행됩니다. 온라인 신청은 www.kosmes.or.kr입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "이차보전과 직접융자는 어떻게 다른가요? 은행 심사에서 떨어지면요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "직접융자는 중진공·소진공이 직접 대출하거나(직접대출) 기관 확인 후 은행 대출로 이어지는 방식(대리대출)이고, 이차보전은 민간은행이 먼저 대출을 실행하면 정부가 그 이자의 일부를 보전하는 방식입니다. 이차보전은 은행 여신심사를 통과해야 하므로 신용·담보가 부족하면 지역신용보증재단 보증(2027년 재보증 예산 1,681억 원에서 3,429억 원으로 확대)이나 직접대출 자금을 함께 검토해야 합니다." }
+    }
+  ]
 }
 </script>
 
@@ -1001,6 +1239,185 @@ var PFS = (function () {
     return lines.join('\r\n');
   }
 
+  /* ---------- 2027 판별기 데이터 (2026-12-27 공개 자료 기준) ----------
+     근거: 중기부 공고 제2026-686호(2026-12-22, 중진공) · 2027년 중기부 예산 국회 확정(2026-12-02, 소상공인 융자 4조 5,500억 원)
+     소진공 2027년 세부 융자사업 공고는 2026-12-27 확인 기준 아직 발표되지 않음 → 한도·금리·보전율·접수일은 공고 전. */
+  var PF27 = {
+    asOf: '2026-12-27',
+    kosmes: {
+      notice: '중소벤처기업부 공고 제2026-686호(2026-12-22)',
+      totalEok: 52506, directEok: 42506, interestEok: 10000,
+      fundLines: [
+        { name: '창업기업지원자금', eok: 16898 },
+        { name: '성장기업지원자금', eok: 24898, note: '이차보전 1조 원 포함' },
+        { name: '재도약지원자금', eok: 6900 },
+        { name: '긴급경영안정·공급망지원자금', eok: 3810 }
+      ],
+      limitEok: 60,
+      schedule: {
+        '서울': { label: '서울', dates: '2027-01-04(월) ~ 2027-01-05(화)' },
+        '지방': { label: '지방', dates: '2027-01-04(월) ~ 2027-01-05(화)' },
+        '경기인천': { label: '경기·인천', dates: '2027-01-06(수) ~ 2027-01-07(목)' }
+      },
+      after: '이후 매월 초 신청 · 예산 소진 시까지',
+      site: 'www.kosmes.or.kr', tel: '1811-3655'
+    },
+    semas: {
+      totalEok: 45500, prevEok: 33620, increaseEok: 11880,
+      interestBudgetEok: 200,
+      reguaranteePrevEok: 1681, reguaranteeEok: 3429,
+      status: '2027년 세부 융자사업 공고 전 (2026-12-27 확인 기준)',
+      baseRate2026Q4: 4.12, site: 'ols.semas.or.kr'
+    }
+  };
+
+  function smallCapByIndustry(industry) {
+    return (industry === '제조' || industry === '건설운수광업') ? 10 : 5;
+  }
+  function industryLabelOf(industry) {
+    if (industry === '제조') return '제조업';
+    if (industry === '건설운수광업') return '광업·건설업·운수업';
+    return '도소매·음식점·서비스업 등';
+  }
+
+  /* 2027 판별 규칙 — 공개 공고·예산 자료만 사용, 특정 상품 권유 아님 */
+  function judgePF27(input) {
+    var p = input || {};
+    var employees = Math.max(0, Number(p.employees) || 0);
+    var industry = p.industry || '기타';
+    var region = p.region || '서울';
+    var bank = p.bank || '모름';           // '가능' | '어려움' | '모름'
+    var guarantee = p.guarantee || '모름'; // '없음' | '필요' | '모름'
+    var exception = !!p.exception;
+    var overdue = !!p.overdue;
+
+    var cap = smallCapByIndustry(industry);
+    var isSmall = employees < cap;
+    var mfgSmall = isSmall && industry === '제조';
+    var exceptionPossible = isSmall && (industry === '제조' || exception);
+    var kosmesPossible = !isSmall || exceptionPossible;
+    var sch = PF27.kosmes.schedule[region] || PF27.kosmes.schedule['서울'];
+
+    var bankOk = (bank === '가능');
+    var bankBad = (bank === '어려움');
+    var needG = (guarantee === '필요');
+
+    var routes = [];
+    var cautions = [];
+    var K = PF27.kosmes, S = PF27.semas;
+
+    function push(rank, cls, title, tag, desc, points) {
+      routes.push({ rank: rank, cls: cls, title: title, tag: tag, desc: desc || '', points: points || [] });
+    }
+
+    if (isSmall) {
+      /* 소상공인 → 소진공 트랙이 기본 */
+      if (!needG && (bankOk || bank === '모름')) {
+        push('1순위', 'primary', '소진공 2027 소상공인 이차보전 + 시중은행 대출',
+          (bank === '가능' ? '은행 여신심사 통과 가능' : '은행 심사가 가능하다면'),
+          '2027년 정부안 기준 일반경영안정자금 1조 2,200억 원이 민간대출 2조 원 규모 이차보전으로 전환되는 방향입니다. 은행이 대출을 실행하고 정부가 이자 일부를 보전하므로 은행 여신심사를 먼저 통과해야 합니다.',
+          ['국회 확정 이차보전 예산 200억 원(신설) · 소상공인 융자 공급 4조 5,500억 원',
+           '한도·보전율·기간·접수일은 2027년 소진공 세부 공고 전 — 공고문 확인']);
+        if (bank === '모름') {
+          push('2순위', 'second', '소진공 2027 직접대출 (소진공 직접 심사)',
+            '은행 심사가 어려울 때',
+            '은행 여신심사가 어렵다면 소진공이 직접 심사하는 직접대출 자금을 함께 검토하세요. 2027년 자금명·한도는 세부 공고 전입니다(2026년 기준 신용취약소상공인자금·재도전특별자금 등이 직접대출).',
+            ['2027년 소진공 세부 공고에서 직접대출 자금 확인']);
+        }
+      } else if (needG && !bankBad) {
+        push('1순위', 'primary', '소진공 2027 이차보전 + 지역신용보증재단 보증',
+          '보증서 필요 · 은행 심사 가능',
+          '보증서로 은행 여신심사를 보완해 이차보전 트랙을 노리는 경로입니다. 2027년 지역신용보증재단 재보증 예산이 1,681억 원에서 3,429억 원으로 늘어납니다.',
+          ['지역신용보증재단 보증서 → 시중은행 대출 + 정부 이차보전(세부 조건 공고 전)',
+           '보증 한도·보증료는 지역신보·은행 심사로 결정']);
+        push('2순위', 'second', '소진공 2027 직접대출 (소진공 직접 심사)',
+          '보증서 없이 접근 가능',
+          '소진공이 직접 심사하는 직접대출 자금입니다. 2027년 자금명·한도·금리는 세부 공고 전입니다.',
+          ['2026년 기준 직접대출: 신용취약소상공인자금(NICE 839점 이하)·재도전특별자금 등']);
+      } else {
+        push('1순위', 'primary', '소진공 2027 직접대출 (소진공 직접 심사)',
+          '은행 여신심사 어려움',
+          '은행 대출 심사를 통과하기 어렵다면 소진공이 직접 심사하는 직접대출 자금이 우선입니다. 2027년 자금명·한도·금리는 세부 공고 전입니다.',
+          ['2026년 기준 직접대출: 신용취약소상공인자금(NICE 839점 이하)·재도전특별자금 등',
+           '2027년 세부 공고에서 직접대출 자금·접수 일정 확인']);
+        push('2순위', 'second', '지역신용보증재단 보증 + 은행 대출(대리대출·이차보전)',
+          '보증서로 문턱 낮추기',
+          '2027년 지역신용보증재단 재보증 예산이 1,681억 원에서 3,429억 원으로 확대됩니다. 보증서를 받으면 대리대출·이차보전 은행 심사에 도전할 수 있습니다.',
+          ['보증 가능 여부·한도는 지역신용보증재단 심사로 결정']);
+      }
+
+      if (exceptionPossible) {
+        push('예외', 'note', '중진공 2027 정책자금 예외 검토 (' + (industry === '제조' ? '제조업 소상공인' : '혁신성장·초격차·신산업 등') + ')',
+          '소상공인 원칙 제외의 예외',
+          '소상공인은 중진공 정책자금 원칙 제외 대상이지만 제조업·혁신성장·초격차·신산업 분야 소상공인 등은 예외가 인정됩니다. 중진공 직접융자·이차보전 가능 여부를 공고 원문과 중진공(1811-3655)에서 확인하세요.',
+          ['2027 중진공 접수: ' + sch.label + ' ' + sch.dates + ' · 이후 매월 초 · ' + K.site]);
+      }
+
+      cautions.push('소상공인 판정은 상시근로자 수 기준(' + cap + '명 미만)만 반영한 1차 결과입니다. 업종별 매출액 기준(소기업 매출 기준 이하)도 함께 충족해야 합니다.');
+      cautions.push('2027년 소상공인 정책자금 세부 융자사업 공고는 2026-12-27 확인 기준 아직 발표되지 않았습니다. 한도·금리·보전율·기간·접수일은 공고문에서 확인하세요.');
+      cautions.push('소진공 2027년 접수는 세부 공고 후 ' + S.site + ' 및 지역센터에서 진행됩니다. 1월 4일은 중진공(중소기업) 접수일이며 소상공인 접수일이 아닙니다.');
+    } else {
+      /* 소상공인 기준 초과 → 중진공 트랙 */
+      if (!needG && (bankOk || bank === '모름')) {
+        push('1순위', 'primary', '중진공 2027 이차보전 (민간은행 대출 이자 지원)',
+          (bank === '가능' ? '은행 여신심사 통과 가능' : '은행 심사가 가능하다면'),
+          '신용·담보 여력이 있어 민간은행 대출이 가능한 중소벤처기업의 이자부담을 줄여 주는 방식입니다. 2027년 이차보전 공급 규모는 1조 원으로 확대되었습니다.',
+          ['대상: 신용 및 담보 여력 등 민간은행 대출이 가능한 기술·사업성 우수 중소벤처기업',
+           '접수: ' + sch.label + ' ' + sch.dates + ' · 이후 매월 초 · 예산 소진 시까지',
+           '신청: ' + K.site + ' · 문의 ' + K.tel]);
+        push('2순위', 'second', '중진공 2027 직접융자 (직접·대리대출, 투·융자)',
+          '민간 금융 이용이 어려운 기업',
+          '직접·대리대출과 투·융자(성장공유형대출, 투자조건부융자)로 지원합니다. 기업당 중진공 정책자금 대출잔액+신규 대출예정액 합산 60억 원 이내입니다.',
+          ['4대 자금: 창업기업지원 1조 6,898억 · 성장기업지원 2조 4,898억(이차보전 1조 포함) · 재도약 6,900억 · 긴급경영안정·공급망 3,810억 원']);
+      } else if (needG && !bankBad) {
+        push('1순위', 'primary', '중진공 2027 직접융자 (직접·대리대출) + 보증서 대출',
+          '보증서 필요',
+          '은행 대출에 보증서가 필요하다면 중진공 직접·대리대출과 신용보증기금·기술보증기금 보증서 대출을 함께 검토하세요. 기업당 중진공 정책자금 대출잔액+신규 합산 60억 원 이내입니다.',
+          ['대리대출은 보증기관 보증서와 취급은행 심사를 거칩니다',
+           '접수: ' + sch.label + ' ' + sch.dates + ' · ' + K.site + ' · ' + K.tel]);
+      } else {
+        push('1순위', 'primary', '중진공 2027 직접융자 (직접·대리대출, 투·융자)',
+          '은행 여신심사 어려움',
+          '민간 금융기관 이용이 어려운 기업을 직접·대리대출, 투·융자(성장공유형대출, 투자조건부융자)로 지원합니다. 기업당 중진공 정책자금 대출잔액+신규 합산 60억 원 이내입니다.',
+          ['4대 자금: 창업기업지원 1조 6,898억 · 성장기업지원 2조 4,898억(이차보전 1조 포함) · 재도약 6,900억 · 긴급경영안정·공급망 3,810억 원',
+           '접수: ' + sch.label + ' ' + sch.dates + ' · 이후 매월 초 · 예산 소진 시까지']);
+        push('2순위', 'second', '보증서부 대출 (신용보증기금 · 기술보증기금)',
+          '보증 필요 시',
+          '보증서를 발급받아 취급은행 대출로 이어지는 경로입니다. 보증료·보증비율·한도는 보증기관 심사로 결정됩니다.',
+          ['대출금리는 취급은행이 결정하며, 보증료는 이자와 별도 부담입니다']);
+      }
+      if (bank === '모름' && needG) {
+        push('2순위', 'second', '중진공 2027 이차보전 (민간은행 대출 이자 지원)',
+          '은행 심사가 가능하다면',
+          '신용·담보 여력이 있어 민간은행 대출이 가능하다면 이차보전(1조 원)이 자금 부담을 낮춥니다.',
+          ['접수: ' + sch.label + ' ' + sch.dates]);
+      }
+      push('참고', 'note', '소진공 소상공인 정책자금은 대상 아님',
+        '소상공인 기준 초과',
+        '상시근로자 ' + employees + '명은 이 업종 소상공인 기준(' + cap + '명 미만)을 넘습니다. 소진공 소상공인 정책자금 대상이 아닌 것으로 판별됩니다(매출액 기준은 별도 확인).',
+        []);
+
+      cautions.push('중진공 정책자금은 「중소기업기본법」상 중소기업이 대상입니다. 휴·폐업, 국세·지방세 체납, 융자제외 업종, 업종별 부채비율 초과 기업 등은 제한될 수 있습니다.');
+      cautions.push('기업당 한도는 중진공 정책자금 대출잔액+신규 대출예정액 합산 60억 원 이내이며, 제조업·혁신성장·초격차 등 예외가 있습니다.');
+    }
+
+    if (overdue) {
+      cautions.push('국세·지방세 체납은 중진공·소진공 공통 융자 제한 사유입니다. 납세증명서를 발급받아 체납을 먼저 정리하세요.');
+    }
+
+    return {
+      asOf: PF27.asOf,
+      employees: employees, industry: industry, industryLabel: industryLabelOf(industry),
+      region: region, regionLabel: sch.label,
+      bank: bank, guarantee: guarantee, exception: exception, overdue: overdue,
+      cap: cap, isSmall: isSmall, mfgSmall: mfgSmall,
+      exceptionPossible: exceptionPossible, kosmesPossible: kosmesPossible,
+      schedule: { regionLabel: sch.label, dates: sch.dates, after: K.after, site: K.site, tel: K.tel,
+                  semasStatus: S.status, semasSite: S.site },
+      routes: routes, cautions: cautions
+    };
+  }
+
   return {
     BASE: BASE, FUNDS: FUNDS, GUARANTEES: GUARANTEES,
     fmtWon: fmtWon, fmtNum: fmtNum, fmtEok: fmtEok, fmtPct: fmtPct,
@@ -1008,7 +1425,8 @@ var PFS = (function () {
     evaluate: evaluate, amortize: amortize, compareMethods: compareMethods,
     policyStyle: policyStyle, guaranteeFeeTotal: guaranteeFeeTotal,
     rateOf: rateOf, baseRateOf: baseRateOf, termOf: termOf, limitOf: limitOf,
-    isSmallBusiness: isSmallBusiness, toCSV: toCSV, METHOD_LABEL: METHOD_LABEL
+    isSmallBusiness: isSmallBusiness, toCSV: toCSV, METHOD_LABEL: METHOD_LABEL,
+    PF27: PF27, judgePF27: judgePF27, smallCapByIndustry: smallCapByIndustry
   };
 })();
 </script>
@@ -1094,7 +1512,7 @@ var PFS = (function () {
     html += '</div>';
 
     if (res.items.length === 0) {
-      html += '<p class="mini">선택한 용도에 해당하는 자금이 없습니다. 용도를 바꾸거나 ③ 기준표에서 전체 자금을 확인하세요.</p>';
+      html += '<p class="mini">선택한 용도에 해당하는 자금이 없습니다. 용도를 바꾸거나 ④ 기준표에서 전체 자금을 확인하세요.</p>';
     }
 
     if (res.discount.length > 0) {
@@ -1387,6 +1805,67 @@ var PFS = (function () {
     }
   }
 
+  /* ---------- 2027 판별기 ---------- */
+  var BANK_LABEL = { '가능': '통과 가능', '어려움': '통과 어려움', '모름': '잘 모름' };
+  var GUAR_LABEL = { '없음': '보증 불필요', '필요': '보증서 필요', '모름': '잘 모름' };
+
+  function readPF27() {
+    var g = function (id) { var el = $(id); return el ? el.checked : false; };
+    return {
+      employees: Number(($('p27-employees') || {}).value) || 0,
+      industry: ($('p27-industry') || {}).value || '기타',
+      region: ($('p27-region') || {}).value || '서울',
+      bank: ($('p27-bank') || {}).value || '모름',
+      guarantee: ($('p27-guarantee') || {}).value || '모름',
+      exception: g('p27-f-exception'),
+      overdue: g('p27-f-overdue')
+    };
+  }
+
+  function renderPF27() {
+    var box = $('p27Result');
+    if (!box) return;
+    var p = readPF27();
+    var r = PFS.judgePF27(p);
+    var html = '';
+
+    html += '<div class="card"><h2>2027 판별 결과</h2><div class="summary">';
+    html += '상시근로자 <b>' + esc(r.employees) + '명</b>(대표자 제외) · 업종 <b>' + esc(r.industryLabel) + '</b> · 지역 <b>' + esc(r.regionLabel) + '</b><br>';
+    html += '소상공인 기준(이 업종 상시근로자 ' + r.cap + '명 미만) → <b>' + (r.isSmall ? '소상공인 해당' : '소상공인 기준 초과') + '</b>';
+    html += ' · 은행 여신심사 <b>' + esc(BANK_LABEL[r.bank] || r.bank) + '</b> · 보증 <b>' + esc(GUAR_LABEL[r.guarantee] || r.guarantee) + '</b>';
+    html += '<div class="mini" style="margin-top:6px">2026-12-27 공개 자료(중기부 공고 제2026-686호 · 2027년 중기부 예산) 기준 1차 판별이며, 최종 자격·한도·금리는 기관 공고와 심사로 확정됩니다.</div>';
+    html += '</div>';
+
+    html += '<div class="sched">';
+    html += '<div class="box hl"><div class="k">중진공 2027 접수 일정 · 선택 지역: ' + esc(r.schedule.regionLabel) + '</div><div class="v">' + esc(r.schedule.dates) + '</div><div class="s">' + esc(r.schedule.after) + ' · ' + esc(r.schedule.site) + ' · ' + esc(r.schedule.tel) + '</div></div>';
+    html += '<div class="box"><div class="k">소진공 2027 소상공인 정책자금</div><div class="v">세부 공고 전</div><div class="s">' + esc(r.schedule.semasStatus) + ' · 공고 후 ' + esc(r.schedule.semasSite) + '에서 접수 일정 확인</div></div>';
+    html += '</div>';
+
+    r.routes.forEach(function (rt) {
+      html += '<div class="route' + (rt.cls === 'primary' ? '' : (rt.cls === 'second' ? ' second' : ' note')) + '">';
+      html += '<div class="pillrow"><span class="pill ' + (rt.cls === 'primary' ? 'ok' : (rt.cls === 'second' ? 'way' : 'no')) + '">' + esc(rt.rank) + '</span> <span class="pill way">' + esc(rt.tag) + '</span></div>';
+      html += '<h3>' + esc(rt.title) + '</h3>';
+      if (rt.desc) html += '<p>' + esc(rt.desc) + '</p>';
+      if (rt.points && rt.points.length) {
+        html += '<ul>';
+        rt.points.forEach(function (pt) { html += '<li>' + esc(pt) + '</li>'; });
+        html += '</ul>';
+      }
+      html += '</div>';
+    });
+
+    if (r.cautions.length) {
+      html += '<ul class="cautions">';
+      r.cautions.forEach(function (c) { html += '<li>' + esc(c) + '</li>'; });
+      html += '</ul>';
+    }
+
+    html += '<div class="mini" style="margin-top:12px">본 판별은 공개 공고·보도자료만 정리한 참고용 정보이며, 금융상품 중개·자문이 아닙니다. 최종 자격·한도·금리·접수일은 각 기관 공고 원문 기준이며, 승인 여부를 보장하지 않습니다.</div>';
+    html += '</div>';
+
+    box.innerHTML = html;
+  }
+
   /* ---------- 이벤트 ---------- */
   function bind() {
     var form = $('profileForm');
@@ -1394,6 +1873,23 @@ var PFS = (function () {
       form.addEventListener('input', renderCheck);
       form.addEventListener('change', renderCheck);
     }
+    var f27 = $('pf27Form');
+    if (f27) {
+      f27.addEventListener('input', renderPF27);
+      f27.addEventListener('change', renderPF27);
+    }
+    var b27 = $('btn-p27'); if (b27) b27.addEventListener('click', renderPF27);
+    var b27r = $('btn-p27-reset');
+    if (b27r) b27r.addEventListener('click', function () {
+      if ($('p27-employees')) $('p27-employees').value = 2;
+      if ($('p27-industry')) $('p27-industry').value = '기타';
+      if ($('p27-region')) $('p27-region').value = '서울';
+      if ($('p27-bank')) $('p27-bank').value = '모름';
+      if ($('p27-guarantee')) $('p27-guarantee').value = '모름';
+      if ($('p27-f-exception')) $('p27-f-exception').checked = false;
+      if ($('p27-f-overdue')) $('p27-f-overdue').checked = false;
+      renderPF27();
+    });
     var bd = $('btn-diagnose'); if (bd) bd.addEventListener('click', function () { renderCheck(); switchTab('check'); });
     var br = $('btn-reset');
     if (br) br.addEventListener('click', function () {
@@ -1432,6 +1928,7 @@ var PFS = (function () {
 
   function init() {
     bind();
+    renderPF27();
     renderCheck();
     renderCalc();
     renderTables();
@@ -1445,7 +1942,7 @@ var PFS = (function () {
 
   // 테스트용 노출
   if (typeof window !== 'undefined') {
-    window.__PFS_UI__ = { init: init, renderCheck: renderCheck, renderCalc: renderCalc, renderTables: renderTables, readProfile: readProfile };
+    window.__PFS_UI__ = { init: init, renderPF27: renderPF27, readPF27: readPF27, renderCheck: renderCheck, renderCalc: renderCalc, renderTables: renderTables, readProfile: readProfile };
   }
 })();
 </script>

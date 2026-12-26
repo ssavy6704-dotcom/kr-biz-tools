@@ -9,7 +9,7 @@ Cloudflare Pages `https://kr-biz-tools.pages.dev/` 가 이 저장소의 `main` �
 |---|---|---|
 | `/` | `index.html` | 허브 — 계산기 2종·가이드 2편 소개, 기준과 출처, 운영 원칙 |
 | `/solar/` | `solar/index.html` | 소규모 태양광 현물시장 vs 전환입찰(고정가격) 수익 계산기 |
-| `/policy-fund/` | `policy-fund/index.html` | 소상공인 정책자금 자가진단 & 대출 상환 시뮬레이터 |
+| `/policy-fund/` | `policy-fund/index.html` | 2027 중진공 vs 소진공 이차보전 판별기(FAQ 5문항·FAQPage JSON-LD) + 2026 공개 기준 소상공인 정책자금 자가진단 & 대출 상환 시뮬레이터 |
 | `/guides/` | `guides/index.html` | 실전 가이드 목록 |
 | `/guides/solar-bidding-guide` | `guides/solar-bidding-guide.html` | 태양광 현물거래(SMP+REC) vs 고정가격계약 비교 실전 가이드 |
 | `/guides/policy-fund-guide` | `guides/policy-fund-guide.html` | 소상공인·개인사업자 정책자금 및 특례보증 준비 가이드 |
@@ -63,10 +63,10 @@ python3 repos/kr-biz-tools/tests/site_test.py
 - 외부 스크립트·스타일·이미지 없음 (자기 canonical 주소만 허용)
 - 개인정보·소속기관·계좌 형태 문자열 없음, 문의처는 플레이스홀더만
 - 필수 고지 3페이지 내용(시행일, AdSense·쿠키·광고 해제, 자문 아님·면책·저작권 등)과 가이드 2편 분량(본문 1,200~2,600자)·표·FAQ·JSON-LD
-- 계산기 구성(탭·id·면책 문구)과 정책자금 코어 계산(quickjs 있을 때)
+- 계산기 구성(탭·id·면책 문구)과 정책자금 코어 계산(quickjs 있을 때), 2027 판별기 수치·일정·FAQ·FAQPage JSON-LD
 - robots.txt·sitemap.xml 정합성, 404 페이지(noindex·메뉴), 조선 타짜 페이지 메뉴·태그 짝
 
-정책자금 계산 로직·UI 전체 검증은 `projects/ai-income/.src/test_pfs.py`(84건),
+정책자금 계산 로직·UI 전체 검증은 `projects/ai-income/.src/test_pfs.py`(130건 — 2026 계산기 84건 + 2027 판별기 46건),
 태양광 계산기는 `projects/ai-income/tests/solar_*_test.py`가 원본 파일을 대상으로 검사한다.
 
 ## 구성
