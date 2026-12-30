@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>kr-biz-tools — 소상공인·소규모 사업자 무료 계산기 (태양광 수익·정책자금 상환)</title>
-<meta name="description" content="공개된 정부·공공기관 자료로 만든 무료 계산기 모음. 소규모 태양광 현물·전환입찰 수익 계산기와 소상공인 정책자금 자가진단·대출 상환 시뮬레이터를 로그인 없이 바로 씁니다.">
+<title>kr-biz-tools — 소상공인·소규모 사업자 무료 계산기 (태양광 수익·정책자금·2027 전세대출)</title>
+<meta name="description" content="공개된 정부·공공기관 자료로 만든 무료 계산기 모음. 소규모 태양광 수익 계산기, 소상공인 정책자금 자가진단·대출 상환 시뮬레이터, 2027 전세대출 규제 자가체크를 로그인 없이 바로 씁니다.">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0d1f36">
 <link rel="canonical" href="https://kr-biz-tools.pages.dev/">
@@ -12,11 +12,11 @@
 <meta property="og:site_name" content="kr-biz-tools">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="kr-biz-tools — 공공데이터 무료 계산기">
-<meta property="og:description" content="소규모 태양광 수익 계산기와 소상공인 정책자금 자가진단·상환 시뮬레이터. 공개 자료 기준, 로그인 없이 브라우저에서만 계산합니다.">
+<meta property="og:description" content="소규모 태양광 수익 계산기, 소상공인 정책자금 자가진단·상환 시뮬레이터, 2027 전세대출 규제 자가체크. 공개 자료 기준, 로그인 없이 브라우저에서만 계산합니다.">
 <meta property="og:url" content="https://kr-biz-tools.pages.dev/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="kr-biz-tools — 공공데이터 무료 계산기">
-<meta name="twitter:description" content="소규모 태양광 수익 계산기와 소상공인 정책자금 자가진단·상환 시뮬레이터.">
+<meta name="twitter:description" content="태양광 수익 계산기, 소상공인 정책자금 자가진단·상환 시뮬레이터, 2027 전세대출 규제 자가체크.">
 <style>
 :root{
   --ink:#101c2e; --ink2:#33425a; --muted:#64748b; --line:#e3e8f0;
@@ -60,27 +60,30 @@ main{padding:34px 0 8px}
 .sec-head{margin:0 0 16px}
 .sec-head h2{font-size:21px}
 .sec-head p{color:var(--muted);font-size:14px;margin-top:4px}
-.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-@media(max-width:820px){.tools{grid-template-columns:1fr}}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
 .tool{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 22px 20px;text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .15s ease}
 .tool:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(16,28,46,.06),0 14px 34px rgba(16,28,46,.10)}
 .tool .ico{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
 .tool.solar .ico{background:var(--amber-soft);border:1px solid #f6dfb4}
 .tool.fund .ico{background:var(--blue-soft);border:1px solid #d8e1fb}
+.tool.jeonse .ico{background:var(--teal-soft);border:1px solid #b7e4dc}
 .tool h3{font-size:18px}
 .tool .for{font-size:12.5px;font-weight:800;letter-spacing:.02em;margin-bottom:8px}
 .tool.solar .for{color:var(--amber-2)}
 .tool.fund .for{color:#1e40af}
+.tool.jeonse .for{color:var(--teal)}
 .tool p.desc{font-size:14px;color:var(--ink2);margin-bottom:14px}
 .tool ul{margin:0 0 18px;padding:0 0 0 2px;list-style:none;font-size:13.5px;color:var(--ink2)}
 .tool ul li{position:relative;padding-left:16px;margin-bottom:6px}
 .tool ul li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#c3cddb}
 .tool.solar ul li::before{background:var(--amber)}
 .tool.fund ul li::before{background:var(--blue)}
+.tool.jeonse ul li::before{background:var(--teal)}
 .tool .cta{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px}
 .tool .cta::after{content:"→"}
 .tool.solar .cta{color:var(--amber-2)}
 .tool.fund .cta{color:#1e40af}
+.tool.jeonse .cta{color:var(--teal)}
 
 /* guide + sources */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-top:20px}
@@ -120,6 +123,7 @@ footer a{color:#9fc2ea}
       <li><a href="/" aria-current="page">홈</a></li>
       <li><a href="/solar/">태양광 수익 계산기</a></li>
       <li><a href="/policy-fund/">소상공인 정책자금</a></li>
+      <li><a href="/jeonse-2027/">2027 전세대출 체크</a></li>
       <li><a href="/guides/">가이드</a></li>
       <li><a href="/about">소개</a></li>
       <li><a href="/privacy">개인정보처리방침</a></li>
@@ -134,7 +138,7 @@ footer a{color:#9fc2ea}
     <h1>사업 판단은 <em>숫자로 먼저</em> 확인하세요</h1>
     <p class="lead">
       공개된 정부·공공기관 자료를 그대로 옮겨 만든 계산기 모음입니다.
-      소규모 태양광 설비의 수익 구조와 소상공인 정책자금의 상환 부담을,
+      소규모 태양광 설비의 수익 구조, 소상공인 정책자금의 상환 부담, 2027년 전세대출 규제 해당 여부를
       내 조건을 넣어 한 화면에서 확인할 수 있습니다.
     </p>
     <ul class="badges">
@@ -148,7 +152,7 @@ footer a{color:#9fc2ea}
 <main class="wrap">
 
   <div class="sec-head">
-    <h2>무료 계산기 2종</h2>
+    <h2>무료 계산기 3종</h2>
     <p>지금 열려 있는 계산기입니다. 각 페이지에서 입력값을 바꾸면 결과가 바로 다시 계산됩니다.</p>
   </div>
 
@@ -178,6 +182,19 @@ footer a{color:#9fc2ea}
       </ul>
       <span class="cta">계산기 열기</span>
     </a>
+
+    <a class="tool jeonse" href="/jeonse-2027/">
+      <div class="ico" aria-hidden="true">🏠</div>
+      <p class="for">2027 전세대출 · 1주택자·세입자</p>
+      <h3>2027 전세대출 규제 자가체크</h3>
+      <p class="desc">비거주 1주택자 전세대출 제한, 1주택자 보증비율 축소(수도권·규제 70%, 그 외 80%), DSR 소득산정 변경을 내 조건으로 확인합니다.</p>
+      <ul>
+        <li>비거주 1주택자 제한 3요건·예외 사유 5가지</li>
+        <li>보증비율 기준 보증 가능 금액·현행 대비 증감 계산</li>
+        <li>DSR 소득산정(소득상승률 20%·30% 초과 시 2·3개년 평균)</li>
+      </ul>
+      <span class="cta">자가체크 열기</span>
+    </a>
   </div>
 
   <section class="card" aria-labelledby="guide-h">
@@ -192,7 +209,7 @@ footer a{color:#9fc2ea}
   <section class="card" aria-labelledby="how-h">
     <h2 id="how-h">이렇게 쓰면 됩니다</h2>
     <ol class="steps">
-      <li><b>계산기를 고릅니다</b>태양광 설비가 있으면 수익 계산기, 사업자 대출을 검토 중이면 정책자금 시뮬레이터입니다.</li>
+      <li><b>계산기를 고릅니다</b>태양광 설비가 있으면 수익 계산기, 사업자 대출을 검토 중이면 정책자금 시뮬레이터, 전세대출 규제가 궁금하면 2027 전세대출 자가체크입니다.</li>
       <li><b>내 조건을 넣습니다</b>기본값은 공개 자료의 최근 수치입니다. 계약서·고지서에 있는 내 값으로 바꾸세요.</li>
       <li><b>숫자로 비교합니다</b>결과는 브라우저 안에서만 계산·표시되며 어디에도 전송·저장되지 않습니다.</li>
     </ol>
@@ -212,8 +229,13 @@ footer a{color:#9fc2ea}
         </tr>
         <tr>
           <td><a href="/policy-fund/">정책자금 시뮬레이터</a></td>
-          <td>2026-11-15</td>
-          <td>중소벤처기업부 공고 제2026-576호(2026-10-01, 5차 변경), 소상공인시장진흥공단 2026년 4분기 금리표(기준금리 연 4.12%), 신용보증기금·기술보증기금 보증 조건</td>
+          <td>2027 판별기 2026-12-31<br>2026 기준표 2026-11-15</td>
+          <td>중소벤처기업부 공고 제2026-686호(2026-12-22, 중진공), 중소벤처기업부 공고 제2026-705호(2026-12-29, 소진공) 및 보도자료, 소상공인시장진흥공단 2026년 4분기 금리표(기준금리 연 4.12%), 신용보증기금·기술보증기금 보증 조건</td>
+        </tr>
+        <tr>
+          <td><a href="/jeonse-2027/">2027 전세대출 자가체크</a></td>
+          <td>2026-12-31</td>
+          <td>금융위원회 「부동산 시장 안정을 위한 금융 종합대책」(2026-08-13) 및 카드뉴스(2026-08-14·2026-08-20) — 비거주 1주택자 전세대출 제한, 1주택자 보증비율 축소, DSR 소득산정 기준</td>
         </tr>
       </tbody>
     </table>
@@ -244,11 +266,12 @@ footer a{color:#9fc2ea}
       <a href="/">홈</a>
       <a href="/solar/">태양광 수익 계산기</a>
       <a href="/policy-fund/">정책자금 시뮬레이터</a>
+      <a href="/jeonse-2027/">2027 전세대출 체크</a>
       <a href="/guides/">가이드</a>
       <a href="/about">소개</a>
       <a href="/privacy">개인정보처리방침</a>
       <a href="/terms">이용약관</a>
-      <span>최종 갱신 2026-12-19</span>
+      <span>최종 갱신 2026-12-31</span>
     </div>
   </div>
 </footer>
@@ -280,7 +303,17 @@ footer a{color:#9fc2ea}
       "operatingSystem": "All",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "description": "2027년 중진공 vs 소진공 이차보전 판별기와 2026년 공개 공고 기준 소상공인 정책자금 자가진단·대출 상환 시뮬레이터."
+      "description": "2027년 중진공 vs 소진공 정책자금 판별기와 2026년 공개 공고 기준 소상공인 정책자금 자가진단·대출 상환 시뮬레이터."
+    },
+    {
+      "@type": "WebApplication",
+      "name": "2027 전세대출 규제 자가체크",
+      "url": "https://kr-biz-tools.pages.dev/jeonse-2027/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "비거주 1주택자 전세대출 제한, 1주택자 보증비율 축소, DSR 소득산정 변경을 확인하는 참고용 자가체크 도구."
     }
   ]
 }

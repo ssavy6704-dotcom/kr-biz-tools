@@ -28,6 +28,7 @@ PAGES = {
     "/": "index.html",
     "/solar/": "solar/index.html",
     "/policy-fund/": "policy-fund/index.html",
+    "/jeonse-2027/": "jeonse-2027/index.html",
     "/guides/": "guides/index.html",
     "/guides/solar-bidding-guide": "guides/solar-bidding-guide.html",
     "/guides/policy-fund-guide": "guides/policy-fund-guide.html",
@@ -41,6 +42,7 @@ CURRENT = {
     "/": "/",
     "/solar/": "/solar/",
     "/policy-fund/": "/policy-fund/",
+    "/jeonse-2027/": "/jeonse-2027/",
     "/guides/": "/guides/",
     "/guides/solar-bidding-guide": "/guides/",
     "/guides/policy-fund-guide": "/guides/",
@@ -49,7 +51,7 @@ CURRENT = {
     "/terms": "/terms",
 }
 
-REQUIRED_NAV = ["/", "/solar/", "/policy-fund/", "/guides/", "/about", "/privacy", "/terms"]
+REQUIRED_NAV = ["/", "/solar/", "/policy-fund/", "/jeonse-2027/", "/guides/", "/about", "/privacy", "/terms"]
 
 fails = []
 checks = 0
@@ -331,15 +333,22 @@ for needle, label in [
     ("3,810억 원", "긴급경영안정·공급망지원자금 3,810억 원"),
     ("60억 원 이내", "기업당 60억 원 한도"),
     ("4조 5,500억 원", "소진공 2027 4조 5,500억 원"),
-    ("200억 원", "소상공인 이차보전 예산 200억 원"),
-    ("1,681억", "지역신보 재보증 1,681억"),
-    ("3,429억", "지역신보 재보증 3,429억"),
-    ("2027-01-04", "서울·지방 접수 개시 1/4"),
+    ("중소벤처기업부 공고 제2026-705호", "중기부 공고 제2026-705호"),
+    ("12조 1,000억 원", "지역신보 신규 보증 12조 1,000억 원"),
+    ("16조 6,500억 원", "소진공+지역신보 16조 6,500억 원"),
+    ("이차보전 2조 원", "소상공인 이차보전 2조 원"),
+    ("2027-01-04", "서울·지방·소진공 대리대출 접수 개시 1/4"),
     ("2027-01-05", "서울·지방 접수 1/5"),
     ("2027-01-06", "경기·인천 접수 개시 1/6"),
     ("2027-01-07", "경기·인천 접수 1/7"),
-    ("2026-12-27", "2027 판별기 기준일"),
-    ("세부 융자사업 공고 전", "소진공 세부 공고 전 표시"),
+    ("2027-01-11", "소진공 직접대출 접수 1/11"),
+    ("2027-01-26", "성장촉진자금 접수 1/26"),
+    ("2026-12-31", "2027 판별기 기준일"),
+    ("2027년 공고 확정", "소진공 공고 확정 표시"),
+    ("신용취약소상공인자금", "신용취약소상공인자금 표"),
+    ("신용관리교육", "신용취약 사전 교육 요건"),
+    ("연 4.5% 고정", "대환대출 연 4.5% 고정"),
+    ("소상공인지식배움터", "소상공인지식배움터 안내"),
     ("10명 미만", "소상공인 10명 미만 기준 안내"),
     ("5명 미만", "소상공인 5명 미만 기준 안내"),
     ("은행 여신심사", "은행 여신심사 체크"),
@@ -378,7 +387,47 @@ for eid in ["cap", "hours", "smp", "rec"]:
 ok("현물시장" in so and "전환입찰" in so, "태양광 핵심 문구")
 
 hub = HTMLS.get("/", "")
-ok('href="/solar/"' in hub and 'href="/policy-fund/"' in hub, "허브 계산기 링크 2개")
+ok('href="/solar/"' in hub and 'href="/policy-fund/"' in hub and 'href="/jeonse-2027/"' in hub, "허브 계산기 링크 3개")
+
+print("\n== F-3. 2027 전세대출 규제 자가체크 ==")
+js = HTMLS.get("/jeonse-2027/", "")
+for needle, label in [
+    ("2027 전세대출", "제목"),
+    ("2027-01-01", "시행일 2027-01-01"),
+    ("2026-08-13", "금융위 종합대책 발표일"),
+    ("비거주 1주택자", "비거주 1주택자 제한"),
+    ("직계존비속", "직계존비속 제외"),
+    ("70%", "1주택자 보증비율 70%"),
+    ("80%", "1주택자 보증비율 80%" ),
+    ("소득상승률", "DSR 소득상승률"),
+    ("최근 2개년 평균", "소득상승률 20% 초과 2개년 평균"),
+    ("최근 3개년 평균", "소득상승률 30% 초과 3개년 평균"),
+    ("법률·금융 자문이 아닙니다", "YMYL 면책 문구"),
+    ("최종 심사 결과", "최종 심사 기준 안내"),
+    ("여신심사위원회", "여신심사위원회 예외 사유"),
+    ("전세보증금 3억 원", "보증금 3억 원 예시"),
+    ("2억 1,000만 원", "3억 원 × 70% = 2억 1,000만 원 예시"),
+    ("5,500만 원", "DSR 3개년 평균 5,500만 원 예시"),
+    ("https://www.korea.kr/multi/visualNewsView.do?newsId=148970085", "정책브리핑 카드뉴스 링크"),
+    ("https://www.fsc.go.kr/no010101/87517", "금융위 보도자료 링크"),
+    ("https://fsc.go.kr/no040101?cnId=3387", "금융위 카드뉴스 링크"),
+]:
+    ok(needle in js, f"전세대출: {label}")
+for eid in ["j-house", "j-own-type", "j-own-region", "j-rent", "j-rentee", "j-lived", "j-rent-region", "j-exception", "j-deposit", "j-income1", "j-income2", "j-income3", "jResult"]:
+    ok(f'id="{eid}"' in js, f"전세대출 #{eid}")
+ok(js.count('<details class="faq"') == 6, "전세대출 FAQ 6문항", js.count('<details class="faq"'))
+ljs = re.findall(r'<script type="application/ld\+json">(.*?)</script>', js, re.S)
+jlp = []
+for blk in ljs:
+    try:
+        jlp.append(_json.loads(blk))
+    except ValueError:
+        pass
+ok(len(jlp) == 2, "전세대출 JSON-LD 2블록", len(jlp))
+ok(any(x.get("@type") == "WebApplication" for x in jlp), "전세대출 WebApplication JSON-LD")
+jf = [x for x in jlp if x.get("@type") == "FAQPage"]
+ok(jf and len(jf[0].get("mainEntity", [])) == 6, "전세대출 FAQPage Question 6개")
+ok("window.__JEONSE__" in js and "evalDsr" in js, "전세대출 자가체크 스크립트")
 ok('href="/guides/solar-bidding-guide"' in hub and 'href="/guides/policy-fund-guide"' in hub, "허브 가이드 링크 2개")
 
 print("\n== G. robots.txt · sitemap.xml ==")
@@ -430,6 +479,10 @@ try:
     ok(ctx.eval("typeof PFS.judgePF27") == "function", "2027 판별 함수 로드")
     ok(ctx.eval("PFS.PF27.kosmes.totalEok") == 52506, "2027 중진공 5조 2,506억")
     ok(ctx.eval("PFS.PF27.semas.totalEok") == 45500, "2027 소진공 4조 5,500억")
+    ok(ctx.eval("PFS.PF27.semas.totalNewEok") == 166500, "소진공+지역신보 16조 6,500억")
+    ok(ctx.eval("PFS.PF27.semas.interestEok") == 20000, "소상공인 이차보전 2조 원")
+    ok(ctx.eval("PFS.PF27.semas.schedule.direct") == "2027-01-11" and ctx.eval("PFS.PF27.semas.schedule.growth") == "2027-01-26", "소진공 직접 1/11·성장촉진 1/26")
+    ok(ctx.eval("PFS.PF27.asOf") == "2026-12-31", "PF27 기준일 2026-12-31")
     ok("2027-01-04" in ctx.eval("PFS.judgePF27({employees:2,industry:'기타',region:'서울',bank:'가능',guarantee:'없음'}).schedule.dates"), "서울 1/4 접수 일정")
     ok("2027-01-06" in ctx.eval("PFS.judgePF27({employees:2,industry:'기타',region:'경기인천',bank:'가능',guarantee:'없음'}).schedule.dates"), "경기·인천 1/6 접수 일정")
     ok(ctx.eval("PFS.judgePF27({employees:2,industry:'기타',region:'서울',bank:'어려움',guarantee:'모름'}).routes[0].title") .find("직접대출") >= 0, "은행 심사 어려움 → 직접대출 1순위")
