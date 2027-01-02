@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1/15 마감 태양광 2차 경쟁입찰 vs 현물, 시나리오 3건 | kr-biz-tools</title>
+<meta name="description" content="2027-01-15(금) 18:00 마감 2026년 제2차 태양광 고정가격계약 경쟁입찰과 현물시장을 100kW 설비로 비교한 시나리오 3건. 준공연도별 상한가, 현물 203.8원/kWh, 전환입찰 리스크를 공개 자료로 계산했습니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0d1f36">
+<link rel="canonical" href="https://kr-biz-tools.pages.dev/guides/solar-2026-2nd-scenarios">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kr-biz-tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="1/15 마감 태양광 2차 경쟁입찰 vs 현물, 시나리오 3건 | kr-biz-tools">
+<meta property="og:description" content="2027-01-15(금) 18:00 마감 2026년 제2차 태양광 고정가격계약 경쟁입찰과 현물시장을 100kW 설비로 비교한 시나리오 3건. 준공연도별 상한가, 현물 203.8원/kWh, 전환입찰 리스크를 공개 자료로 계산했습니다.">
+<meta property="og:url" content="https://kr-biz-tools.pages.dev/guides/solar-2026-2nd-scenarios">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="1/15 마감 태양광 2차 경쟁입찰 vs 현물, 시나리오 3건 | kr-biz-tools">
+<meta name="twitter:description" content="2027-01-15(금) 18:00 마감 2026년 제2차 태양광 고정가격계약 경쟁입찰과 현물시장을 100kW 설비로 비교한 시나리오 3건. 준공연도별 상한가, 현물 203.8원/kWh, 전환입찰 리스크를 공개 자료로 계산했습니다.">
+<style>
+:root{
+  --ink:#101c2e; --ink2:#33425a; --muted:#64748b; --line:#e3e8f0;
+  --bg:#f4f6fa; --card:#fff; --navy:#0d1f36; --blue:#1d4ed8; --blue-soft:#eef2ff;
+  --amber:#f59e0b; --amber-2:#b45309; --amber-soft:#fff7ea;
+  --teal:#0f766e; --teal-soft:#eefaf7; --radius:16px;
+  --shadow:0 1px 2px rgba(16,28,46,.05), 0 8px 24px rgba(16,28,46,.06);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.7;letter-spacing:-.01em;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.35;letter-spacing:-.025em}
+p{margin:0}
+a{color:var(--blue)}
+.wrap{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+
+/* 사이트 공통 상단 메뉴 */
+.sitenav{background:var(--navy);border-bottom:1px solid rgba(255,255,255,.10);position:relative;z-index:30}
+.sitenav .sn-in{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;padding:9px 18px}
+.sitenav .sn-brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;color:#fff;font-weight:800;font-size:15px}
+.sitenav .sn-brand small{font-size:11.5px;font-weight:600;color:#93aac8}
+.sitenav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+.sitenav ul a{display:inline-block;padding:6px 11px;border-radius:999px;font-size:13px;font-weight:700;color:#c8d8ec;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.sitenav ul a:hover{background:rgba(255,255,255,.09);color:#fff}
+.sitenav ul a[aria-current="page"]{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.26);color:#fff}
+@media(max-width:640px){.sitenav .sn-brand small{display:none}.sitenav ul a{padding:5px 9px;font-size:12.5px}}
+
+/* 문서 머리말 */
+.pagehead{background:linear-gradient(160deg,#0d1f36 0%,#17395f 62%,#1c4a7d 100%);color:#fff;padding:34px 0 30px}
+.pagehead .kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9db9dc;font-weight:800}
+.pagehead h1{font-size:28px;font-weight:800;margin:8px 0 10px;max-width:820px}
+.pagehead .sub{max-width:780px;color:#d3e1f2;font-size:14.5px}
+.pagehead .updated{margin-top:12px;font-size:12.5px;color:#b9cde6;font-weight:700}
+
+main{padding:26px 0 8px}
+.doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 28px 22px;max-width:880px;margin:0 auto}
+.doc.wide{max-width:1040px}
+.doc h2{font-size:19px;margin:26px 0 8px;scroll-margin-top:14px}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:15.5px;margin:16px 0 6px;color:var(--ink)}
+.doc p{font-size:14.5px;color:var(--ink2);margin:0 0 10px}
+.doc ul,.doc ol{margin:0 0 12px;padding-left:20px;font-size:14.5px;color:var(--ink2)}
+.doc li{margin-bottom:5px}
+.doc b{color:var(--ink)}
+.doc .lead{font-size:15.5px;color:var(--ink2);margin-bottom:14px}
+.callout{background:var(--amber-soft);border:1px solid #f6dfb4;border-radius:12px;padding:14px 16px;font-size:13.8px;color:#5b3a07;margin:0 0 16px;line-height:1.65}
+.callout b{color:var(--amber-2)}
+.callout.blue{background:var(--blue-soft);border-color:#d8e1fb;color:#1e3a8a}
+.callout.blue b{color:#1e40af}
+.callout ul{margin:6px 0 0;padding-left:18px;font-size:13.6px}
+.toc{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 10px;font-size:13.5px}
+.toc b{display:block;margin-bottom:6px}
+.toc ol{margin:0;padding-left:20px;font-size:13.5px}
+.toc li{margin-bottom:2px}
+.toc a{text-decoration:none}
+.toc a:hover{text-decoration:underline}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:6px 0 14px}
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;min-width:560px}
+table.tbl caption{caption-side:top;text-align:left;font-size:12.5px;color:var(--muted);padding-bottom:6px}
+table.tbl th,table.tbl td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top;word-break:keep-all}
+table.tbl th{background:#f8fafc;color:var(--ink);font-weight:800;white-space:nowrap}
+table.tbl thead th{font-size:12.5px}
+table.tbl td:first-child{font-weight:700;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chips a{display:inline-block;padding:8px 13px;border-radius:999px;background:var(--blue-soft);border:1px solid #d8e1fb;font-size:13px;font-weight:800;text-decoration:none;color:#1e40af}
+.chips a:hover{background:#e0e8fd}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 6px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.gcard{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;text-decoration:none;color:inherit;box-shadow:var(--shadow)}
+.gcard:hover{border-color:#c7d5ee}
+.gcard .for{font-size:12px;font-weight:800;color:var(--amber-2);letter-spacing:.02em}
+.gcard .for.blue{color:#1e40af}
+.gcard h3{font-size:16.5px;color:var(--ink)}
+.gcard p{font-size:13.5px;color:var(--ink2);margin:0}
+.gcard .cta{font-weight:800;font-size:13.5px;color:var(--blue);margin-top:auto}
+.faq details{border:1px solid var(--line);border-radius:12px;background:#f8fafc;padding:0 14px;margin-bottom:8px}
+.faq details summary{cursor:pointer;font-weight:800;font-size:14px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;gap:10px;color:var(--ink)}
+.faq details summary::-webkit-details-marker{display:none}
+.faq details summary::after{content:"+";font-weight:800;color:var(--blue);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details .a{padding:0 0 12px;font-size:14px;color:var(--ink2)}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:6px 0 14px;padding:0;list-style:none;counter-reset:s}
+@media(max-width:760px){.steps3{grid-template-columns:1fr}}
+.steps3 li{counter-increment:s;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;font-size:13.5px;color:var(--ink2);margin:0}
+.steps3 li::before{content:counter(s);display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-bottom:8px}
+.steps3 li b{display:block;color:var(--ink);font-size:14px;margin-bottom:2px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px}
+footer{background:var(--navy);color:#c3d3e6;padding:26px 0 34px;margin-top:30px;font-size:12.5px}
+footer .disc{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:13px 15px;color:#fff;font-size:13px}
+footer .disc b{color:#ffe08a}
+footer .links{margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px}
+footer a{color:#9fc2ea}
+@media(max-width:640px){.pagehead h1{font-size:23px}.doc{padding:20px 16px 16px}.doc p,.doc ul,.doc ol{font-size:14px}}
+@media print{.sitenav,.pagehead{background:#fff;color:#000}.pagehead .kick,.pagehead .sub,.pagehead .updated{color:#000}footer{background:#fff;color:#000}footer .disc{background:#fff;color:#000;border-color:#ccc}footer a{color:#000}}
+</style>
+</head>
+<body>
+
+<nav class="sitenav" aria-label="kr-biz-tools 사이트 메뉴">
+  <div class="wrap sn-in">
+    <a class="sn-brand" href="/">kr-biz-tools <small>공공데이터 무료 계산기</small></a>
+    <ul>
+      <li><a href="/">홈</a></li>
+      <li><a href="/solar/">태양광 수익 계산기</a></li>
+      <li><a href="/policy-fund/">소상공인 정책자금</a></li>
+      <li><a href="/jeonse-2027/">2027 전세대출 체크</a></li>
+      <li><a href="/guides/" aria-current="page">가이드</a></li>
+      <li><a href="/about">소개</a></li>
+      <li><a href="/privacy">개인정보처리방침</a></li>
+      <li><a href="/terms">이용약관</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="pagehead">
+  <div class="wrap">
+    <p class="kick">GUIDE 04 · 태양광</p>
+    <h1>1/15(금) 18:00 마감 전,<br>태양광 현물 vs 2차 경쟁입찰 시나리오 예시 3건</h1>
+    <p class="sub">2026년 제2차 태양광 고정가격계약 경쟁입찰(공고 제2026-40호)과 현물시장 판매를 100kW 설비 기준 세 가지 시나리오로 계산해 비교했습니다.</p>
+    <p class="updated">작성 2027년 1월 2일 · 공고 제2026-40호, 2026-12-31 시세 기준</p>
+  </div>
+</header>
+
+<main class="wrap">
+<article class="doc">
+<div class="callout">
+  <b>핵심 요약.</b>
+  <ul>
+    <li>2026년 제2차 태양광 고정가격계약 경쟁입찰(재생에너지센터 공고 제2026-40호)은 <b>2026-12-09 09:00 ~ 2027-01-15(금) 18:00</b> 온라인 접수이며, 현행 RPS 체제의 마지막 태양광 입찰입니다.</li>
+    <li>공고물량 상한이 없고(경쟁률 1.1:1 선정), 제출서류는 21종→5종으로 줄었습니다. 기존 가동설비는 <b>입찰가격 100점</b>, 계약기간은 <b>20년 − 기존 운영기간</b>입니다.</li>
+    <li>육지 상한가(SMP+1REC)는 준공연도별로 2021~2026년 <b>146.915원/kWh</b>, 2020년 155.219원, 2019년 <b>162.504원</b>, 2017년 이전 172.197원입니다.</li>
+    <li>최근 현물 환산 단가는 SMP 140.63원/kWh(2026-12-31) + REC 63,166원/REC(2026-12-24)로 <b>약 203.8원/kWh</b>. 다만 12/31 REC는 55,840원까지 내려 환산 약 198.7원/kWh입니다.</li>
+  </ul>
+</div>
+
+<div class="chips">
+  <a href="/solar/">☀️ 수익 계산기로 내 조건 계산하기</a>
+  <a href="/guides/solar-bidding-guide">태양광 현물 vs 고정가격 비교 가이드</a>
+  <a href="/guides/policy-fund-2027-checklist">소상공인 정책자금 체크리스트</a>
+</div>
+
+<h2>1. 2차 입찰 공고에서 달라진 것</h2>
+<p>이번 공고는 기존 가동 설비도 준공연도에 맞는 상한가로 입찰할 수 있고, 신규 설비는 1차 입찰 평균 낙찰가를 반영한 146.915원/kWh가 상한입니다. 탄소검증모듈 우대가격은 신규 설비 시장에만 적용되고 2027년 전환입찰에는 적용되지 않습니다.</p>
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 1. 2026년 제2차 태양광 고정가격계약 경쟁입찰 공고 핵심(공고 제2026-40호)</caption>
+  <thead><tr><th scope="col">항목</th><th scope="col">내용</th></tr></thead>
+  <tbody>
+    <tr><td>접수</td><td>2026-12-09 09:00 ~ 2027-01-15(금) 18:00, 온라인(rps.energy.or.kr)만 접수</td></tr>
+    <tr><td>물량</td><td>공고물량 상한 없음. 경쟁률 1.1:1이 되도록 선정</td></tr>
+    <tr><td>제출서류</td><td>21종 → 5종으로 간소화</td></tr>
+    <tr><td>평가</td><td>기존 가동설비 시장은 입찰가격 100점(신규 시장은 가격 70점 + 탄소 30점)</td></tr>
+    <tr><td>계약기간</td><td>신규 20년, 기존 가동설비는 20년 − 기존 운영기간</td></tr>
+    <tr><td>우대가격</td><td>탄소검증모듈 1등급 +16원/kWh, 2등급 +7원/kWh(신규 시장만)</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>2. 준공연도별 육지 상한가격</h2>
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 2. 준공연도별 육지 상한가(SMP+1REC)와 100kW 설비 연 수익(일 3.6시간 기준)</caption>
+  <thead><tr><th scope="col">준공연도</th><th scope="col">육지 상한가(원/kWh)</th><th scope="col">100kW 연 수익</th></tr></thead>
+  <tbody>
+    <tr><td>2017년 이전</td><td>172.197</td><td>22,626,686원</td></tr>
+    <tr><td>2018년</td><td>167.931</td><td>22,066,133원</td></tr>
+    <tr><td>2019년</td><td>162.504</td><td>21,353,026원</td></tr>
+    <tr><td>2020년</td><td>155.219</td><td>20,395,777원</td></tr>
+    <tr><td>2021~2026년</td><td>146.915</td><td>19,304,631원</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="note">준공연도는 설비확인서의 최초 REC 발급개시일 기준이고, 상한가는 SMP+1REC 가격입니다. 제주는 별도 상한가가 적용됩니다.</p>
+
+<h2>3. 시나리오 공통 가정</h2>
+<p>100kW 1기, 일평균 발전시간 3.6시간, 연 365일로 계산해 연간 발전량은 131,400kWh, REC 가중치 1.0이면 연 131.4 REC입니다. 유지관리비·계통 비용·세금은 빼고 비교했으며, 실제 값은 설비와 부지에 따라 달라집니다.</p>
+
+<h2>4. 시나리오 1 — 보수형: 현물가가 내려갈 때</h2>
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 3. 현물 하락 가정별 환산 단가와 100kW 연 수익</caption>
+  <thead><tr><th scope="col">구분</th><th scope="col">SMP</th><th scope="col">REC</th><th scope="col">환산 단가</th><th scope="col">연 수익</th><th scope="col">현물이 유리한 준공연도</th></tr></thead>
+  <tbody>
+    <tr><td>A 완만한 하락</td><td>110원</td><td>55,000원</td><td>165.0원/kWh</td><td>21,681,000원</td><td>2019·2020·2021~2026년</td></tr>
+    <tr><td>B 중간 하락</td><td>100원</td><td>50,000원</td><td>150.0원/kWh</td><td>19,710,000원</td><td>2021~2026년</td></tr>
+    <tr><td>C 큰 하락</td><td>90원</td><td>45,000원</td><td>135.0원/kWh</td><td>17,739,000원</td><td>없음(전 준공연도 고정 우위)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>REC가 5만원대로 내려가고 SMP도 100원이면 환산 단가는 150.0원/kWh입니다. 이때 2021~2026년 준공 설비는 고정계약(146.915원)보다 3.1원 높아 현물이 근소하게 유리하지만, 2019년(162.504원)·2020년(155.219원) 준공 설비는 고정계약이 유리합니다. SMP 100원 기준으로 현물과 상한가가 같아지는 REC는 2021~2026년 준공 46,915원, 2019년 준공 62,504원입니다.</p>
+
+<h2>5. 시나리오 2 — 기준형: 최근 수준이 유지될 때</h2>
+<p>SMP 140.63원/kWh에 REC 63,166원/REC를 더하면 가중치 1.0 기준 203.8원/kWh, 100kW 연 수익은 26,778,794원입니다. 준공연도별 고정계약과 비교하면 현물이 25~39% 높습니다.</p>
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 4. 현물 203.8원/kWh와 2019~2026년 준공 설비 상한가 비교</caption>
+  <thead><tr><th scope="col">준공연도</th><th scope="col">고정계약 단가</th><th scope="col">연 수익 차이(현물−고정)</th></tr></thead>
+  <tbody>
+    <tr><td>2019년</td><td>162.504원/kWh</td><td>+41.3원, 연 +5,425,769원(+25.4%)</td></tr>
+    <tr><td>2020년</td><td>155.219원/kWh</td><td>+48.6원, 연 +6,383,018원(+31.3%)</td></tr>
+    <tr><td>2021~2026년</td><td>146.915원/kWh</td><td>+56.9원, 연 +7,474,163원(+38.7%)</td></tr>
+  </tbody>
+</table>
+</div>
+<p>다만 이 계산은 12/24까지의 시세입니다. 12/31 REC 현물 평균은 55,840원(종가 56,100원)으로 12/24보다 11.6% 더 내렸고, 12/1 70,624원과 비교하면 한 달 새 20.9% 하락했습니다. 12/31 육지 SMP 가중평균 142.84원과 합쳐도 환산 약 198.7원/kWh로 준공연도별 상한가를 모두 웃돌지만, 하락 속도가 빨라 마감 전 시세로 다시 계산해야 합니다.</p>
+
+<h2>6. 시나리오 3 — 변동성 대비형: 2027년 제도 전환</h2>
+<p>2027-01-01 개정 재생에너지법(법률 제21943호)이 시행되면 RPS가 폐지되고 신규 사업자는 원칙적으로 REC를 발급받지 못합니다. 2026-12-31까지 REC를 발급받은 기존 설비는 최대 20년까지 발급·거래할 수 있지만, <b>REC 현물시장은 2029-12-31에 닫힙니다</b>. 2027~2029년 상반기 연 1회씩 총 3차례 전환입찰이 열리고, 계약기간은 20년에서 운영기간을 뺀 만큼이며 상한가는 연차별로 낮아지는 방향입니다(실제 하락률은 2027년 1분기 고시 예정).</p>
+<div class="tblwrap">
+<table class="tbl">
+  <caption>표 5. 전환 시점별 예시(2021년 준공·운영 6년차 가정, 상한가 연 3% 하락은 설명용 가정)</caption>
+  <thead><tr><th scope="col">전환 시점</th><th scope="col">상한가 가정</th><th scope="col">연 수익</th><th scope="col">잔여 계약</th><th scope="col">누적 수익</th></tr></thead>
+  <tbody>
+    <tr><td>2027년 1차</td><td>146.915원</td><td>19,304,631원</td><td>14년</td><td>270,264,834원</td></tr>
+    <tr><td>2028년 2차</td><td>142.508원</td><td>18,725,492원</td><td>13년</td><td>243,431,397원</td></tr>
+    <tr><td>2029년 3차</td><td>138.232원</td><td>18,163,727원</td><td>12년</td><td>217,964,728원</td></tr>
+  </tbody>
+</table>
+</div>
+<p>같은 설비가 2027년에 전환하면 2029년에 전환할 때보다 누적 52,300,106원을 더 받습니다. 늦게 참여할수록 상한가와 계약기간이 모두 줄기 때문입니다. 2029년 하반기까지 남은 설비는 직전 전환입찰 낙찰가를 고려한 무경쟁 매입 방안이 제시됐습니다. 참고로 현물 203.8원이 2029년까지 유지된다고 가정해도 3년 누적은 80,336,383원이고, 그 뒤에는 현물시장이 없습니다.</p>
+<div class="callout blue">
+  <b>정정 — 20kW 이상 원격 출력제어·모니터링.</b> 2027-01-01 시행이지만 적용 대상은 <b>2027-01-01 이후 한전 배전용전기설비 신규 이용신청(증설 등 변경 접수 포함)분</b>부터입니다. 이미 가동 중인 설비를 일괄 교체해야 하는 것은 아닙니다. 다만 주변압기 접속용량 상향분으로 연계하는 20kW 이상 태양광·풍력은 접수일과 무관하게 대상입니다(호남권 2026-11-01 시행).
+</div>
+
+<h2>7. 계산기와 공식 출처</h2>
+<p><a href="/solar/">태양광 수익 계산기</a>에 설비 용량, 발전시간, SMP, REC 단가, 가중치, 계약단가를 넣으면 시나리오를 내 조건으로 다시 계산할 수 있습니다. 입력값은 브라우저에서만 계산됩니다.</p>
+<ul>
+  <li><a href="https://www.knrec.or.kr/biz/pds/businoti/list.do" target="_blank" rel="noopener">한국에너지공단 재생에너지센터 사업공고</a> — 공고 제2026-40호 공고문·FAQ</li>
+  <li><a href="https://rps.energy.or.kr" target="_blank" rel="noopener">고정가격계약 경쟁입찰 시스템(rps.energy.or.kr)</a></li>
+  <li><a href="https://www.kpx.or.kr" target="_blank" rel="noopener">전력거래소(kpx.or.kr)</a> — 육지 SMP, REC 현물시세</li>
+  <li><a href="https://www.law.go.kr" target="_blank" rel="noopener">국가법령정보센터(law.go.kr)</a> — 재생에너지 개발·이용·보급 촉진법(법률 제21943호)</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+  <details>
+    <summary>2026년 2차 입찰은 어떤 설비가 참여할 수 있나요?</summary>
+    <div class="a">접수는 RPS 고정가격계약 경쟁입찰 시스템에서 온라인으로만 받고, 제출을 마친 참여서는 수정할 수 없습니다. 기존 가동설비는 준공연도별 상한가와 입찰가격 100점 평가가 적용되고 계약기간은 20년에서 기존 운영기간을 뺀 만큼입니다. 신청 자격과 제출서류 5종은 공고문과 FAQ 원문으로 확인하세요.</div>
+  </details>
+  <details>
+    <summary>준공연도별 상한가는 어떻게 정해지나요?</summary>
+    <div class="a">설비확인서의 최초 REC 발급개시일이 준공연도의 기준입니다. 오래 준공한 설비일수록 높아 2017년 이전은 172.197원/kWh, 2021~2026년은 146.915원/kWh이고, 제주는 별도 상한가가 적용됩니다. 상한가는 SMP+1REC 가격입니다.</div>
+  </details>
+  <details>
+    <summary>현물 환산이 203.8원이면 무조건 현물이 유리한가요?</summary>
+    <div class="a">단가만 보면 그렇지만 기간이 다릅니다. REC 현물시장은 2029-12-31에 닫히고, REC는 12/1 70,624원에서 12/24 63,166원, 12/31 55,840원으로 빠르게 내려왔습니다. 대출 상환이 빡빡해 DSCR이 1.2를 밑돈다면 변동 수입보다 고정계약이 안전합니다.</div>
+  </details>
+  <details>
+    <summary>2027년 1월 1일부터 20kW 이상 설비는 모두 원격 출력제어 장치를 달아야 하나요?</summary>
+    <div class="a">아닙니다. 2027-01-01 이후 한전에 배전용전기설비 신규 이용신청(증설 등 변경 접수 포함)을 하는 20kW 이상 설비부터 적용됩니다. 이미 가동 중인 설비에 소급 적용되지 않습니다. 다만 주변압기 접속용량 상향분으로 연계하는 20kW 이상 태양광·풍력은 접수일과 무관하게 대상입니다.</div>
+  </details>
+  <details>
+    <summary>2027년 전환입찰 상한가는 얼마인가요?</summary>
+    <div class="a">아직 확정되지 않았습니다. 전년도 입찰 상한가보다 일정 비율 낮춰 연차별로 차등하는 방향만 제시됐고, 실제 기준은 2027년 1분기 고시에 담길 예정입니다. 계약기간은 20년에서 운영기간을 뺀 값이고, 2029년 하반기 잔여 설비는 직전 낙찰가를 고려해 매입하는 방안이 제시됐습니다.</div>
+  </details>
+</div>
+
+<p class="note">작성 2027-01-02 · 근거: 한국에너지공단 재생에너지센터 공고 제2026-40호(2026-12-09), 전력거래소 육지 SMP(2026-12-31)·REC 현물시세(2026-12-24 평균 63,166원, 2026-12-31 평균 55,840원), 재생에너지법 부칙(법률 제21943호, 2026-09-15), 기후에너지환경부 2026-12-22 에너지위원회 결과 및 송·배전용전기설비 이용규정. 참고용 계산이며 투자 자문이 아닙니다.</p>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="disc">
+      <b>모든 계산기와 가이드는 공개 자료 기준 참고용이며, 실제 심사·계약 결과는 기관과 계약 조건에 따릅니다.</b><br>
+      이 사이트는 공개된 정부·공공기관 자료를 정리한 계산 도구 모음으로, 특정 금융상품이나 투자 상품의 중개·권유·자문이 아닙니다.
+      입력값은 브라우저에서만 계산되고 저장·전송되지 않습니다.
+    </div>
+    <div class="links">
+      <a href="/">홈</a>
+      <a href="/solar/">태양광 수익 계산기</a>
+      <a href="/policy-fund/">정책자금 시뮬레이터</a>
+      <a href="/jeonse-2027/">2027 전세대출 체크</a>
+      <a href="/guides/">가이드</a>
+      <a href="/about">소개</a>
+      <a href="/privacy">개인정보처리방침</a>
+      <a href="/terms">이용약관</a>
+      <span>최종 갱신 2027-01-02</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "2026년 2차 입찰은 어떤 설비가 참여할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "접수는 RPS 고정가격계약 경쟁입찰 시스템에서 온라인으로만 받고 제출을 마친 참여서는 수정할 수 없습니다. 기존 가동설비는 준공연도별 상한가와 입찰가격 100점 평가가 적용되고 계약기간은 20년에서 기존 운영기간을 뺀 만큼입니다. 신청 자격과 제출서류 5종은 공고문과 FAQ 원문으로 확인하세요."}},
+    {"@type": "Question", "name": "준공연도별 상한가는 어떻게 정해지나요?", "acceptedAnswer": {"@type": "Answer", "text": "설비확인서의 최초 REC 발급개시일이 준공연도의 기준입니다. 오래 준공한 설비일수록 높아 2017년 이전은 172.197원/kWh, 2021~2026년은 146.915원/kWh이고 제주는 별도 상한가가 적용됩니다. 상한가는 SMP+1REC 가격입니다."}},
+    {"@type": "Question", "name": "현물 환산이 203.8원이면 무조건 현물이 유리한가요?", "acceptedAnswer": {"@type": "Answer", "text": "단가만 보면 그렇지만 기간이 다릅니다. REC 현물시장은 2029-12-31에 닫히고 REC는 12/1 70,624원에서 12/24 63,166원, 12/31 55,840원으로 빠르게 내려왔습니다. 대출 상환이 빡빡해 DSCR이 1.2를 밑돈다면 변동 수입보다 고정계약이 안전합니다."}},
+    {"@type": "Question", "name": "2027년 1월 1일부터 20kW 이상 설비는 모두 원격 출력제어 장치를 달아야 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 2027-01-01 이후 한전에 배전용전기설비 신규 이용신청(증설 등 변경 접수 포함)을 하는 20kW 이상 설비부터 적용됩니다. 이미 가동 중인 설비에 소급 적용되지 않습니다. 다만 주변압기 접속용량 상향분으로 연계하는 20kW 이상 태양광·풍력은 접수일과 무관하게 대상입니다."}},
+    {"@type": "Question", "name": "2027년 전환입찰 상한가는 얼마인가요?", "acceptedAnswer": {"@type": "Answer", "text": "아직 확정되지 않았습니다. 전년도 입찰 상한가보다 일정 비율 낮춰 연차별로 차등하는 방향만 제시됐고 실제 기준은 2027년 1분기 고시에 담길 예정입니다. 계약기간은 20년에서 운영기간을 뺀 값이고 2029년 하반기 잔여 설비는 직전 낙찰가를 고려해 매입하는 방안이 제시됐습니다."}}
+  ]
+}
+</script>
+</body>
+</html>

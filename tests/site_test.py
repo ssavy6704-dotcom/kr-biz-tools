@@ -32,6 +32,8 @@ PAGES = {
     "/guides/": "guides/index.html",
     "/guides/solar-bidding-guide": "guides/solar-bidding-guide.html",
     "/guides/policy-fund-guide": "guides/policy-fund-guide.html",
+    "/guides/policy-fund-2027-checklist": "guides/policy-fund-2027-checklist.html",
+    "/guides/solar-2026-2nd-scenarios": "guides/solar-2026-2nd-scenarios.html",
     "/about": "about.html",
     "/privacy": "privacy.html",
     "/terms": "terms.html",
@@ -46,6 +48,8 @@ CURRENT = {
     "/guides/": "/guides/",
     "/guides/solar-bidding-guide": "/guides/",
     "/guides/policy-fund-guide": "/guides/",
+    "/guides/policy-fund-2027-checklist": "/guides/",
+    "/guides/solar-2026-2nd-scenarios": "/guides/",
     "/about": "/about",
     "/privacy": "/privacy",
     "/terms": "/terms",
@@ -290,16 +294,19 @@ for needle, label in [
 ]:
     ok(needle in ab, f"about: {label}")
 
-print("\n== E-4. 가이드 2편 ==")
-for path, link in [
-    ("/guides/solar-bidding-guide", "/solar/"),
-    ("/guides/policy-fund-guide", "/policy-fund/"),
-]:
+print("\n== E-4. 가이드 4편 ==")
+GUIDES = [
+    ("/guides/solar-bidding-guide", "/solar/", 1200, 2600),
+    ("/guides/policy-fund-guide", "/policy-fund/", 1200, 2600),
+    ("/guides/policy-fund-2027-checklist", "/policy-fund/", 1500, 5000),
+    ("/guides/solar-2026-2nd-scenarios", "/solar/", 1500, 5000),
+]
+for path, link, lo, hi in GUIDES:
     g = HTMLS.get(path, "")
     art = re.search(r"<article\b.*?</article>", g, re.S)
     txt = visible_text(art.group(0) if art else g)
     compact = re.sub(r"\s+", "", txt)
-    ok(1200 <= len(compact) <= 2600, f"{path} 본문 분량({len(compact)}자)", len(compact))
+    ok(lo <= len(compact) <= hi, f"{path} 본문 분량({len(compact)}자)", len(compact))
     ok(f'href="{link}"' in g, f"{path} 도구 링크 {link}")
     ok("<table" in g and "<caption" in g, f"{path} 표·표제 포함")
     ok(g.count('class="callout"') >= 1, f"{path} 핵심 요약 포함")
@@ -308,7 +315,62 @@ for path, link in [
     ok((meta(g, "name", "robots") or "").startswith("index"), f"{path} 색인 허용")
 
 gi = HTMLS.get("/guides/", "")
-ok("/guides/solar-bidding-guide" in gi and "/guides/policy-fund-guide" in gi, "가이드 허브 2편 링크")
+ok(all(p in gi for p, _, _, _ in GUIDES), "가이드 허브 4편 링크")
+
+print("\n== E-5. 추가 가이드 핵심 수치·요건 ==")
+pc = HTMLS.get("/guides/policy-fund-2027-checklist", "")
+for needle, label in [
+    ("2027-01-04(월) 10:00", "소진공 접수 개시 1/4 10:00"),
+    ("90일", "확인서 유효기간 90일"),
+    ("제3자", "제3자 부당개입"),
+    ("대출금 회수", "대출금 회수 제재"),
+    ("제2026-686호", "중진공 공고번호"),
+    ("1/4~5", "중진공 서울·지방 일정"),
+    ("1/6~7", "중진공 경기·인천 일정"),
+    ("성장성·잠재력 평가", "성장성·잠재력 평가 신설"),
+    ("Kofind", "Kofind 자동제출"),
+    ("1년", "허위 작성 1년 제한"),
+    ("3년", "제3자 부당개입 3년 제한"),
+    ("대출 중개·자문이 아닙니다", "면책 문구"),
+]:
+    ok(needle in pc, f"정책자금 체크리스트: {label}")
+chk = re.search(r"실수 방지 체크리스트 10항목.*?</ol>", pc, re.S)
+ok(chk is not None and chk.group(0).count("<li>") == 10, "정책자금 체크리스트 10항목",
+   chk.group(0).count("<li>") if chk else 0)
+ok(pc.count("<details>") == 5, "정책자금 체크리스트 FAQ 5개", pc.count("<details>"))
+ok('href="/guides/policy-fund-guide"' in pc and 'href="/guides/solar-2026-2nd-scenarios"' in pc,
+   "정책자금 체크리스트 상호 링크")
+
+sc = HTMLS.get("/guides/solar-2026-2nd-scenarios", "")
+for needle, label in [
+    ("2027-01-15(금) 18:00", "마감 1/15 18:00"),
+    ("제2026-40호", "공고번호 제2026-40호"),
+    ("1.1:1", "경쟁률 1.1:1"),
+    ("21종 → 5종", "제출서류 21종→5종"),
+    ("입찰가격 100점", "기존 설비 입찰가격 100점"),
+    ("20년 − 기존 운영기간", "계약기간 20년−기존 운영기간"),
+    ("146.915", "상한가 2021~2026"),
+    ("155.219", "상한가 2020"),
+    ("162.504", "상한가 2019"),
+    ("167.931", "상한가 2018"),
+    ("172.197", "상한가 2017 이전"),
+    ("140.63", "SMP 140.63"),
+    ("63,166", "REC 63,166"),
+    ("203.8", "현물 환산 203.8"),
+    ("55,840", "REC 12/31 55,840"),
+    ("198.7", "최신 환산 198.7"),
+    ("2029-12-31", "현물시장 종료"),
+    ("2027-01-01", "제도 시행일"),
+    ("20kW", "20kW 이상 원격 출력제어"),
+    ("신규 이용신청", "신규 이용신청분 한정"),
+    ("호남권", "주변압기 상향분 예외"),
+    ("투자 자문이 아닙니다", "면책 문구"),
+]:
+    ok(needle in sc, f"태양광 시나리오: {label}")
+ok(sc.count("<details>") == 5, "태양광 시나리오 FAQ 5개", sc.count("<details>"))
+ok(sc.count("<table") == 5, "태양광 시나리오 비교표 5개", sc.count("<table"))
+ok('href="/guides/solar-bidding-guide"' in sc and 'href="/guides/policy-fund-2027-checklist"' in sc,
+   "태양광 시나리오 상호 링크")
 
 print("\n== F. 계산기 구성 ==")
 pf = HTMLS.get("/policy-fund/", "")
@@ -428,7 +490,14 @@ ok(any(x.get("@type") == "WebApplication" for x in jlp), "전세대출 WebApplic
 jf = [x for x in jlp if x.get("@type") == "FAQPage"]
 ok(jf and len(jf[0].get("mainEntity", [])) == 6, "전세대출 FAQPage Question 6개")
 ok("window.__JEONSE__" in js and "evalDsr" in js, "전세대출 자가체크 스크립트")
-ok('href="/guides/solar-bidding-guide"' in hub and 'href="/guides/policy-fund-guide"' in hub, "허브 가이드 링크 2개")
+hub_g = HTMLS.get("/guides/solar-bidding-guide", "") + HTMLS.get("/guides/policy-fund-guide", "")
+ok(all(h in hub for h in ["/guides/solar-bidding-guide", "/guides/policy-fund-guide",
+                          "/guides/policy-fund-2027-checklist", "/guides/solar-2026-2nd-scenarios"]),
+   "허브 가이드 링크 4개")
+ok('href="/guides/policy-fund-2027-checklist"' in pf and 'href="/guides/solar-2026-2nd-scenarios"' in so,
+   "도구 페이지 하단 추가 가이드 링크")
+ok('href="/guides/policy-fund-2027-checklist"' in hub_g and 'href="/guides/solar-2026-2nd-scenarios"' in hub_g,
+   "기존 가이드 2편 추가 가이드 링크")
 
 print("\n== G. robots.txt · sitemap.xml ==")
 robots = read("robots.txt")
